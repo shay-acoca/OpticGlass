@@ -42,7 +42,7 @@ export const getNewsById = async (req, res) => {
     if (!article) {
       return res.status(404).json({
         success: false,
-        message: 'Article non trouvé'
+        message: 'Article not found'
       });
     }
     
@@ -64,7 +64,7 @@ export const createNews = async (req, res) => {
     
     res.status(201).json({
       success: true,
-      message: 'Article créé avec succès',
+      message: 'Article created',
       data: article
     });
   } catch (error) {
@@ -86,13 +86,13 @@ export const updateNews = async (req, res) => {
     if (!article) {
       return res.status(404).json({
         success: false,
-        message: 'Article non trouvé'
+        message: 'Article not found'
       });
     }
     
     res.json({
       success: true,
-      message: 'Article mis à jour avec succès',
+      message: 'Article updated',
       data: article
     });
   } catch (error) {
@@ -110,13 +110,13 @@ export const deleteNews = async (req, res) => {
     if (!article) {
       return res.status(404).json({
         success: false,
-        message: 'Article non trouvé'
+        message: 'Article not found'
       });
     }
     
     res.json({
       success: true,
-      message: 'Article supprimé avec succès'
+      message: 'Article deleted'
     });
   } catch (error) {
     res.status(500).json({

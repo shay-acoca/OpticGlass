@@ -25,14 +25,14 @@ export const deleteUser = async (req, res) => {
     if (!user) {
       return res.status(404).json({
         success: false,
-        message: 'Utilisateur non trouvé',
+        message: 'User not found',
       });
     }
 
     if (user.role === 'admin') {
       return res.status(403).json({
         success: false,
-        message: 'Impossible de supprimer un administrateur',
+        message: 'An admin cannot be deleted',
       });
     }
 
@@ -40,7 +40,7 @@ export const deleteUser = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Utilisateur supprimé avec succès',
+      message: 'User deleted',
     });
   } catch (error) {
     res.status(500).json({
@@ -59,7 +59,7 @@ export const updateUserRole = async (req, res) => {
     if (!role || !['user', 'admin'].includes(role)) {
       return res.status(400).json({
         success: false,
-        message: 'Rôle invalide. Utilisez "user" ou "admin"',
+        message: 'Invalid role: use "user" or "admin"',
       });
     }
 
@@ -68,7 +68,7 @@ export const updateUserRole = async (req, res) => {
     if (!user) {
       return res.status(404).json({
         success: false,
-        message: 'Utilisateur non trouvé',
+        message: 'User not found',
       });
     }
 
@@ -78,7 +78,7 @@ export const updateUserRole = async (req, res) => {
       if (adminCount <= 1) {
         return res.status(403).json({
           success: false,
-          message: 'Impossible de rétrograder le dernier administrateur',
+          message: 'The last admin cannot be demoted',
         });
       }
     }
@@ -88,7 +88,7 @@ export const updateUserRole = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: `Rôle de l'utilisateur mis à jour: ${role}`,
+      message: `User role updated: ${role}`,
       data: {
         _id: user._id,
         firstName: user.firstName,
@@ -113,7 +113,7 @@ export const getUserById = async (req, res) => {
     if (!user) {
       return res.status(404).json({
         success: false,
-        message: 'Utilisateur non trouvé',
+        message: 'User not found',
       });
     }
 
@@ -155,7 +155,7 @@ export const updateOrderStatus = async (req, res) => {
     if (!status) {
       return res.status(400).json({
         success: false,
-        message: 'Le statut est requis',
+        message: 'Status is required',
       });
     }
 
@@ -168,13 +168,13 @@ export const updateOrderStatus = async (req, res) => {
     if (!order) {
       return res.status(404).json({
         success: false,
-        message: 'Commande non trouvée',
+        message: 'Order not found',
       });
     }
 
     res.status(200).json({
       success: true,
-      message: 'Statut de la commande mis à jour',
+      message: 'Order status updated',
       data: order,
     });
   } catch (error) {

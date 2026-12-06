@@ -24,7 +24,7 @@ export const getBrandById = async (req, res) => {
     if (!brand) {
       return res.status(404).json({
         success: false,
-        message: 'Marque non trouvée',
+        message: 'House not found',
       });
     }
 
@@ -46,7 +46,7 @@ export const createBrand = async (req, res) => {
 
     res.status(201).json({
       success: true,
-      message: 'Marque créée avec succès',
+      message: 'House created',
       data: brand,
     });
   } catch (error) {
@@ -67,13 +67,13 @@ export const updateBrand = async (req, res) => {
     if (!brand) {
       return res.status(404).json({
         success: false,
-        message: 'Marque non trouvée',
+        message: 'House not found',
       });
     }
 
     res.status(200).json({
       success: true,
-      message: 'Marque mise à jour',
+      message: 'House updated',
       data: brand,
     });
   } catch (error) {
@@ -91,13 +91,13 @@ export const deleteBrand = async (req, res) => {
     if (!brand) {
       return res.status(404).json({
         success: false,
-        message: 'Marque non trouvée',
+        message: 'House not found',
       });
     }
 
     res.status(200).json({
       success: true,
-      message: 'Marque supprimée',
+      message: 'House deleted',
     });
   } catch (error) {
     res.status(500).json({

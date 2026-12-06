@@ -4,12 +4,12 @@ const contactSchema = new mongoose.Schema(
   {
     firstName: {
       type: String,
-      required: [true, 'Le prénom est requis'],
+      required: [true, 'First name is required'],
       trim: true,
     },
     lastName: {
       type: String,
-      required: [true, 'Le nom est requis'],
+      required: [true, 'Last name is required'],
       trim: true,
     },
     email: {
@@ -17,18 +17,18 @@ const contactSchema = new mongoose.Schema(
       required: [true, 'L\'email est requis'],
       trim: true,
       lowercase: true,
-      match: [/^\S+@\S+\.\S+$/, 'Email invalide'],
+      match: [/^\S+@\S+\.\S+$/, 'Invalid email'],
     },
     phone: {
       type: String,
     },
     subject: {
       type: String,
-      required: [true, 'Le sujet est requis'],
+      required: [true, 'Subject is required'],
     },
     message: {
       type: String,
-      required: [true, 'Le message est requis'],
+      required: [true, 'Message is required'],
     },
     status: {
       type: String,

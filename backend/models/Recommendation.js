@@ -3,18 +3,18 @@ import mongoose from 'mongoose';
 const recommendationSchema = new mongoose.Schema({
   title: {
     type: String,
-    required: [true, 'Le titre est requis'],
+    required: [true, 'Title is required'],
     trim: true,
-    maxlength: [100, 'Le titre ne peut pas dépasser 100 caractères']
+    maxlength: [100, 'Title cannot exceed 100 characters']
   },
   description: {
     type: String,
-    required: [true, 'La description est requise'],
-    maxlength: [500, 'La description ne peut pas dépasser 500 caractères']
+    required: [true, 'Description is required'],
+    maxlength: [500, 'Description cannot exceed 500 characters']
   },
   category: {
     type: String,
-    required: [true, 'La catégorie est requise'],
+    required: [true, 'Category is required'],
     enum: ['tendance', 'saison', 'style', 'nouveauté', 'conseil'],
     default: 'tendance'
   },

@@ -19,20 +19,36 @@ export default async function ensureCatalog() {
       await Product.insertMany(products.map(({ _id, ...product }) => product));
       console.log(`Catalog: ${products.length} products loaded`);
     } else {
-      // Keep photos, descriptions and colour names in step with the data file.
+      // Keep photos, descriptions, colour names, shape and material in step with
+      // the data file (the shape and material now follow what each photo shows).
       // Only these catalogue fields are touched; stock, prices and anything
       // edited by an admin are left alone.
       // A product is found by its house and its name (current or former:
       // some names were duplicated and have been made unique).
       const former = (p) => renames.find((r) => r.brand === p.brand && r.to === p.name)?.from;
+      // Earlier versions stored invented ratings; the shop has no reviews.
+      await Product.updateMany(
+        { $or: [{ rating: { $exists: true } }, { reviewsCount: { $exists: true } }] },
+        { $unset: { rating: '', reviewsCount: '' } },
+        { strict: false },
+      );
       const result = await Product.bulkWrite(products.map((p) => ({
         updateOne: {
           filter: {
             brand: p.brand,
             name: { $in: [p.name, former(p)].filter(Boolean) },
-            $or: [{ name: { $ne: p.name } }, { images: { $ne: p.images } }, { description: { $ne: p.description } }, { colors: { $ne: p.colors } }],
+            $or: [
+              { name: { $ne: p.name } },
+              { images: { $ne: p.images } },
+              { description: { $ne: p.description } },
+              { colors: { $ne: p.colors } },
+              { frameShape: { $ne: p.frameShape } },
+              { material: { $ne: p.material } },
+            ],
           },
-          update: { $set: { name: p.name, images: p.images, description: p.description, colors: p.colors } },
+          update: {
+            $set: { name: p.name, images: p.images, description: p.description, colors: p.colors, frameShape: p.frameShape, material: p.material },
+          },
         },
       })));
       if (result.modifiedCount) console.log(`Catalog: catalogue copy updated on ${result.modifiedCount} products`);

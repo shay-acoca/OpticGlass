@@ -4,29 +4,29 @@ export const validateProduct = (req, res, next) => {
   const errors = [];
 
   if (!name || name.trim().length < 2) {
-    errors.push('Le nom du produit doit contenir au moins 2 caractères');
+    errors.push('Product name must be at least 2 characters');
   }
 
   if (!brand || brand.trim().length < 2) {
-    errors.push('La marque est requise');
+    errors.push('House is required');
   }
 
   if (!price || isNaN(price) || price < 0) {
-    errors.push('Le prix doit être un nombre positif');
+    errors.push('Price must be a positive number');
   }
 
   if (!category) {
-    errors.push('La catégorie est requise');
+    errors.push('Category is required');
   }
 
   if (!description || description.trim().length < 10) {
-    errors.push('La description doit contenir au moins 10 caractères');
+    errors.push('Description must be at least 10 characters');
   }
 
   if (errors.length > 0) {
     return res.status(400).json({
       success: false,
-      message: 'Erreurs de validation',
+      message: 'Validation errors',
       errors,
     });
   }
@@ -39,7 +39,7 @@ export const validateOrder = (req, res, next) => {
   const errors = [];
 
   if (!items || !Array.isArray(items) || items.length === 0) {
-    errors.push('Le panier ne peut pas être vide');
+    errors.push('The cart cannot be empty');
   }
 
   if (items) {
@@ -48,26 +48,26 @@ export const validateOrder = (req, res, next) => {
         errors.push(`Article ${index + 1}: ID produit manquant`);
       }
       if (!item.quantity || item.quantity < 1) {
-        errors.push(`Article ${index + 1}: Quantité invalide`);
+        errors.push(`Line ${index + 1}: invalid quantity`);
       }
     });
   }
 
   if (!shippingAddress) {
-    errors.push('Adresse de livraison requise');
+    errors.push('Delivery address required');
   } else {
     const { firstName, lastName, street, city, postalCode } = shippingAddress;
-    if (!firstName) errors.push('Prénom requis');
-    if (!lastName) errors.push('Nom requis');
-    if (!street) errors.push('Adresse requise');
-    if (!city) errors.push('Ville requise');
-    if (!postalCode) errors.push('Code postal requis');
+    if (!firstName) errors.push('First name required');
+    if (!lastName) errors.push('Last name required');
+    if (!street) errors.push('Street required');
+    if (!city) errors.push('City required');
+    if (!postalCode) errors.push('Postcode required');
   }
 
   if (errors.length > 0) {
     return res.status(400).json({
       success: false,
-      message: 'Erreurs de validation',
+      message: 'Validation errors',
       errors,
     });
   }
@@ -80,26 +80,26 @@ export const validateUser = (req, res, next) => {
   const errors = [];
 
   if (!firstName || firstName.trim().length < 2) {
-    errors.push('Le prénom doit contenir au moins 2 caractères');
+    errors.push('First name must be at least 2 characters');
   }
 
   if (!lastName || lastName.trim().length < 2) {
-    errors.push('Le nom doit contenir au moins 2 caractères');
+    errors.push('Last name must be at least 2 characters');
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!email || !emailRegex.test(email)) {
-    errors.push('Email invalide');
+    errors.push('Invalid email');
   }
 
   if (!password || password.length < 6) {
-    errors.push('Le mot de passe doit contenir au moins 6 caractères');
+    errors.push('Password must be at least 6 characters');
   }
 
   if (errors.length > 0) {
     return res.status(400).json({
       success: false,
-      message: 'Erreurs de validation',
+      message: 'Validation errors',
       errors,
     });
   }
@@ -112,21 +112,21 @@ export const validateBrand = (req, res, next) => {
   const errors = [];
 
   if (!name || name.trim().length < 2) {
-    errors.push('Le nom de la marque est requis');
+    errors.push('House name is required');
   }
 
   if (!description || description.trim().length < 10) {
-    errors.push('La description doit contenir au moins 10 caractères');
+    errors.push('Description must be at least 10 characters');
   }
 
   if (!country) {
-    errors.push('Le pays d\'origine est requis');
+    errors.push('Country of origin is required');
   }
 
   if (errors.length > 0) {
     return res.status(400).json({
       success: false,
-      message: 'Erreurs de validation',
+      message: 'Validation errors',
       errors,
     });
   }
@@ -135,7 +135,7 @@ export const validateBrand = (req, res, next) => {
 };
 
 export const sanitizeInput = (req, res, next) => {
-  // Nettoyer les entrées pour éviter les injections
+  // Strips HTML tags and MongoDB operators from every client input.
   const sanitize = (obj) => {
     if (typeof obj === 'string') {
       return obj.trim().replace(/<[^>]*>/g, '');
@@ -146,6 +146,8 @@ export const sanitizeInput = (req, res, next) => {
     if (obj && typeof obj === 'object') {
       const sanitized = {};
       for (const key in obj) {
+        // MongoDB operators ($ne, $gt…) and dotted paths must never come from a client.
+        if (key.startsWith('$') || key.includes('.')) continue;
         sanitized[key] = sanitize(obj[key]);
       }
       return sanitized;

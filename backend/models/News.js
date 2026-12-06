@@ -4,7 +4,7 @@ const newsSchema = new mongoose.Schema(
   {
     title: {
       type: String,
-      required: [true, 'Le titre est requis'],
+      required: [true, 'Title is required'],
       trim: true,
     },
     slug: {
@@ -17,7 +17,7 @@ const newsSchema = new mongoose.Schema(
     },
     content: {
       type: String,
-      required: [true, 'Le contenu est requis'],
+      required: [true, 'Content is required'],
     },
     image: {
       type: String,
@@ -25,7 +25,7 @@ const newsSchema = new mongoose.Schema(
     },
     category: {
       type: String,
-      required: [true, 'La catégorie est requise'],
+      required: [true, 'Category is required'],
       enum: ['trends', 'tips', 'new', 'events'],
     },
     author: {

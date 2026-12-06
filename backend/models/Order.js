@@ -23,7 +23,7 @@ const orderSchema = new mongoose.Schema(
         quantity: {
           type: Number,
           required: true,
-          min: [1, 'La quantité doit être au moins 1'],
+          min: [1, 'Quantity must be at least 1'],
         },
         price: {
           type: Number,
@@ -33,10 +33,15 @@ const orderSchema = new mongoose.Schema(
         size: String,
       },
     ],
+    orderNumber: { type: String, index: true },
+    subtotal: { type: Number, min: 0 },
+    discount: { type: Number, min: 0, default: 0 },
+    shipping: { type: Number, min: 0, default: 0 },
+    promoCode: String,
     totalAmount: {
       type: Number,
       required: true,
-      min: [0, 'Le montant total ne peut pas être négatif'],
+      min: [0, 'Total cannot be negative'],
     },
     status: {
       type: String,
@@ -45,7 +50,8 @@ const orderSchema = new mongoose.Schema(
     },
     paymentStatus: {
       type: String,
-      enum: ['pending', 'paid', 'failed'],
+      // 'demo': order recorded by the portfolio demo, no payment taken.
+      enum: ['pending', 'paid', 'failed', 'demo'],
       default: 'pending',
     },
     shippingAddress: {

@@ -9,7 +9,7 @@ export const errorHandler = (err, req, res, next) => {
 };
 
 export const notFound = (req, res, next) => {
-  const error = new Error(`Route non trouvée - ${req.originalUrl}`);
+  const error = new Error(`Not found - ${req.originalUrl}`);
   res.status(404);
   next(error);
 };

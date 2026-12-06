@@ -26,3 +26,30 @@ jobs:
       - name: Catalogue files agree
         working-directory: .
         run: node -e "Promise.all(['./backend/data/products.js','./frontend/src/shared/data/products.js','./frontend/src/shared/data/products_en.js'].map(f=>import(f))).then(m=>{const [a,b,c]=m.map(x=>JSON.stringify(x.products)); if(a!==b||a!==c){console.error('product files differ');process.exit(1)} const n=JSON.parse(a).map(p=>p.name); if(new Set(n).size!==n.length){console.error('duplicate product names');process.exit(1)} console.log('product files identical, names unique')})"
+      - name: Pricing rules agree (cart and API)
+        working-directory: .
+        run: cmp backend/utils/pricing.js frontend/src/shared/lib/pricing.js
+
+  api:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm run test:unit
+      - name: Orders, stock and input sanitising (API + MongoDB)
+        run: npm run test:int
+        env:
+          MONGO_URI: mongodb://localhost:27017/og_test

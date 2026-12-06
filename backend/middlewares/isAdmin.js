@@ -4,7 +4,7 @@ export const isAdmin = (req, res, next) => {
   } else {
     res.status(403).json({
       success: false,
-      message: 'Accès refusé. Droits administrateur requis.',
+      message: 'Access denied: admin rights required.',
     });
   }
 };

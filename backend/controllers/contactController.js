@@ -6,7 +6,7 @@ export const submitContact = async (req, res) => {
     
     res.status(201).json({
       success: true,
-      message: 'Votre message a été envoyé avec succès. Nous vous répondrons dans les plus brefs délais.',
+      message: 'Your message has been saved for the demo admin dashboard. No email is sent.',
       data: message
     });
   } catch (error) {
@@ -45,7 +45,7 @@ export const updateMessageStatus = async (req, res) => {
     if (!message) {
       return res.status(404).json({
         success: false,
-        message: 'Message non trouvé'
+        message: 'Message not found'
       });
     }
     
@@ -68,13 +68,13 @@ export const deleteMessage = async (req, res) => {
     if (!message) {
       return res.status(404).json({
         success: false,
-        message: 'Message non trouvé'
+        message: 'Message not found'
       });
     }
     
     res.json({
       success: true,
-      message: 'Message supprimé'
+      message: 'Message deleted'
     });
   } catch (error) {
     res.status(500).json({

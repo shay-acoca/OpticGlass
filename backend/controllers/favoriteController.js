@@ -26,7 +26,7 @@ export const addToFavorites = async (req, res) => {
     if (!product) {
       return res.status(404).json({
         success: false,
-        message: 'Produit non trouvé',
+        message: 'Product not found',
       });
     }
 
@@ -35,7 +35,7 @@ export const addToFavorites = async (req, res) => {
     if (user.favorites.includes(productId)) {
       return res.status(400).json({
         success: false,
-        message: 'Produit déjà dans les favoris',
+        message: 'Already in favourites',
       });
     }
 
@@ -44,7 +44,7 @@ export const addToFavorites = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Produit ajouté aux favoris',
+      message: 'Added to favourites',
       data: user.favorites,
     });
   } catch (error) {
@@ -64,7 +64,7 @@ export const removeFromFavorites = async (req, res) => {
     if (!user.favorites.includes(productId)) {
       return res.status(400).json({
         success: false,
-        message: 'Produit non trouvé dans les favoris',
+        message: 'Product not in favourites',
       });
     }
 
@@ -75,7 +75,7 @@ export const removeFromFavorites = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Produit retiré des favoris',
+      message: 'Removed from favourites',
       data: user.favorites,
     });
   } catch (error) {
