@@ -17,6 +17,13 @@ export default async function ensureCatalog() {
       // cannot store (ObjectId): let MongoDB assign them.
       await Product.insertMany(products.map(({ _id, ...product }) => product));
       console.log(`Catalog: ${products.length} products loaded`);
+    } else {
+      // Keep photo paths in step with the data file (some pointed to files
+      // that do not exist). Only the images field is touched.
+      const result = await Product.bulkWrite(products.map((p) => ({
+        updateOne: { filter: { name: p.name, images: { $ne: p.images } }, update: { $set: { images: p.images } } },
+      })));
+      if (result.modifiedCount) console.log(`Catalog: photos updated on ${result.modifiedCount} products`);
     }
   } catch (error) {
     console.error(`Catalog load failed: ${error.message}`);
