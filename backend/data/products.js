@@ -750,13 +750,13 @@ export const products = [
     "_id": "prod_30_mk8gm0kj"
   },
   {
-    "name": "Breeze Beam Grace",
+    "name": "Breeze Beam Grace Browline",
     "brand": "Artis",
     "category": "sunglasses",
     "season": "summer",
     "price": 340,
     "originalPrice": 241,
-    "description": "Breeze Beam Grace by Artis is a pair of browline sunglasses in acetate, designed for women. Available in Tortoiseshell and Lunar Silver. Part of the demo collection: lens specifications are not provided.",
+    "description": "Breeze Beam Grace Browline by Artis is a pair of browline sunglasses in acetate, designed for women. Available in Tortoiseshell and Lunar Silver. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-11.jpg"
     ],
@@ -900,13 +900,13 @@ export const products = [
     "_id": "prod_36_mk8gm0kj"
   },
   {
-    "name": "Crystal Blend Clear",
+    "name": "Crystal Blend Clear Round",
     "brand": "Soléra",
     "category": "sunglasses",
     "season": "winter",
     "price": 130,
     "originalPrice": 388,
-    "description": "Crystal Blend Clear by Soléra is a pair of round sunglasses in acetate, designed for everyone. Available in Ocean Blue and Earth Brown. Part of the demo collection: lens specifications are not provided.",
+    "description": "Crystal Blend Clear Round by Soléra is a pair of round sunglasses in acetate, designed for everyone. Available in Ocean Blue and Earth Brown. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-17.jpg"
     ],
@@ -950,13 +950,13 @@ export const products = [
     "_id": "prod_38_mk8gm0kj"
   },
   {
-    "name": "Breeze Fusion Vision",
+    "name": "Breeze Fusion Vision Aviator",
     "brand": "Baron",
     "category": "sunglasses",
     "season": "summer",
     "price": 280,
     "originalPrice": 180,
-    "description": "Breeze Fusion Vision by Baron is a pair of aviator sunglasses in metal, designed for everyone. Available in Crystal Clear and Earth Brown. Part of the demo collection: lens specifications are not provided.",
+    "description": "Breeze Fusion Vision Aviator by Baron is a pair of aviator sunglasses in metal, designed for everyone. Available in Crystal Clear and Earth Brown. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-19.jpg"
     ],
@@ -975,13 +975,13 @@ export const products = [
     "_id": "prod_39_mk8gm0kj"
   },
   {
-    "name": "Alpine Core Optic",
+    "name": "Alpine Core Optic Round",
     "brand": "Sportif",
     "category": "sunglasses",
     "season": "winter",
     "price": 211,
     "originalPrice": 309,
-    "description": "Alpine Core Optic by Sportif is a pair of round sunglasses in acetate, designed for everyone. Available in Powder Pink and Midnight Black. Part of the demo collection: lens specifications are not provided.",
+    "description": "Alpine Core Optic Round by Sportif is a pair of round sunglasses in acetate, designed for everyone. Available in Powder Pink and Midnight Black. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-20.jpg"
     ],
@@ -1100,13 +1100,13 @@ export const products = [
     "_id": "prod_44_mk8gm0kj"
   },
   {
-    "name": "Sunset Horizon Clear",
+    "name": "Sunset Horizon Clear Browline",
     "brand": "Lumina",
     "category": "optical",
     "season": "summer",
     "price": 137,
     "originalPrice": 255,
-    "description": "Sunset Horizon Clear by Lumina is a browline optical frame in acetate, designed for everyone. Available in Crystal Clear and Solar Gold. Part of the demo collection: prescription lenses are not sold here.",
+    "description": "Sunset Horizon Clear Browline by Lumina is a browline optical frame in acetate, designed for everyone. Available in Crystal Clear and Solar Gold. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-15.jpg"
     ],
@@ -1200,13 +1200,13 @@ export const products = [
     "_id": "prod_48_mk8gm0kj"
   },
   {
-    "name": "Sun Spectrum View",
+    "name": "Sun Spectrum View Cat-Eye",
     "brand": "Heritage",
     "category": "optical",
     "season": "summer",
     "price": 207,
     "originalPrice": 400,
-    "description": "Sun Spectrum View by Heritage is a cat-eye optical frame in acetate, designed for everyone. Available in Lunar Silver and Slate Grey. Part of the demo collection: prescription lenses are not sold here.",
+    "description": "Sun Spectrum View Cat-Eye by Heritage is a cat-eye optical frame in acetate, designed for everyone. Available in Lunar Silver and Slate Grey. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-04.jpg"
     ],
@@ -1275,13 +1275,13 @@ export const products = [
     "_id": "prod_51_mk8gm0kj"
   },
   {
-    "name": "Tropic Shine Lens",
+    "name": "Tropic Shine Lens Aviator",
     "brand": "Heritage",
     "category": "optical",
     "season": "summer",
     "price": 124,
     "originalPrice": 398,
-    "description": "Tropic Shine Lens by Heritage is a aviator optical frame in metal, designed for everyone. Available in Solar Gold and Powder Pink. Part of the demo collection: prescription lenses are not sold here.",
+    "description": "Tropic Shine Lens Aviator by Heritage is a aviator optical frame in metal, designed for everyone. Available in Solar Gold and Powder Pink. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-07.jpg"
     ],
@@ -1300,13 +1300,13 @@ export const products = [
     "_id": "prod_52_mk8gm0kj"
   },
   {
-    "name": "Sunset Spark Clear",
+    "name": "Sunset Spark Clear Oversized",
     "brand": "Nova",
     "category": "optical",
     "season": "summer",
     "price": 239,
     "originalPrice": 388,
-    "description": "Sunset Spark Clear by Nova is a oversized optical frame in acetate, designed for everyone. Available in Powder Pink and Forest Green. Part of the demo collection: prescription lenses are not sold here.",
+    "description": "Sunset Spark Clear Oversized by Nova is a oversized optical frame in acetate, designed for everyone. Available in Powder Pink and Forest Green. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-08.jpg"
     ],
@@ -1375,13 +1375,13 @@ export const products = [
     "_id": "prod_55_mk8gm0kj"
   },
   {
-    "name": "Alpine Light Optic",
+    "name": "Alpine Light Optic Cat-Eye",
     "brand": "Aurélia",
     "category": "optical",
     "season": "winter",
     "price": 320,
     "originalPrice": 239,
-    "description": "Alpine Light Optic by Aurélia is a cat-eye optical frame in acetate, designed for everyone. Available in Crystal Clear and Slate Grey. Part of the demo collection: prescription lenses are not sold here.",
+    "description": "Alpine Light Optic Cat-Eye by Aurélia is a cat-eye optical frame in acetate, designed for everyone. Available in Crystal Clear and Slate Grey. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-11.jpg"
     ],
@@ -1500,13 +1500,13 @@ export const products = [
     "_id": "prod_60_mk8gm0kj"
   },
   {
-    "name": "Crystal Blend Clear",
+    "name": "Crystal Blend Clear Cat-Eye",
     "brand": "Lumina",
     "category": "optical",
     "season": "winter",
     "price": 317,
     "originalPrice": 179,
-    "description": "Crystal Blend Clear by Lumina is a cat-eye optical frame in metal, designed for everyone. Available in Forest Green and Tortoiseshell. Part of the demo collection: prescription lenses are not sold here.",
+    "description": "Crystal Blend Clear Cat-Eye by Lumina is a cat-eye optical frame in metal, designed for everyone. Available in Forest Green and Tortoiseshell. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-01.jpg"
     ],
@@ -1625,13 +1625,13 @@ export const products = [
     "_id": "prod_65_mk8gm0kk"
   },
   {
-    "name": "Beach True Look",
+    "name": "Beach True Look Oversized",
     "brand": "Aurélia",
     "category": "optical",
     "season": "summer",
     "price": 188,
     "originalPrice": 391,
-    "description": "Beach True Look by Aurélia is a oversized optical frame in acetate, designed for everyone. Available in Earth Brown and Forest Green. Part of the demo collection: prescription lenses are not sold here.",
+    "description": "Beach True Look Oversized by Aurélia is a oversized optical frame in acetate, designed for everyone. Available in Earth Brown and Forest Green. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-06.jpg"
     ],

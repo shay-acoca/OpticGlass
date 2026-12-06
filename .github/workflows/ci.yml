@@ -25,4 +25,4 @@ jobs:
       - run: npm run build
       - name: Catalogue files agree
         working-directory: .
-        run: node -e "Promise.all(['./backend/data/products.js','./frontend/src/shared/data/products.js','./frontend/src/shared/data/products_en.js'].map(f=>import(f))).then(m=>{const [a,b,c]=m.map(x=>JSON.stringify(x.products)); if(a!==b||a!==c){console.error('product files differ');process.exit(1)} console.log('product files identical')})"
+        run: node -e "Promise.all(['./backend/data/products.js','./frontend/src/shared/data/products.js','./frontend/src/shared/data/products_en.js'].map(f=>import(f))).then(m=>{const [a,b,c]=m.map(x=>JSON.stringify(x.products)); if(a!==b||a!==c){console.error('product files differ');process.exit(1)} const n=JSON.parse(a).map(p=>p.name); if(new Set(n).size!==n.length){console.error('duplicate product names');process.exit(1)} console.log('product files identical, names unique')})"
