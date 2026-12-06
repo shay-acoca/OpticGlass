@@ -25,7 +25,7 @@ export default async function ensureCatalog() {
       // edited by an admin are left alone.
       // A product is found by its house and its name (current or former:
       // some names were duplicated and have been made unique).
-      const former = (p) => renames.find((r) => r.brand === p.brand && r.to === p.name)?.from;
+      const former = (p) => [].concat(renames.find((r) => r.brand === p.brand && r.to === p.name)?.from || []);
       // Earlier versions stored invented ratings; the shop has no reviews.
       await Product.updateMany(
         { $or: [{ rating: { $exists: true } }, { reviewsCount: { $exists: true } }] },
@@ -36,7 +36,7 @@ export default async function ensureCatalog() {
         updateOne: {
           filter: {
             brand: p.brand,
-            name: { $in: [p.name, former(p)].filter(Boolean) },
+            name: { $in: [p.name, ...former(p)] },
             $or: [
               { name: { $ne: p.name } },
               { images: { $ne: p.images } },

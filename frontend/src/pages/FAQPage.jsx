@@ -63,6 +63,11 @@ const FAQPage = () => {
     },
     {
       category: 'products',
+      question: 'Are the product pictures photographs?',
+      answer: 'No. They are studio renders drawn by code for this demo (shape, material, colour and tint of each frame). They show no real brand or logo.',
+    },
+    {
+      category: 'products',
       question: 'Do the sunglasses protect against UV?',
       answer: 'The demo does not describe lens specifications. Through the Lens is an aesthetic simulation of tints: it does not show UV protection, polarisation or prescription lenses.',
     },

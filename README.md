@@ -13,7 +13,7 @@ Both run on Render's free plan: the first request after a pause can take up to a
 
 ## What is this?
 
-Optic Glass is an online store where you can browse and buy glasses - both optical frames and sunglasses. I wanted to create something that looks clean and professional, with a dark theme and gold accents.
+Optic Glass is a demo eyewear shop: optical frames and sunglasses from fictional houses, with a dark theme and gold accents. Nothing is sold. Orders are demo orders (no card, no payment), and the product pictures are studio renders drawn by code (`scripts/render-products.mjs`), not photos of real products.
 
 ## Tech I used
 
@@ -30,12 +30,12 @@ Optic Glass is an online store where you can browse and buy glasses - both optic
 
 ## Main features
 
-- Browse products by category (optical or sunglasses)
-- Filter by brand, price, color, etc.
-- Add items to cart and checkout
-- User accounts with order history
-- Admin dashboard to manage everything
-- Responsive design - works on mobile too
+- Catalogue with real filters: optical or sun, shape, gender, material, colour, house, price, search and sort. The counts come from the data and the filters stay in the URL.
+- Through the Lens: a scroll-driven 3D journey and a studio to compare 9 tints in 6 settings (an aesthetic simulation, not lens specs).
+- Cart and demo checkout: the API prices every order from the database, checks stock atomically and applies the promo codes (`backend/utils/pricing.js`, shared with the front end).
+- Accounts (JWT), favourites, order history with cancellation, data export.
+- Admin dashboard: products, orders, users, contact messages.
+- Responsive, down to 320 px; filters open as a bottom sheet on phones.
 
 ## How to run it locally
 
@@ -125,29 +125,34 @@ OpticGlass/
 
 Here are the main ones:
 
-- `POST /api/auth/register` - create account
-- `POST /api/auth/login` - login
-- `GET /api/products` - get all products
-- `GET /api/products/:id` - get one product
-- `GET /api/cart` - get user cart
-- `POST /api/cart` - add to cart
-- `GET /api/orders` - get user orders
+- `POST /api/auth/register` - create an account
+- `POST /api/auth/login` - log in
+- `GET /api/products?limit=100` - products (filters: `category`, `gender`, `material`, `color`, `brand`, `minPrice`, `maxPrice`)
+- `GET /api/products/:id` - one product
+- `POST /api/cart/checkout` - place a demo order (prices computed on the server)
+- `GET /api/orders/my-orders` - my orders
+- `PATCH /api/orders/:id/cancel` - cancel one of my orders (stock is restored)
 
-Admin routes need authentication and admin role.
+Admin routes need authentication and the admin role.
 
 ## Security stuff
 
-- Passwords are hashed with bcrypt
-- JWT tokens for authentication
-- Rate limiting to prevent spam
-- Input validation on all forms
-- CORS configured properly
+- Passwords hashed with bcrypt, JWT authentication
+- Rate limiting
+- Client input: HTML stripped, MongoDB operators (`$ne`…) removed, regex filters escaped
+- Order prices never come from the browser
+- CORS configured
+
+## Tests
+
+- Front end: Playwright (`npm test` in `frontend/`)
+- API: `npm run test:unit` and `npm run test:int` in `backend/` (the integration tests need a MongoDB, CI starts one)
 
 ## Author
 
-Built by Sy2force
+Built by Shay Acoca
 
-GitHub: https://github.com/Sy2force/OpticGlass
+GitHub: https://github.com/shay-acoca/OpticGlass
 
 ## License
 

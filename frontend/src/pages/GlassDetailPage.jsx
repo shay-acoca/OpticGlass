@@ -14,6 +14,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { getProductById } from '@/shared/api/productService';
 import { products as localProducts } from '@/shared/data/products_en';
 
+// Shown when a product has no image (via.placeholder.com no longer exists).
+const NO_IMAGE =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'><rect width='600' height='600' fill='%23f1f1ef'/><text x='300' y='310' text-anchor='middle' font-family='sans-serif' font-size='28' fill='%23999'>No image</text></svg>";
+
 const GlassDetailPage = () => {
   // 1. All Hooks Declared at Top Level
   const { id } = useParams();
@@ -196,7 +200,7 @@ const GlassDetailPage = () => {
               <AnimatePresence mode="wait">
                 <motion.img
                   key={selectedImage}
-                  src={product.images && product.images[selectedImage] ? product.images[selectedImage] : 'https://via.placeholder.com/600x600?text=No+Image'}
+                  src={product.images && product.images[selectedImage] ? product.images[selectedImage] : NO_IMAGE}
                   alt={product.name}
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -206,6 +210,12 @@ const GlassDetailPage = () => {
                   style={zoomAt ? { transform: 'scale(1.9)', transformOrigin: zoomAt } : undefined}
                 />
               </AnimatePresence>
+              <span
+                className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/55 px-3 py-1 text-xs uppercase tracking-[0.2em] text-white/75"
+                data-testid="render-label"
+              >
+                Studio render
+              </span>
               
               {/* Image Navigation */}
               {product.images && product.images.length > 1 && (
