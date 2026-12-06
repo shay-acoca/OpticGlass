@@ -5,6 +5,7 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import connectDB from './config/db.js';
+import ensureCatalog from './utils/ensureCatalog.js';
 import { errorHandler, notFound } from './middlewares/errorMiddleware.js';
 import { sanitizeInput } from './middlewares/validateMiddleware.js';
 
@@ -25,12 +26,14 @@ import { fileURLToPath } from 'url';
 
 dotenv.config();
 
-connectDB();
+connectDB().then(() => ensureCatalog());
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+// Render sits behind a proxy: needed for express-rate-limit to see the real client IP.
+app.set('trust proxy', 1);
 
 app.use(helmet({
   crossOriginResourcePolicy: false, // Important pour servir les images
