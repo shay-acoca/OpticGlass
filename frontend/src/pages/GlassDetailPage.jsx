@@ -1,15 +1,11 @@
 import { useEffect, useState, useMemo } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import {
   ShoppingCart,
-  Star,
   ChevronLeft,
   ChevronRight,
   Minus,
   Plus,
-  Shield,
-  Truck,
-  RotateCcw,
   Check,
   AlertCircle,
   Home
@@ -25,6 +21,7 @@ const GlassDetailPage = () => {
 
   // State Management
   const [product, setProduct] = useState(null);
+  const [zoomAt, setZoomAt] = useState(null); // hover zoom origin (desktop)
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   
@@ -187,7 +184,15 @@ const GlassDetailPage = () => {
           
           {/* Left Column: Images */}
           <div className="space-y-6">
-            <div className="relative aspect-square bg-white/5 border border-white/10 rounded-3xl overflow-hidden backdrop-blur-sm group">
+            <div
+              className="relative aspect-square bg-white/5 border border-white/10 rounded-3xl overflow-hidden backdrop-blur-sm group"
+              onMouseMove={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                setZoomAt(`${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`);
+              }}
+              onMouseLeave={() => setZoomAt(null)}
+              data-testid="product-zoom"
+            >
               <AnimatePresence mode="wait">
                 <motion.img
                   key={selectedImage}
@@ -197,7 +202,8 @@ const GlassDetailPage = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3 }}
-                  className="w-full h-full object-contain p-8 drop-shadow-2xl"
+                  className="w-full h-full object-contain p-8 drop-shadow-2xl transition-transform duration-200"
+                  style={zoomAt ? { transform: 'scale(1.9)', transformOrigin: zoomAt } : undefined}
                 />
               </AnimatePresence>
               
@@ -259,13 +265,7 @@ const GlassDetailPage = () => {
               <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">{product.name}</h1>
               
               <div className="flex items-center gap-4 mb-6">
-                <div className="flex items-center text-[#c9a227]">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={18} fill={i < Math.floor(product.rating || 0) ? "currentColor" : "none"} className={i < Math.floor(product.rating || 0) ? "" : "text-white/20"} />
-                  ))}
-                  <span className="ml-2 text-white/60 text-sm">({product.reviews || 0} reviews)</span>
-                </div>
-                <div className="w-px h-4 bg-white/20"></div>
+                <span className="text-xs uppercase tracking-[0.2em] text-white/50 border border-white/15 rounded-full px-3 py-1">Demo collection</span>
                 <span className={`text-sm font-medium ${stockStatus.color} flex items-center gap-1.5`}>
                   <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>
                   {stockStatus.label}
@@ -350,30 +350,57 @@ const GlassDetailPage = () => {
               </button>
             </div>
 
-            {/* Features / Benefits */}
-            <div className="grid grid-cols-2 gap-4 text-sm text-white/60">
-              <div className="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/5">
-                <Truck size={20} className="text-[#c9a227]" />
-                <span>Free Shipping</span>
-              </div>
-              <div className="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/5">
-                <Shield size={20} className="text-[#c9a227]" />
-                <span>2 Year Warranty</span>
-              </div>
-              <div className="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/5">
-                <RotateCcw size={20} className="text-[#c9a227]" />
-                <span>30 Days Return</span>
-              </div>
-              <div className="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/5">
-                <Check size={20} className="text-[#c9a227]" />
-                <span>Authentic Product</span>
-              </div>
-            </div>
+            {/* Details from the product data (no store promises: this is a demo shop). */}
+            <dl className="grid grid-cols-2 gap-4 text-sm" data-testid="product-details">
+              {[
+                ['Frame', product.material],
+                ['Shape', product.frameShape],
+                ['For', product.gender === 'unisex' ? 'Everyone' : product.gender],
+                ['Type', product.category === 'sunglasses' ? 'Sunglasses' : 'Optical frame'],
+              ].filter(([, v]) => v).map(([k, v]) => (
+                <div key={k} className="p-4 rounded-xl bg-white/5 border border-white/5">
+                  <dt className="text-white/45 text-xs uppercase tracking-wider">{k}</dt>
+                  <dd className="mt-1 text-white capitalize">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4 text-xs text-white/45">Demo shop: no real order, payment or delivery. Dimensions and lens specifications are not provided for these demo models.</p>
+            {product.category === 'sunglasses' && (
+              <Link to="/through-the-lens" className="mt-6 inline-flex min-h-[44px] items-center gap-2 text-sm text-[#d4af37] hover:underline underline-offset-4" data-testid="lens-link">
+                Preview lens tints in different places →
+              </Link>
+            )}
           </div>
         </div>
+        <SimilarProducts product={product} />
       </div>
     </div>
   );
 };
+
+/** Up to four products with the same shape or brand, from the catalogue data. */
+function SimilarProducts({ product }) {
+  const list = localProducts
+    .filter((p) => p.name !== product.name && (p.frameShape === product.frameShape || p.brand === product.brand))
+    .slice(0, 4);
+  if (!list.length) return null;
+  return (
+    <section className="mt-20" aria-labelledby="similar-title">
+      <h2 id="similar-title" className="mb-6 font-serif text-2xl text-white">You may also like</h2>
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4" data-testid="similar-products">
+        {list.map((p) => (
+          <Link key={p._id} to={`/glasses/${p._id}`} className="group rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:border-[#c9a227]/60">
+            <div className="aspect-square overflow-hidden rounded-xl bg-white/5">
+              <img src={p.images?.[0]} alt={p.name} loading="lazy" className="h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <p className="mt-3 text-xs uppercase tracking-wider text-[#c9a227]">{p.brand}</p>
+            <p className="text-sm text-white">{p.name}</p>
+            <p className="mt-1 text-sm text-white/70">{p.price} ₪</p>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export default GlassDetailPage;
