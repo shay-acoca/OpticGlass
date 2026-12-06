@@ -99,7 +99,7 @@ I deploy the frontend on Render (static site) and the backend on Render too (web
 - `NODE_ENV` - set to `production`
 
 **Frontend variables on Render:**
-- `VITE_API_URL` - your backend URL like `https://your-backend.onrender.com/api`
+- `VITE_API_URL` - the API URL, for this deployment `https://opticglass.onrender.com/api`
 
 ## Project structure
 
