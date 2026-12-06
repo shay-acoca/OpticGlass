@@ -86,30 +86,33 @@ const ContactPage = () => {
     await onSubmit(formData);
   };
 
+  // A portfolio demo has no phone line, inbox or shop: these cards say what
+  // the contact form actually does and where the real author can be found.
   const contactInfo = [
     {
-      icon: Phone,
-      title: 'Phone',
-      value: '+33 1 23 45 67 89',
-      description: 'Mon-Sat: 9am-7pm',
-    },
-    {
       icon: Mail,
-      title: 'Email',
-      value: 'contact@opticglass.fr',
-      description: 'Response within 24h',
+      title: 'This form',
+      value: 'Saved in the demo database',
+      description: 'Read from the admin dashboard. No email is sent.',
     },
     {
       icon: MapPin,
-      title: 'Address',
-      value: '123 Avenue des Champs-Élysées',
-      description: '75008 Paris, France',
+      title: 'Showrooms',
+      value: 'Fictional locations',
+      description: 'OpticGlass has no physical store.',
+      to: '/stores',
     },
     {
       icon: Clock,
-      title: 'Hours',
-      value: 'Mon-Sat: 9am-7pm',
-      description: 'Sunday: Closed',
+      title: 'Availability',
+      value: 'Online 24/7',
+      description: 'Free hosting may take about a minute to wake up.',
+    },
+    {
+      icon: Phone,
+      title: 'Phone',
+      value: 'No phone line',
+      description: 'Use the form instead.',
     },
   ];
 
@@ -211,7 +214,7 @@ const ContactPage = () => {
                     <CheckCircle className="w-10 h-10 text-[#c9a227]" />
                   </motion.div>
                   <h3 className={`text-2xl font-serif mb-2 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>Message Sent!</h3>
-                  <p className={isDarkMode ? 'text-white/60' : 'text-gray-600'}>We will reply to you as soon as possible.</p>
+                  <p className={isDarkMode ? 'text-white/60' : 'text-gray-600'}>Your message is saved for the demo's admin dashboard. No email is sent.</p>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
@@ -294,7 +297,7 @@ const ContactPage = () => {
                           ? 'bg-white/5 border border-white/10 text-white placeholder-white/40' 
                           : 'bg-white border border-gray-300'
                       }`}
-                      placeholder="+33 6 12 34 56 78"
+                      placeholder="Optional"
                     />
                   </div>
 
@@ -388,51 +391,47 @@ const ContactPage = () => {
                       <Icon className="w-6 h-6 text-[#c9a227]" />
                     </div>
                     <h3 className={`font-serif mb-1 ${isDarkMode ? 'text-white' : 'text-gray-800'}`}>{info.title}</h3>
-                    <p className="text-[#c9a227] font-medium">{info.value}</p>
+                    {info.to ? (
+                      <Link to={info.to} className="text-[#c9a227] font-medium underline-offset-4 hover:underline">{info.value}</Link>
+                    ) : (
+                      <p className="text-[#c9a227] font-medium">{info.value}</p>
+                    )}
                     <p className={`text-sm ${isDarkMode ? 'text-white/50' : 'text-gray-500'}`}>{info.description}</p>
                   </motion.div>
                 );
               })}
             </div>
 
-            {/* WhatsApp CTA */}
-            <motion.a
-              href="https://wa.me/33123456789"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className={`block ${isDarkMode ? 'bg-[#111] border border-white/10' : 'bg-[#0a0a0a]'} rounded-lg p-6 text-white shadow-lg hover:shadow-xl transition-all group`}
-            >
+            {/* Who built it */}
+            <div className={`${isDarkMode ? 'bg-[#111] border border-white/10' : 'bg-[#0a0a0a]'} rounded-lg p-6 text-white shadow-lg`}>
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 bg-[#c9a227]/10 rounded-full flex items-center justify-center group-hover:bg-[#c9a227]/20 transition-colors">
+                <div className="w-14 h-14 shrink-0 bg-[#c9a227]/10 rounded-full flex items-center justify-center">
                   <MessageCircle className="w-7 h-7 text-[#c9a227]" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-serif">Contact us on WhatsApp</h3>
-                  <p className="text-white/60 text-sm">Fast response guaranteed</p>
+                  <h3 className="text-xl font-serif">A portfolio project</h3>
+                  <p className="text-white/60 text-sm">Designed and built by Shay Acoca, full-stack developer.</p>
                 </div>
               </div>
-            </motion.a>
-
-            {/* Map */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className={`${isDarkMode ? 'bg-[#111] border border-white/10' : 'bg-white'} rounded-lg shadow-lg overflow-hidden h-64`}
-            >
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.2158371393!2d2.2950!3d48.8698!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66fc4f8f3049b%3A0xcbb47407434935db!2sAv.%20des%20Champs-%C3%89lys%C3%A9es%2C%20Paris!5e0!3m2!1sfr!2sfr!4v1234567890"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen=""
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Optic Glass Location"
-              />
-            </motion.div>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <a
+                  href="https://portfolio-pro-1-27wk.onrender.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center rounded-full bg-[#c9a227] px-5 text-sm font-medium text-black transition hover:bg-[#d4af37]"
+                >
+                  Portfolio
+                </a>
+                <a
+                  href="https://github.com/shay-acoca/OpticGlass"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center rounded-full border border-white/20 px-5 text-sm font-medium text-white transition hover:border-[#c9a227] hover:text-[#c9a227]"
+                >
+                  Source code
+                </a>
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>
@@ -448,7 +447,7 @@ const ContactPage = () => {
           >
             <p className="text-[#c9a227] text-sm tracking-[0.3em] uppercase mb-4">Popular Choices</p>
             <h2 className="text-3xl md:text-4xl font-serif text-white mb-4">
-              Our <span className="italic text-[#c9a227]">Best Sellers</span>
+              Featured <span className="italic text-[#c9a227]">Frames</span>
             </h2>
             <div className="w-16 h-px bg-gradient-to-r from-transparent via-[#c9a227] to-transparent mx-auto" />
           </motion.div>
@@ -494,7 +493,7 @@ const ContactPage = () => {
             viewport={{ once: true }}
             className="mt-12 text-center"
           >
-            <Link to="/glasses?sort=bestseller" className="px-8 py-4 bg-[#c9a227] text-black font-semibold tracking-wider uppercase text-sm hover:bg-[#d4af37] transition-all inline-flex items-center">
+            <Link to="/glasses" className="px-8 py-4 bg-[#c9a227] text-black font-semibold tracking-wider uppercase text-sm hover:bg-[#d4af37] transition-all inline-flex items-center">
               View Full Selection <ArrowRight size={16} className="ml-2" />
             </Link>
           </motion.div>

@@ -3,7 +3,6 @@ import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   CreditCard, 
-  Truck, 
   Shield, 
   Lock, 
   ChevronLeft,
@@ -13,18 +12,17 @@ import {
   Phone,
   Mail,
   Package,
-  Gift,
-  Clock,
-  Sparkles
 } from 'lucide-react';
 import api from '@/shared/api/api';
 import { useCart } from '@/app/providers/CartContext';
 import { useAuth } from '@/app/providers/AuthContext';
 import { useTheme } from '@/app/providers/ThemeContext';
+import { priceOrder } from '@/shared/lib/pricing';
+import { readPromo, savePromo } from '@/shared/lib/promoStore';
 
 const CheckoutPage = () => {
   const navigate = useNavigate();
-  const { cart, getCartTotal, getCartCount, clearCart } = useCart();
+  const { cart, getCartCount, clearCart } = useCart();
   const { user } = useAuth();
   const { isDarkMode } = useTheme();
   
@@ -40,37 +38,14 @@ const CheckoutPage = () => {
     country: 'France',
     phone: user?.phone || '',
   });
-  const [paymentData, setPaymentData] = useState({
-    cardNumber: '',
-    cardName: '',
-    expiry: '',
-    cvv: '',
-  });
-
-  const totalAmount = getCartTotal();
+  const [error, setError] = useState('');
+  const promoCode = readPromo();
+  const amounts = priceOrder(cart, promoCode);
+  const totalAmount = amounts.total;
   const totalItems = getCartCount();
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handlePaymentChange = (e) => {
-    let value = e.target.value;
-    
-    // Format card number with spaces
-    if (e.target.name === 'cardNumber') {
-      value = value.replace(/\s/g, '').replace(/(\d{4})/g, '$1 ').trim().slice(0, 19);
-    }
-    // Format expiry date
-    if (e.target.name === 'expiry') {
-      value = value.replace(/\D/g, '').replace(/(\d{2})(\d)/, '$1/$2').slice(0, 5);
-    }
-    // Limit CVV
-    if (e.target.name === 'cvv') {
-      value = value.replace(/\D/g, '').slice(0, 4);
-    }
-    
-    setPaymentData({ ...paymentData, [e.target.name]: value });
   };
 
   const handleSubmit = async (e) => {
@@ -82,27 +57,29 @@ const CheckoutPage = () => {
     }
     
     setLoading(true);
+    setError('');
 
     try {
       const items = cart.map((item) => ({
         productId: item.productId,
+        name: item.name,
+        brand: item.brand,
         quantity: item.quantity,
         color: item.color,
       }));
 
+      // The API prices the order itself; the browser only says what is in the cart.
       await api.post('/cart/checkout', {
         items,
         shippingAddress: formData,
+        promoCode: amounts.promoCode,
       });
 
-      clearCart();
-      // window.dispatchEvent(new Event('cartUpdated')); // clearCart handles this if needed or relies on state
-      navigate('/success');
-    } catch (error) {
-      console.error('Payment error:', error);
-      // Proceed to success page
+      savePromo(null);
       clearCart();
       navigate('/success');
+    } catch (err) {
+      setError(err.response?.data?.message || 'The demo order could not be recorded. Check your connection and try again.');
     } finally {
       setLoading(false);
     }
@@ -139,7 +116,7 @@ const CheckoutPage = () => {
               <CreditCard className="text-[#c9a227]" size={24} />
             </div>
             <div>
-              <p className="text-[#c9a227] text-xs tracking-[0.3em] uppercase">Secure Checkout</p>
+              <p className="text-[#c9a227] text-xs tracking-[0.3em] uppercase">Demo Checkout</p>
               <h1 className="text-3xl font-serif">Complete Your <span className="italic text-[#c9a227]">Order</span></h1>
             </div>
           </div>
@@ -168,7 +145,7 @@ const CheckoutPage = () => {
               </div>
               <div className="hidden sm:block">
                 <p className="text-xs text-white/40 uppercase tracking-wider">Step 2</p>
-                <span className="font-medium">Payment</span>
+                <span className="font-medium">Review</span>
               </div>
             </div>
           </div>
@@ -357,7 +334,7 @@ const CheckoutPage = () => {
                     type="submit"
                     className="w-full mt-8 py-4 bg-gradient-to-r from-[#c9a227] to-[#d4af37] text-black font-medium uppercase tracking-wider rounded-lg hover:shadow-lg hover:shadow-[#c9a227]/20 transition-all"
                   >
-                    Continue to Payment
+                    Review order
                   </button>
                 </motion.div>
               ) : (
@@ -372,96 +349,45 @@ const CheckoutPage = () => {
                 >
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-10 h-10 bg-[#c9a227]/10 rounded-full flex items-center justify-center">
-                      <CreditCard className="text-[#c9a227]" size={20} />
+                      <CheckCircle className="text-[#c9a227]" size={20} />
                     </div>
                     <h2 className={`text-xl font-serif ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-                      Secure <span className="italic text-[#c9a227]">Payment</span>
+                      Review your <span className="italic text-[#c9a227]">demo order</span>
                     </h2>
                   </div>
 
-                  <div className="space-y-5">
-                    <div>
-                      <label className={`block text-xs uppercase tracking-wider mb-2 ${isDarkMode ? 'text-white/40' : 'text-gray-500'}`}>Card Number *</label>
-                      <div className="relative">
-                        <CreditCard size={16} className={`absolute left-4 top-1/2 -translate-y-1/2 ${isDarkMode ? 'text-white/30' : 'text-gray-400'}`} />
-                        <input
-                          type="text"
-                          name="cardNumber"
-                          value={paymentData.cardNumber}
-                          onChange={handlePaymentChange}
-                          placeholder="1234 5678 9012 3456"
-                          className={`w-full pl-11 pr-4 py-3 border rounded-lg focus:border-[#c9a227] focus:outline-none focus:ring-1 focus:ring-[#c9a227]/20 transition-colors ${
-                            isDarkMode 
-                              ? 'bg-white/5 border-white/10 text-white placeholder-white/30' 
-                              : 'bg-gray-50 border-gray-200 text-gray-900 placeholder-gray-400'
-                          }`}
-                        />
-                      </div>
+                  <div
+                    data-testid="demo-checkout-notice"
+                    className={`p-4 rounded-xl border ${isDarkMode ? 'bg-[#c9a227]/5 border-[#c9a227]/20' : 'bg-amber-50 border-amber-200'}`}
+                  >
+                    <div className="flex items-center gap-2 text-[#c9a227]">
+                      <Lock size={16} />
+                      <span className="font-medium text-sm">No payment in this demo</span>
                     </div>
-
-                    <div>
-                      <label className={`block text-xs uppercase tracking-wider mb-2 ${isDarkMode ? 'text-white/40' : 'text-gray-500'}`}>Cardholder Name *</label>
-                      <input
-                        type="text"
-                        name="cardName"
-                        value={paymentData.cardName}
-                        onChange={handlePaymentChange}
-                        placeholder="JOHN DOE"
-                        className={`w-full px-4 py-3 border rounded-lg focus:border-[#c9a227] focus:outline-none focus:ring-1 focus:ring-[#c9a227]/20 transition-colors uppercase ${
-                          isDarkMode 
-                            ? 'bg-white/5 border-white/10 text-white placeholder-white/30' 
-                            : 'bg-gray-50 border-gray-200 text-gray-900 placeholder-gray-400'
-                        }`}
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-4">
-                      <div>
-                        <label className={`block text-xs uppercase tracking-wider mb-2 ${isDarkMode ? 'text-white/40' : 'text-gray-500'}`}>Expiry Date *</label>
-                        <input
-                          type="text"
-                          name="expiry"
-                          value={paymentData.expiry}
-                          onChange={handlePaymentChange}
-                          placeholder="MM/YY"
-                          className={`w-full px-4 py-3 border rounded-lg focus:border-[#c9a227] focus:outline-none focus:ring-1 focus:ring-[#c9a227]/20 transition-colors ${
-                            isDarkMode 
-                              ? 'bg-white/5 border-white/10 text-white placeholder-white/30' 
-                              : 'bg-gray-50 border-gray-200 text-gray-900 placeholder-gray-400'
-                          }`}
-                        />
-                      </div>
-                      <div>
-                        <label className={`block text-xs uppercase tracking-wider mb-2 ${isDarkMode ? 'text-white/40' : 'text-gray-500'}`}>CVV *</label>
-                        <input
-                          type="text"
-                          name="cvv"
-                          value={paymentData.cvv}
-                          onChange={handlePaymentChange}
-                          placeholder="123"
-                          className={`w-full px-4 py-3 border rounded-lg focus:border-[#c9a227] focus:outline-none focus:ring-1 focus:ring-[#c9a227]/20 transition-colors ${
-                            isDarkMode 
-                              ? 'bg-white/5 border-white/10 text-white placeholder-white/30' 
-                              : 'bg-gray-50 border-gray-200 text-gray-900 placeholder-gray-400'
-                          }`}
-                        />
-                      </div>
-                    </div>
-
-                    <div className={`p-4 rounded-xl border ${
-                      isDarkMode 
-                        ? 'bg-[#c9a227]/5 border-[#c9a227]/20' 
-                        : 'bg-amber-50 border-amber-200'
-                    }`}>
-                      <div className="flex items-center gap-2 text-[#c9a227]">
-                        <Lock size={16} />
-                        <span className="font-medium text-sm">100% Secure Payment</span>
-                      </div>
-                      <p className={`text-xs mt-1 ${isDarkMode ? 'text-white/50' : 'text-amber-700'}`}>
-                        Your data is protected by 256-bit SSL encryption.
-                      </p>
-                    </div>
+                    <p className={`text-sm mt-2 leading-relaxed ${isDarkMode ? 'text-white/60' : 'text-amber-800'}`}>
+                      OpticGlass is a portfolio project. No card is requested and nothing is charged or shipped.
+                      Placing the order records a demo order in your account, priced by the server.
+                    </p>
                   </div>
+
+                  <dl className={`mt-6 grid grid-cols-2 gap-x-4 gap-y-2 text-sm ${isDarkMode ? 'text-white/70' : 'text-gray-700'}`}>
+                    <dt className="opacity-60">Deliver to</dt>
+                    <dd className="text-right">{formData.firstName} {formData.lastName}</dd>
+                    <dt className="opacity-60">Address</dt>
+                    <dd className="text-right">{formData.street}, {formData.city}</dd>
+                    {amounts.promoCode && (
+                      <>
+                        <dt className="opacity-60">Promo code</dt>
+                        <dd className="text-right">{amounts.promoCode}</dd>
+                      </>
+                    )}
+                  </dl>
+
+                  {error && (
+                    <p role="alert" className="mt-6 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400">
+                      {error}
+                    </p>
+                  )}
 
                   <div className="flex gap-4 mt-8">
                     <button
@@ -484,8 +410,8 @@ const CheckoutPage = () => {
                         <div className="w-5 h-5 border-2 border-black border-t-transparent rounded-full animate-spin" />
                       ) : (
                         <>
-                          <Lock size={16} />
-                          Pay {totalAmount} ₪
+                          <CheckCircle size={16} />
+                          Place demo order · {totalAmount} ₪
                         </>
                       )}
                     </button>
@@ -534,11 +460,21 @@ const CheckoutPage = () => {
               <div className={`border-t pt-4 space-y-2 ${isDarkMode ? 'border-white/10' : 'border-gray-100'}`}>
                 <div className={`flex justify-between text-sm ${isDarkMode ? 'text-white/60' : 'text-gray-600'}`}>
                   <span>Subtotal ({totalItems} items)</span>
-                  <span>{totalAmount} ₪</span>
+                  <span>{amounts.subtotal} ₪</span>
                 </div>
+                {amounts.discount > 0 && (
+                  <div className="flex justify-between text-sm text-green-500">
+                    <span>Discount ({amounts.promoCode})</span>
+                    <span>-{amounts.discount} ₪</span>
+                  </div>
+                )}
                 <div className={`flex justify-between text-sm ${isDarkMode ? 'text-white/60' : 'text-gray-600'}`}>
                   <span>Shipping</span>
-                  <span className="text-green-500 font-medium">Free</span>
+                  {amounts.shipping === 0 ? (
+                    <span className="text-green-500 font-medium">Free</span>
+                  ) : (
+                    <span>{amounts.shipping} ₪</span>
+                  )}
                 </div>
                 <div className={`border-t pt-3 flex justify-between ${isDarkMode ? 'border-white/10' : 'border-gray-100'}`}>
                   <span className={`text-lg font-serif ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>Total</span>
@@ -546,23 +482,19 @@ const CheckoutPage = () => {
                 </div>
               </div>
 
-              {/* Benefits */}
+              {/* What the demo does */}
               <div className={`mt-6 pt-6 space-y-3 border-t ${isDarkMode ? 'border-white/10' : 'border-gray-100'}`}>
                 <div className={`flex items-center gap-3 text-xs ${isDarkMode ? 'text-white/60' : 'text-gray-600'}`}>
-                  <Truck size={16} className="text-[#c9a227]" />
-                  <span>Free delivery within 2-3 days</span>
-                </div>
-                <div className={`flex items-center gap-3 text-xs ${isDarkMode ? 'text-white/60' : 'text-gray-600'}`}>
                   <Shield size={16} className="text-[#c9a227]" />
-                  <span>2-year warranty included</span>
+                  <span>Prices and stock are checked by the server</span>
                 </div>
                 <div className={`flex items-center gap-3 text-xs ${isDarkMode ? 'text-white/60' : 'text-gray-600'}`}>
                   <Lock size={16} className="text-[#c9a227]" />
-                  <span>100% Secure Payment</span>
+                  <span>No card details are requested or stored</span>
                 </div>
                 <div className={`flex items-center gap-3 text-xs ${isDarkMode ? 'text-white/60' : 'text-gray-600'}`}>
-                  <Gift size={16} className="text-[#c9a227]" />
-                  <span>Premium gift packaging</span>
+                  <Package size={16} className="text-[#c9a227]" />
+                  <span>Demo orders can be cancelled from your orders page</span>
                 </div>
               </div>
             </motion.div>

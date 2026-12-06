@@ -7,7 +7,6 @@ import Navbar from '@/widgets/layout/Navbar';
 import Footer from '@/widgets/layout/Footer';
 import AnimatedRoutes from './routers/AnimatedRoutes';
 import FloatingCart from '@/widgets/cart/FloatingCart';
-import FloatingCTA from '@/shared/ui/FloatingCTA';
 import ChatBot from '@/widgets/chat/ChatBot';
 
 function App() {
@@ -22,7 +21,6 @@ function App() {
                 <main className="flex-grow">
                   <AnimatedRoutes />
                   <FloatingCart />
-                  <FloatingCTA />
                   <ChatBot />
                 </main>
                 <Footer />

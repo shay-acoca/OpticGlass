@@ -1,6 +1,15 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, Package, CreditCard, RefreshCw, Shield, Truck, HelpCircle, Mail, Phone, Clock } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import {
+  ChevronDown,
+  Package,
+  CreditCard,
+  Shield,
+  Truck,
+  HelpCircle,
+  Mail,
+} from 'lucide-react';
 
 const FAQPage = () => {
   
@@ -9,99 +18,59 @@ const FAQPage = () => {
 
   const categories = [
     { id: 'all', label: 'All', icon: HelpCircle },
-    { id: 'shipping', label: 'Shipping', icon: Truck },
+    { id: 'demo', label: 'The demo', icon: Shield },
+    { id: 'orders', label: 'Orders', icon: Package },
     { id: 'payment', label: 'Payment', icon: CreditCard },
-    { id: 'returns', label: 'Returns', icon: RefreshCw },
-    { id: 'warranty', label: 'Warranty', icon: Shield },
-    { id: 'products', label: 'Products', icon: Package }
+    { id: 'products', label: 'Frames', icon: Truck },
   ];
 
+  // Honest answers: OpticGlass is a portfolio demo, not a shop.
   const faqs = [
     {
-      category: 'shipping',
-      question: 'What are the delivery times?',
-      answer: 'We deliver in 2-4 business days in France. For international orders, allow 5-10 business days. Shipping is free for all orders over ₪100.'
+      category: 'demo',
+      question: 'Is OpticGlass a real shop?',
+      answer: 'No. OpticGlass is a portfolio project by Shay Acoca. The houses, showrooms and prices are fictional, nothing is sold and nothing ships.',
     },
     {
-      category: 'shipping',
-      question: 'Can I track my order?',
-      answer: 'Yes! Once your order has shipped, you will receive an email with a tracking number. You can track your package in real-time from your account or directly on the carrier\'s website.'
+      category: 'demo',
+      question: 'Are the houses real brands?',
+      answer: 'No. Soléra, Aurélia, Orion and the other houses are invented for the demo. The designer names on the home page are an editorial reference only: OpticGlass is not affiliated with them and is not an authorised retailer.',
     },
     {
-      category: 'shipping',
-      question: 'Do you ship internationally?',
-      answer: 'Yes, we ship to over 50 countries. Shipping costs and times vary depending on the destination. Check our Shipping page for more details.'
+      category: 'demo',
+      question: 'What is built behind the pages?',
+      answer: 'A React front end and a Node.js / Express API with MongoDB: accounts with JWT, a cart, favourites, demo orders priced by the server, a contact form and an admin dashboard.',
+    },
+    {
+      category: 'orders',
+      question: 'What happens when I place an order?',
+      answer: 'The API checks stock and prices on the server, applies the promo code if it exists, and records a demo order in your account. No payment is taken.',
+    },
+    {
+      category: 'orders',
+      question: 'Can I cancel an order?',
+      answer: 'Yes, from your orders page, as long as an admin has not marked it as shipped. The stock is given back.',
+    },
+    {
+      category: 'orders',
+      question: 'Which promo codes work?',
+      answer: 'OPTIC10 (10% off), WELCOME20 (20% off a first order), VIP30 (30% off) and FREESHIP (free shipping). Shipping is free from 500 ₪, otherwise 25 ₪.',
     },
     {
       category: 'payment',
-      question: 'What payment methods do you accept?',
-      answer: 'We accept credit cards (Visa, Mastercard, American Express), PayPal, Apple Pay, Google Pay, and installment payments via our partner.'
-    },
-    {
-      category: 'payment',
-      question: 'Is payment secure?',
-      answer: 'Absolutely! All transactions are encrypted with 256-bit SSL protocol. We do not store any banking data. Your payments are processed by PCI-DSS certified providers.'
-    },
-    {
-      category: 'payment',
-      question: 'Can I pay in installments?',
-      answer: 'Yes, for any purchase over ₪100, you can pay in 3 or 4 installments free of charge. This option is automatically proposed to you at checkout.'
-    },
-    {
-      category: 'returns',
-      question: 'What is your return policy?',
-      answer: 'You have 30 days to return your glasses if they do not suit you. Returns are free and refunds are processed within 5-7 days after receipt.'
-    },
-    {
-      category: 'returns',
-      question: 'How do I make a return?',
-      answer: 'Log in to your account, select the order, and click "Return an item". Print the prepaid return label and drop off your package at a relay point.'
-    },
-    {
-      category: 'returns',
-      question: 'Can I exchange my glasses?',
-      answer: 'Yes! If you want another model, make a return and place a new order. You can also contact our customer service for a direct exchange.'
-    },
-    {
-      category: 'warranty',
-      question: 'What warranty do you offer?',
-      answer: 'All our glasses benefit from a 2-year manufacturer\'s warranty covering manufacturing defects. We also offer a 6-month breakage warranty with proof of purchase.'
-    },
-    {
-      category: 'warranty',
-      question: 'Are the glasses authentic?',
-      answer: '100% authentic! We are authorized retailers for all our brands. Each pair comes with its certificate of authenticity, original case, and manufacturer\'s warranty.'
-    },
-    {
-      category: 'warranty',
-      question: 'What if my glasses break?',
-      answer: 'Contact our customer service with your order number and photos. If the breakage is covered by the warranty, we will proceed with a free exchange or repair.'
+      question: 'Do you ask for my card?',
+      answer: 'Never. The checkout has no card form: enter a delivery address, review the order and place it as a demo order.',
     },
     {
       category: 'products',
-      question: 'How do I choose the right size?',
-      answer: 'Each product page indicates dimensions (lens width, bridge, temples). Compare with your current glasses or use our size guide available on each product page.'
+      question: 'Do the sunglasses protect against UV?',
+      answer: 'The demo does not describe lens specifications. Through the Lens is an aesthetic simulation of tints: it does not show UV protection, polarisation or prescription lenses.',
     },
     {
       category: 'products',
-      question: 'Are the lenses polarized?',
-      answer: 'It depends on the model. Glasses with polarized lenses are clearly indicated in the description. This technology reduces glare and improves visual comfort.'
+      question: 'How do I find a frame?',
+      answer: 'Use the collection filters: optical or sun, gender, shape, material and price. The results update the address bar, so a filtered list can be shared.',
     },
-    {
-      category: 'products',
-      question: 'Can I order corrective lenses?',
-      answer: 'Yes! Select the "Corrective Lenses" option on the product page. You can then enter your prescription or send it to us by email after ordering.'
-    },
-    {
-      category: 'products',
-      question: 'How do I care for my glasses?',
-      answer: 'Clean your glasses with a microfiber cloth and suitable cleaning spray. Avoid abrasive products. Always store them in their case to protect them.'
-    },
-    {
-      category: 'products',
-      question: 'Do you offer protective cases?',
-      answer: 'Each pair is delivered with its original brand case. We also offer premium cases and accessories in our shop.'
-    }
   ];
 
   const filteredFaqs = selectedCategory === 'all' 
@@ -206,25 +175,21 @@ const FAQPage = () => {
             Our team is available 7/7 to answer all your questions
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="bg-primary hover:bg-[#d4af37] text-white px-8 py-3 rounded-lg font-medium transition-colors"
+            <Link
+              to="/contact"
+              className="inline-flex min-h-[44px] items-center bg-primary hover:bg-[#d4af37] text-black px-8 py-3 rounded-lg font-medium transition-colors"
             >
-              Contact Support
-            </motion.button>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="bg-white/10 hover:bg-white/20 text-white px-8 py-3 rounded-lg font-medium transition-colors border border-white/20"
+              Contact form
+            </Link>
+            <Link
+              to="/through-the-lens"
+              className="inline-flex min-h-[44px] items-center bg-white/10 hover:bg-white/20 text-white px-8 py-3 rounded-lg font-medium transition-colors border border-white/20"
             >
-              Live Chat
-            </motion.button>
+              Lens studio
+            </Link>
           </div>
           <p className="text-gray-400 text-sm mt-6 flex items-center justify-center gap-4 flex-wrap">
-            <span className="flex items-center gap-1"><Mail size={14} /> support@opticglass.com</span>
-            <span className="flex items-center gap-1"><Phone size={14} /> +33 1 23 45 67 89</span>
-            <span className="flex items-center gap-1"><Clock size={14} /> Mon-Sun 9am-8pm</span>
+            <span className="flex items-center gap-1"><Mail size={14} /> Questions about the code: use the contact form</span>
           </p>
         </motion.div>
       </div>

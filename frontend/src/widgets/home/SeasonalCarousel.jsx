@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { getCurrentSeason, getSeasonTheme } from '@/shared/lib/seasons';
@@ -21,7 +22,7 @@ const SeasonalCarousel = () => {
       season: 'summer',
       image: 'https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=1200&q=80',
       title: 'Summer Collection 2026',
-      subtitle: 'Sun & Protection',
+      subtitle: 'Sun & Light',
       color: '#FFD700',
     },
     {
@@ -87,7 +88,7 @@ const SeasonalCarousel = () => {
               >
                 <span className="w-2 h-2 bg-white rounded-full animate-pulse" />
                 <span className="text-white text-sm font-medium uppercase tracking-wider">
-                  Nouvelle Collection
+                  New Collection
                 </span>
               </motion.div>
 
@@ -118,12 +119,18 @@ const SeasonalCarousel = () => {
                 transition={{ delay: 0.7 }}
                 className="flex gap-4"
               >
-                <button className="px-8 py-3 bg-white text-black font-medium rounded-lg hover:bg-gray-100 transition-all duration-300 shadow-lg">
-                  Discover
-                </button>
-                <button className="px-8 py-3 bg-red-600 text-white font-medium rounded-lg hover:bg-red-700 transition-all duration-300 shadow-lg">
+                <Link
+                  to={slides[currentSlide].season === 'summer' ? '/sunglasses' : '/glasses'}
+                  className="inline-flex min-h-[44px] items-center px-8 py-3 bg-white text-black font-medium rounded-lg hover:bg-gray-100 transition-all duration-300 shadow-lg"
+                >
                   View Collection
-                </button>
+                </Link>
+                <Link
+                  to="/through-the-lens"
+                  className="inline-flex min-h-[44px] items-center px-8 py-3 bg-red-600 text-white font-medium rounded-lg hover:bg-red-700 transition-all duration-300 shadow-lg"
+                >
+                  Try the tints
+                </Link>
               </motion.div>
             </motion.div>
           </div>

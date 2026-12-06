@@ -305,9 +305,9 @@ const Auth = () => {
                       />
                       <span className={`text-sm ${isDarkMode ? 'text-white/50' : 'text-gray-500'}`}>Remember me</span>
                     </label>
-                    <button type="button" className="text-sm text-[#c9a227] hover:underline">
-                      Forgot Password?
-                    </button>
+                    <span className={`text-xs ${isDarkMode ? 'text-white/40' : 'text-gray-500'}`} title="This demo sends no email, so passwords cannot be reset.">
+                      No password reset in this demo
+                    </span>
                   </div>
                 )}
 

@@ -1,10 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Gift, Mail, User, MessageSquare, CreditCard, Check, Sparkles, Calendar, ShoppingBag } from 'lucide-react';
-import { useCart } from '@/app/providers/CartContext';
 
 const GiftCardPage = () => {
-  const { addToCart } = useCart();
   const [formData, setFormData] = useState({
     senderName: '',
     senderEmail: '',
@@ -43,21 +41,8 @@ const GiftCardPage = () => {
 
     setLoading(true);
     try {
-      // Process gift card request
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      const giftCardProduct = {
-        _id: `gc-${Date.now()}`,
-        name: 'Optic Glass Gift Card',
-        brand: 'Optic Glass',
-        price: parseInt(formData.amount),
-        image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=800&auto=format&fit=crop',
-        type: 'gift_card',
-        customization: { ...formData }
-      };
-
-      addToCart(giftCardProduct, 1);
-      
+      // Gift cards are a design preview: the demo API sells only frames, so
+      // nothing is added to the cart and no card is issued.
       setSubmitted(true);
       setTimeout(() => {
         setSubmitted(false);
@@ -72,7 +57,7 @@ const GiftCardPage = () => {
         });
       }, 3000);
     } catch (error) {
-      console.error('Error adding to cart', error);
+      console.error('Gift card preview failed', error);
     } finally {
       setLoading(false);
     }
@@ -346,12 +331,12 @@ const GiftCardPage = () => {
                     ) : submitted ? (
                         <>
                             <Check size={24} />
-                            Card added to cart!
+                            Preview ready: gift cards cannot be ordered in this demo
                         </>
                     ) : (
                         <>
                             <ShoppingBag className="w-5 h-5" />
-                            Add to Cart - {formData.amount} ₪
+                            Preview the card - {formData.amount} ₪
                         </>
                     )}
                 </motion.button>

@@ -1,39 +1,29 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Package, 
-  Truck, 
-  CheckCircle, 
-  Clock, 
+import {
+  Package,
+  Truck,
+  CheckCircle,
+  Clock,
   XCircle,
-  ChevronRight,
   Eye,
   MapPin,
   X,
   Calendar,
   CreditCard,
   Phone,
-  RefreshCw,
   Filter,
-  ShoppingBag,
-  Receipt,
   AlertCircle,
   Download,
-  Star,
   Search,
   Copy,
   Glasses,
   CheckCheck,
   Ban,
-  Sparkles,
   ArrowRight,
   ChevronDown,
   Printer,
-  RotateCcw,
-  Shield,
-  Award,
-  Heart
 } from 'lucide-react';
 import api from '@/shared/api/api';
 import { useTheme } from '@/app/providers/ThemeContext';
@@ -54,11 +44,6 @@ const OrdersPage = () => {
   const [cancelOrder, setCancelOrder] = useState(null);
   const [cancelReason, setCancelReason] = useState('');
   const [cancelLoading, setCancelLoading] = useState(false);
-  const [showReviewModal, setShowReviewModal] = useState(false);
-  const [reviewOrder, setReviewOrder] = useState(null);
-  const [reviewRating, setReviewRating] = useState(5);
-  const [reviewText, setReviewText] = useState('');
-  const [reviewLoading, setReviewLoading] = useState(false);
   const [copiedOrderId, setCopiedOrderId] = useState(null);
   const [expandedOrder, setExpandedOrder] = useState(null);
   const [showInvoiceModal, setShowInvoiceModal] = useState(false);
@@ -117,70 +102,18 @@ const OrdersPage = () => {
     setFilteredOrders(result);
   }, [activeFilter, orders, searchTerm, sortBy]);
 
-  const sampleOrders = [
-    {
-      _id: '1',
-      orderNumber: 'OG-2024-001',
-      createdAt: new Date(),
-      status: 'pending',
-      totalAmount: 1250,
-      items: [
-        { product: { _id: 'p1', name: 'Aviator Classic', brand: 'Soléra', images: ['/images/products/optical-01.jpg'] }, quantity: 1, price: 890 },
-        { product: { _id: 'p2', name: 'Round Vintage', brand: 'Optic Glass', images: ['/images/products/optical-02.jpg'] }, quantity: 1, price: 360 },
-      ],
-      shippingAddress: { firstName: 'Jean', lastName: 'Dupont', street: '123 Rue de la Paix', postalCode: '75001', city: 'Paris', country: 'France', phone: '+33 6 12 34 56 78' },
-    },
-    {
-      _id: '2',
-      orderNumber: 'OG-2024-002',
-      createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
-      status: 'shipped',
-      totalAmount: 1680,
-      items: [
-        { product: { _id: 'p3', name: 'Lumina SoReal', brand: 'Lumina', images: ['/images/products/sun-01.jpg'] }, quantity: 1, price: 1680 },
-      ],
-      shippingAddress: { firstName: 'Jean', lastName: 'Dupont', street: '123 Rue de la Paix', postalCode: '75001', city: 'Paris', country: 'France', phone: '+33 6 12 34 56 78' },
-    },
-    {
-      _id: '3',
-      orderNumber: 'OG-2024-003',
-      createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
-      status: 'delivered',
-      totalAmount: 2150,
-      items: [
-        { product: { _id: 'p4', name: 'Aurélia GG', brand: 'Aurélia', images: ['/images/products/optical-05.jpg'] }, quantity: 1, price: 1580 },
-        { product: { _id: 'p5', name: 'Cat Eye Elite', brand: 'Optic Glass', images: ['/images/products/optical-08.jpg'] }, quantity: 1, price: 570 },
-      ],
-      shippingAddress: { firstName: 'Jean', lastName: 'Dupont', street: '123 Rue de la Paix', postalCode: '75001', city: 'Paris', country: 'France', phone: '+33 6 12 34 56 78' },
-    },
-    {
-      _id: '4',
-      orderNumber: 'OG-2024-004',
-      createdAt: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000),
-      status: 'delivered',
-      totalAmount: 890,
-      reviewed: true,
-      items: [
-        { product: { _id: 'p6', name: 'Zenith Pro', brand: 'Zenith', images: ['/images/products/sun-05.jpg'] }, quantity: 1, price: 890 },
-      ],
-      shippingAddress: { firstName: 'Jean', lastName: 'Dupont', street: '123 Rue de la Paix', postalCode: '75001', city: 'Paris', country: 'France', phone: '+33 6 12 34 56 78' },
-    },
-  ];
+  // Orders created before order numbers existed fall back to the end of their id.
+  const ref = (o) => o.orderNumber || String(o._id).slice(-8).toUpperCase();
 
   const fetchOrders = async () => {
     setLoading(true);
     setError(null);
     try {
       const response = await api.get('/orders/my-orders');
-      if (response.data.data && response.data.data.length > 0) {
-        setOrders(response.data.data);
-      } else {
-        setOrders(sampleOrders);
-      }
-    } catch (error) {
-      console.error('Error loading orders:', error);
-      // Use sample data as fallback
-      setOrders(sampleOrders);
+      setOrders(response.data.data || []);
+    } catch (err) {
+      setOrders([]);
+      setError(err.response?.data?.message || 'Your orders could not be loaded. Please try again in a moment.');
     } finally {
       setLoading(false);
     }
@@ -188,58 +121,18 @@ const OrdersPage = () => {
 
   const handleCancelOrder = async () => {
     if (!cancelOrder || !cancelReason) return;
-    
+
     setCancelLoading(true);
     try {
-      await api.patch(`/orders/${cancelOrder._id}/cancel`, { reason: cancelReason });
-      setOrders(orders.map(o => 
-        o._id === cancelOrder._id ? { ...o, status: 'cancelled' } : o
-      ));
-      setShowCancelModal(false);
-      setCancelOrder(null);
-      setCancelReason('');
-    } catch (error) {
-      console.error('Error cancelling order:', error);
-      // Still update locally for demo
-      setOrders(orders.map(o => 
-        o._id === cancelOrder._id ? { ...o, status: 'cancelled' } : o
-      ));
-      setShowCancelModal(false);
-      setCancelOrder(null);
-      setCancelReason('');
+      const { data } = await api.patch(`/orders/${cancelOrder._id}/cancel`, { reason: cancelReason });
+      setOrders(orders.map(o => (o._id === cancelOrder._id ? { ...o, status: data.data?.status || 'cancelled' } : o)));
+    } catch (err) {
+      setError(err.response?.data?.message || 'The order could not be cancelled. Please try again.');
     } finally {
+      setShowCancelModal(false);
+      setCancelOrder(null);
+      setCancelReason('');
       setCancelLoading(false);
-    }
-  };
-
-  const handleSubmitReview = async () => {
-    if (!reviewOrder) return;
-    
-    setReviewLoading(true);
-    try {
-      await api.post(`/orders/${reviewOrder._id}/review`, { 
-        rating: reviewRating, 
-        comment: reviewText 
-      });
-      setOrders(orders.map(o => 
-        o._id === reviewOrder._id ? { ...o, reviewed: true } : o
-      ));
-      setShowReviewModal(false);
-      setReviewOrder(null);
-      setReviewRating(5);
-      setReviewText('');
-    } catch (error) {
-      console.error('Error submitting review:', error);
-      // Still update locally for demo
-      setOrders(orders.map(o => 
-        o._id === reviewOrder._id ? { ...o, reviewed: true } : o
-      ));
-      setShowReviewModal(false);
-      setReviewOrder(null);
-      setReviewRating(5);
-      setReviewText('');
-    } finally {
-      setReviewLoading(false);
     }
   };
 
@@ -257,10 +150,11 @@ const OrdersPage = () => {
   const downloadInvoice = () => {
     // Create a simple invoice content
     const invoice = `
-OPTIC GLASS - INVOICE
-=====================
+OPTICGLASS - DEMO ORDER SUMMARY
+===============================
+Portfolio demo: not a tax invoice, no payment was taken.
 
-Order Number: ${invoiceOrder.orderNumber}
+Order Number: ${ref(invoiceOrder)}
 Date: ${formatDate(invoiceOrder.createdAt)}
 
 ITEMS:
@@ -268,8 +162,9 @@ ${invoiceOrder.items.map(item =>
   `- ${item.product?.name || 'Product'} x${item.quantity} - ${(item.price * item.quantity).toLocaleString()} ₪`
 ).join('\n')}
 
-Subtotal: ${invoiceOrder.totalAmount.toLocaleString()} ₪
-Shipping: Free
+Subtotal: ${(invoiceOrder.subtotal ?? invoiceOrder.totalAmount).toLocaleString()} ₪
+Discount: -${(invoiceOrder.discount || 0).toLocaleString()} ₪
+Shipping: ${(invoiceOrder.shipping || 0).toLocaleString()} ₪
 -----------------------
 TOTAL: ${invoiceOrder.totalAmount.toLocaleString()} ₪
 
@@ -278,15 +173,14 @@ ${invoiceOrder.shippingAddress?.firstName} ${invoiceOrder.shippingAddress?.lastN
 ${invoiceOrder.shippingAddress?.street}
 ${invoiceOrder.shippingAddress?.postalCode} ${invoiceOrder.shippingAddress?.city}
 
-Thank you for your purchase!
-www.opticglass.com
+OpticGlass is a portfolio project: nothing ships.
     `;
     
     const blob = new Blob([invoice], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `invoice-${invoiceOrder.orderNumber}.txt`;
+    a.download = `opticglass-demo-order-${ref(invoiceOrder)}.txt`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -362,9 +256,9 @@ www.opticglass.com
   const getTrackingSteps = (order) => {
     const steps = [
       { status: 'pending', label: 'Order Placed', description: 'Your order has been received' },
-      { status: 'validated', label: 'Order Confirmed', description: 'Payment verified and order confirmed' },
-      { status: 'shipped', label: 'Shipped', description: 'Your order is on its way' },
-      { status: 'delivered', label: 'Delivered', description: 'Order delivered successfully' },
+      { status: 'validated', label: 'Order Confirmed', description: 'Demo order confirmed (no payment taken)' },
+      { status: 'shipped', label: 'Shipped', description: 'Set by an admin in this demo: nothing actually ships' },
+      { status: 'delivered', label: 'Delivered', description: 'Set by an admin in this demo' },
     ];
 
     const statusOrder = ['pending', 'validated', 'shipped', 'delivered'];
@@ -690,7 +584,7 @@ www.opticglass.com
                             </button>
                           </div>
                           <h3 className={`font-medium text-lg mb-1 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-                            #{order.orderNumber}
+                            #{ref(order)}
                           </h3>
                           <div className={`flex items-center gap-3 text-sm ${isDarkMode ? 'text-white/40' : 'text-gray-500'}`}>
                             <span className="flex items-center gap-1">
@@ -758,7 +652,7 @@ www.opticglass.com
                       {/* Order Total */}
                       <div className={`flex justify-between items-center mt-4 pt-4 border-t ${isDarkMode ? 'border-white/10' : 'border-gray-100'}`}>
                         <span className={`text-sm ${isDarkMode ? 'text-white/50' : 'text-gray-500'}`}>
-                          {order.items.reduce((acc, item) => acc + item.quantity, 0)} items • Free shipping
+                          {order.items.reduce((acc, item) => acc + item.quantity, 0)} items • {order.shipping ? `${order.shipping} ₪ shipping` : 'Free shipping'}
                         </span>
                         <div className="text-right">
                           <span className={`text-sm ${isDarkMode ? 'text-white/40' : 'text-gray-400'}`}>Total</span>
@@ -811,15 +705,6 @@ www.opticglass.com
                         </button>
                       )}
                       
-                      {order.status === 'delivered' && !order.reviewed && (
-                        <button 
-                          onClick={() => { setReviewOrder(order); setShowReviewModal(true); }}
-                          className="flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-[#c9a227] to-[#d4af37] text-black border border-[#c9a227] transition-all font-medium text-sm uppercase tracking-wider hover:shadow-[0_0_20px_rgba(201,162,39,0.3)]"
-                        >
-                          <Star size={16} />
-                          Review
-                        </button>
-                      )}
                     </div>
                   </motion.div>
                 ))}
@@ -879,7 +764,7 @@ www.opticglass.com
               <div className="sticky top-0 bg-white border-b p-6 flex items-center justify-between">
                 <div>
                   <h2 className="text-2xl font-bold">Order Details</h2>
-                  <p className="text-gray-500">#{selectedOrder.orderNumber}</p>
+                  <p className="text-gray-500">#{ref(selectedOrder)}</p>
                 </div>
                 <button
                   onClick={() => setSelectedOrder(null)}
@@ -951,15 +836,21 @@ www.opticglass.com
                   <div className="bg-gray-50 rounded-xl p-4 space-y-2">
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-500">Subtotal</span>
-                      <span>{selectedOrder.totalAmount.toLocaleString()} ₪</span>
+                      <span>{(selectedOrder.subtotal ?? selectedOrder.totalAmount).toLocaleString()} ₪</span>
                     </div>
+                    {selectedOrder.discount > 0 && (
+                      <div className="flex justify-between text-sm text-green-600">
+                        <span>Discount{selectedOrder.promoCode ? ` (${selectedOrder.promoCode})` : ''}</span>
+                        <span>-{selectedOrder.discount.toLocaleString()} ₪</span>
+                      </div>
+                    )}
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-500">Shipping</span>
-                      <span className="text-green-600">Free</span>
+                      <span>{selectedOrder.shipping ? `${selectedOrder.shipping} ₪` : 'Free'}</span>
                     </div>
                     <div className="flex justify-between text-sm">
-                      <span className="text-gray-500">Tax</span>
-                      <span>Included</span>
+                      <span className="text-gray-500">Payment</span>
+                      <span>Demo · none taken</span>
                     </div>
                     <div className="border-t pt-2 flex justify-between font-bold text-lg">
                       <span>Total</span>
@@ -1042,7 +933,7 @@ www.opticglass.com
               <div className="border-b p-6 flex items-center justify-between">
                 <div>
                   <h2 className="text-2xl font-bold">Track Order</h2>
-                  <p className="text-gray-500">#{trackingOrder.orderNumber}</p>
+                  <p className="text-gray-500">#{ref(trackingOrder)}</p>
                 </div>
                 <button
                   onClick={() => setShowTrackingModal(false)}
@@ -1145,7 +1036,7 @@ www.opticglass.com
                   </div>
                   <div>
                     <h2 className="text-xl font-bold text-white">Cancel Order</h2>
-                    <p className="text-white/50 text-sm">#{cancelOrder.orderNumber}</p>
+                    <p className="text-white/50 text-sm">#{ref(cancelOrder)}</p>
                   </div>
                 </div>
               </div>
@@ -1199,106 +1090,6 @@ www.opticglass.com
         )}
       </AnimatePresence>
 
-      {/* Review Modal */}
-      <AnimatePresence>
-        {showReviewModal && reviewOrder && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4"
-            onClick={() => setShowReviewModal(false)}
-          >
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-[#1a1a1a] border border-white/10 rounded-2xl shadow-2xl max-w-md w-full"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="p-6 border-b border-white/10">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-[#c9a227]/20 rounded-xl flex items-center justify-center">
-                    <Star size={24} className="text-[#c9a227]" />
-                  </div>
-                  <div>
-                    <h2 className="text-xl font-bold text-white">Rate Your Order</h2>
-                    <p className="text-white/50 text-sm">#{reviewOrder.orderNumber}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-6 space-y-6">
-                {/* Star Rating */}
-                <div className="text-center">
-                  <p className="text-white/70 mb-4">How was your experience?</p>
-                  <div className="flex justify-center gap-2">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <motion.button
-                        key={star}
-                        whileHover={{ scale: 1.2 }}
-                        whileTap={{ scale: 0.9 }}
-                        onClick={() => setReviewRating(star)}
-                        className="p-1"
-                      >
-                        <Star
-                          size={36}
-                          className={`transition-colors ${
-                            star <= reviewRating
-                              ? 'text-[#c9a227] fill-[#c9a227]'
-                              : 'text-white/20'
-                          }`}
-                        />
-                      </motion.button>
-                    ))}
-                  </div>
-                  <p className="text-[#c9a227] font-medium mt-2">
-                    {reviewRating === 5 ? 'Excellent!' : reviewRating === 4 ? 'Very Good' : reviewRating === 3 ? 'Good' : reviewRating === 2 ? 'Fair' : 'Poor'}
-                  </p>
-                </div>
-
-                {/* Review Text */}
-                <div>
-                  <label className="block text-sm font-medium text-white/70 mb-2">
-                    Share your thoughts (optional)
-                  </label>
-                  <textarea
-                    value={reviewText}
-                    onChange={(e) => setReviewText(e.target.value)}
-                    placeholder="Tell us about your experience..."
-                    rows={4}
-                    className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-white placeholder-white/30 focus:outline-none focus:border-[#c9a227] transition resize-none"
-                  />
-                </div>
-              </div>
-
-              <div className="p-6 border-t border-white/10 flex gap-3">
-                <button
-                  onClick={() => { setShowReviewModal(false); setReviewOrder(null); setReviewRating(5); setReviewText(''); }}
-                  className="flex-1 py-3 px-4 bg-white/10 text-white font-medium rounded-xl hover:bg-white/20 transition"
-                >
-                  Cancel
-                </button>
-                <button
-                  onClick={handleSubmitReview}
-                  disabled={reviewLoading}
-                  className="flex-1 py-3 px-4 bg-[#c9a227] text-black font-medium rounded-xl hover:bg-[#d4af37] transition disabled:opacity-50 flex items-center justify-center gap-2"
-                >
-                  {reviewLoading ? (
-                    <div className="w-5 h-5 border-2 border-black/30 border-t-black rounded-full animate-spin" />
-                  ) : (
-                    <>
-                      <Star size={18} />
-                      Submit Review
-                    </>
-                  )}
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* Invoice Modal */}
       <AnimatePresence>
         {showInvoiceModal && invoiceOrder && (
@@ -1320,11 +1111,11 @@ www.opticglass.com
               <div className="p-6 border-b bg-gradient-to-r from-[#c9a227] to-amber-500">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h1 className="text-2xl font-bold text-black">INVOICE</h1>
-                    <p className="text-black/70">Optic Glass</p>
+                    <h1 className="text-2xl font-bold text-black">ORDER SUMMARY</h1>
+                    <p className="text-black/70">OpticGlass · demo, not a tax invoice</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-black font-mono font-bold">#{invoiceOrder.orderNumber}</p>
+                    <p className="text-black font-mono font-bold">#{ref(invoiceOrder)}</p>
                     <p className="text-black/70 text-sm">{formatDate(invoiceOrder.createdAt)}</p>
                   </div>
                 </div>
@@ -1368,15 +1159,21 @@ www.opticglass.com
                 <div className="bg-gray-50 rounded-xl p-4 space-y-2">
                   <div className="flex justify-between text-sm">
                     <span className="text-gray-500">Subtotal</span>
-                    <span>{invoiceOrder.totalAmount.toLocaleString()} ₪</span>
+                    <span>{(invoiceOrder.subtotal ?? invoiceOrder.totalAmount).toLocaleString()} ₪</span>
                   </div>
+                  {invoiceOrder.discount > 0 && (
+                    <div className="flex justify-between text-sm text-green-600">
+                      <span>Discount{invoiceOrder.promoCode ? ` (${invoiceOrder.promoCode})` : ''}</span>
+                      <span>-{invoiceOrder.discount.toLocaleString()} ₪</span>
+                    </div>
+                  )}
                   <div className="flex justify-between text-sm">
                     <span className="text-gray-500">Shipping</span>
-                    <span className="text-green-600">Free</span>
+                    <span>{invoiceOrder.shipping ? `${invoiceOrder.shipping} ₪` : 'Free'}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-500">VAT (17%)</span>
-                    <span>Included</span>
+                    <span className="text-gray-500">Payment</span>
+                    <span>Demo · none taken</span>
                   </div>
                   <div className="border-t pt-2 flex justify-between font-bold text-lg">
                     <span>Total</span>
@@ -1386,8 +1183,7 @@ www.opticglass.com
 
                 {/* Footer Note */}
                 <p className="text-center text-gray-400 text-xs">
-                  Thank you for shopping with Optic Glass!<br />
-                  www.opticglass.com • contact@opticglass.com
+                  OpticGlass is a portfolio demo: no payment was taken and nothing ships.
                 </p>
               </div>
 

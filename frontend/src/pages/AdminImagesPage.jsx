@@ -42,7 +42,7 @@ const AdminImagesPage = () => {
     if (!file) return;
 
     if (!file.type.startsWith('image/')) {
-      alert('Veuillez sélectionner une image (JPG, PNG, etc.)');
+      alert('Please choose an image file (JPG, PNG…).');
       return;
     }
 
@@ -234,12 +234,12 @@ const AdminImagesPage = () => {
                         ) : status === 'success' ? (
                           <>
                             <Check size={20} />
-                            Fait
+                            Done
                           </>
                         ) : (
                           <>
                             <Upload size={20} />
-                            Télécharger
+                            Upload
                           </>
                         )}
                       </button>

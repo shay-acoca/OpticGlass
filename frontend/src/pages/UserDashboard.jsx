@@ -4,7 +4,17 @@ import { useAuth } from '@/app/providers/AuthContext';
 import { useTheme } from '@/app/providers/ThemeContext';
 import { useFavorites } from '@/app/providers/FavoritesContext';
 import { useCart } from '@/app/providers/CartContext';
-import { Package, Heart, User, LogOut, ShoppingBag, MapPin, CreditCard, Settings, ChevronRight, Sparkles, Crown } from 'lucide-react';
+import {
+  Package,
+  Heart,
+  User,
+  LogOut,
+  MapPin,
+  Settings,
+  ChevronRight,
+  Sparkles,
+  Crown,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import api from '@/shared/api/api';
 
@@ -28,17 +38,16 @@ const UserDashboard = () => {
   useEffect(() => {
     const fetchOrdersCount = async () => {
       try {
-        const response = await api.get('/orders');
-        const orders = response.data.data || response.data || [];
+        const response = await api.get('/orders/my-orders');
+        const orders = response.data.data || [];
         // Count active orders (not delivered or cancelled)
         const activeOrders = orders.filter(o => 
           o.status !== 'delivered' && o.status !== 'cancelled'
         );
         setOrdersCount(activeOrders.length);
         
-        // Calculate loyalty points based on total spent
-        const totalSpent = orders.reduce((sum, order) => sum + (order.total || 0), 0);
-        setLoyaltyPoints(Math.floor(totalSpent * 10)); // 10 points per ₪ spent
+        const placed = orders.filter((o) => o.status !== 'cancelled');
+        setLoyaltyPoints(placed.reduce((sum, order) => sum + (order.totalAmount || 0), 0));
       } catch (error) {
         console.error('Error fetching orders:', error);
         setOrdersCount(0);
@@ -51,16 +60,15 @@ const UserDashboard = () => {
   const stats = [
     { label: 'Active Orders', value: ordersCount.toString(), icon: Package, to: '/orders' },
     { label: 'Wishlist Items', value: getFavoritesCount().toString(), icon: Heart, to: '/favorites' },
-    { label: 'Loyalty Points', value: loyaltyPoints.toLocaleString(), icon: Crown, to: null },
+    { label: 'Demo orders total', value: `${loyaltyPoints.toLocaleString()} ₪`, icon: Crown, to: '/orders' },
   ];
 
   const menuItems = [
-    { title: 'My Orders', icon: Package, desc: 'Track, return, or buy things again', to: '/orders' },
+    { title: 'My Orders', icon: Package, desc: 'Follow or cancel your demo orders', to: '/orders' },
     { title: 'My Favorites', icon: Heart, desc: 'View your saved items', to: '/favorites' },
     { title: 'Profile Settings', icon: User, desc: 'Edit login, name, and mobile number', to: '/profile?tab=profile' },
-    { title: 'Addresses', icon: MapPin, desc: 'Manage delivery addresses', to: '/profile?tab=addresses' },
-    { title: 'Payment Methods', icon: CreditCard, desc: 'Manage cards and billing', to: '/profile?tab=payments' },
-    { title: 'Settings', icon: Settings, desc: 'Notifications and preferences', to: '/profile?tab=settings' },
+    { title: 'Addresses', icon: MapPin, desc: 'Where your demo orders were sent', to: '/profile?tab=addresses' },
+    { title: 'Settings', icon: Settings, desc: 'Download your data, delete your account', to: '/profile?tab=settings' },
   ];
 
   return (

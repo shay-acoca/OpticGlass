@@ -12,7 +12,7 @@ const StoresPage = () => {
     {
       id: 1,
       name: 'Optic Glass Paris Champs-Élysées',
-      address: '75 Avenue des Champs-Élysées, 75008 Paris',
+      address: 'Champs-Élysées area, Paris',
       hours: 'Mon-Sat: 10am-8pm, Sun: 11am-7pm',
       city: 'Paris',
       lat: 48.8698,
@@ -22,7 +22,7 @@ const StoresPage = () => {
     {
       id: 2,
       name: 'Optic Glass Lyon Part-Dieu',
-      address: '17 Rue du Docteur Borchut, 69003 Lyon',
+      address: 'Part-Dieu area, Lyon',
       hours: 'Mon-Sat: 9:30am-7:30pm',
       city: 'Lyon',
       lat: 45.7603,
@@ -32,7 +32,7 @@ const StoresPage = () => {
     {
       id: 3,
       name: 'Optic Glass Marseille Vieux-Port',
-      address: '45 Quai du Port, 13002 Marseille',
+      address: 'Vieux-Port area, Marseille',
       hours: 'Mon-Sat: 10am-7pm',
       city: 'Marseille',
       lat: 43.2965,
@@ -42,7 +42,7 @@ const StoresPage = () => {
     {
       id: 4,
       name: 'Optic Glass Bordeaux Centre',
-      address: '28 Cours de l\'Intendance, 33000 Bordeaux',
+      address: 'City centre, Bordeaux',
       hours: 'Mon-Sat: 10am-7pm',
       city: 'Bordeaux',
       lat: 44.8378,
@@ -52,7 +52,7 @@ const StoresPage = () => {
     {
       id: 5,
       name: 'Optic Glass Nice Promenade',
-      address: '12 Promenade des Anglais, 06000 Nice',
+      address: 'Promenade area, Nice',
       hours: 'Mon-Sat: 9:30am-7:30pm, Sun: 10am-6pm',
       city: 'Nice',
       lat: 43.6947,
@@ -62,7 +62,7 @@ const StoresPage = () => {
     {
       id: 6,
       name: 'Optic Glass Toulouse Capitole',
-      address: '8 Place du Capitole, 31000 Toulouse',
+      address: 'Capitole area, Toulouse',
       hours: 'Mon-Sat: 10am-7pm',
       city: 'Toulouse',
       lat: 43.6043,
@@ -166,6 +166,8 @@ const StoresPage = () => {
                       </span>
                     </div>
                     <motion.button
+                      type="button"
+                      aria-label={`Show ${store.city} on the map`}
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
                       className={`p-3 rounded-full transition-colors ${
@@ -187,15 +189,7 @@ const StoresPage = () => {
                     </div>
                   </div>
 
-                  <motion.button
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="w-full mt-4 bg-primary hover:bg-[#d4af37] text-white py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2"
-                    onClick={() => window.open(`https://www.google.com/maps/search/?api=1&query=${store.lat},${store.lng}`, '_blank')}
-                  >
-                    <Navigation size={18} />
-                    Directions
-                  </motion.button>
+                  <p className="mt-4 text-xs text-gray-400">Fictional showroom: there is no store to visit at this location.</p>
                 </motion.div>
               ))
             )}
@@ -255,15 +249,13 @@ const StoresPage = () => {
               transition={{ delay: 0.5 }}
               className="mt-6 bg-white/5 backdrop-blur-md rounded-2xl p-6 border border-white/10"
             >
-              <h3 className="text-xl font-bold text-white mb-4">In-Store Services</h3>
+              <h3 className="text-xl font-bold text-white mb-4">Showroom concept</h3>
               <ul className="space-y-3">
                 {[
-                  'Personalized fitting',
-                  'Free adjustment',
-                  'Eye exam by appointment',
-                  'Express repairs',
-                  'Expert advice',
-                  '2-year warranty'
+                  'Try frames on in person',
+                  'Frame adjustment',
+                  'Style advice',
+                  'Concept only: these showrooms do not exist'
                 ].map((service, index) => (
                   <li key={index} className="flex items-center gap-3 text-gray-300">
                     <div className="w-2 h-2 bg-primary rounded-full"></div>

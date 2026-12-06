@@ -1,8 +1,15 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronRight, ChevronLeft, Sparkles, RotateCcw, Glasses, Eye, Diamond } from 'lucide-react';
+import {
+  ChevronRight,
+  ChevronLeft,
+  Sparkles,
+  RotateCcw,
+  Glasses,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '@/app/providers/ThemeContext';
+import { products as catalogue } from '@/shared/data/products';
 
 const LensRecommender = () => {
   const { isDarkMode } = useTheme();
@@ -54,32 +61,46 @@ const LensRecommender = () => {
     },
   ];
 
-  const recommendations = {
-    round: {
-      classic: ['Soléra Browline', 'Artis Classic'],
-      trendy: ['Aurélia GG-Style', 'Vespera Minimal'],
-      sporty: ['Zenith Holbrook', 'Apex Champion'],
-      bold: ['Equinox Snowdon', 'Orion Bold'],
-    },
-    oval: {
-      classic: ['Soléra Aviator', 'Artis Foldable'],
-      trendy: ['Lumina SoReal', 'Ethereal Chic'],
-      sporty: ['Zenith Radar', 'Apex Speed'],
-      bold: ['Aurélia Oversize', 'Orion Medusa'],
-    },
-    square: {
-      classic: ['Soléra Round Metal', 'Artis PO-Style'],
-      trendy: ['Vespera Geometric', 'Lumina Light'],
-      sporty: ['Zenith Sutro', 'Nova Polarized'],
-      bold: ['Equinox FT-Style', 'Ethereal Bold'],
-    },
-    heart: {
-      classic: ['Soléra Classic Square', 'Artis Retro'],
-      trendy: ['Aurélia Chic', 'Vespera Cat-Eye'],
-      sporty: ['Zenith Flak', 'Apex Active'],
-      bold: ['Lumina Club', 'Orion Statement'],
-    },
+  // Usual styling advice: frame shapes that balance each face shape.
+  const SHAPES_FOR_FACE = {
+    round: ['square', 'rectangular', 'geometric', 'browline'],
+    oval: ['aviator', 'round', 'square', 'cat-eye'],
+    square: ['round', 'cat-eye', 'oversized', 'aviator'],
+    heart: ['aviator', 'browline', 'round', 'cat-eye'],
   };
+  const SHAPES_FOR_STYLE = {
+    classic: ['browline', 'aviator', 'round'],
+    trendy: ['cat-eye', 'geometric', 'oversized'],
+    sporty: ['rectangular', 'aviator', 'square'],
+    bold: ['oversized', 'geometric', 'cat-eye'],
+  };
+  const COLOURS = {
+    black: ['Midnight Black', 'Slate Grey'],
+    brown: ['Tortoiseshell', 'Earth Brown'],
+    gold: ['Solar Gold', 'Lunar Silver'],
+    colorful: ['Ocean Blue', 'Forest Green', 'Powder Pink'],
+  };
+
+  // Picks real frames of the demo catalogue that fit the answers.
+  const recommend = (a) => {
+    const face = SHAPES_FOR_FACE[a.faceShape] || SHAPES_FOR_FACE.oval;
+    const style = SHAPES_FOR_STYLE[a.style] || [];
+    const colours = COLOURS[a.color] || [];
+    const score = (p) =>
+      (face.includes(p.frameShape) ? 3 : 0) +
+      (style.includes(p.frameShape) ? 2 : 0) +
+      ((p.colors || []).some((c) => colours.includes(c)) ? 1 : 0) +
+      (a.usage === 'fashion' && p.category === 'sunglasses' ? 1 : 0) +
+      (a.usage === 'work' && p.category === 'optical' ? 1 : 0);
+    const picks = catalogue
+      .map((p) => ({ p, s: score(p) }))
+      .filter((x) => x.s >= 3)
+      .sort((x, y) => y.s - x.s || x.p.price - y.p.price)
+      .slice(0, 4)
+      .map((x) => x.p);
+    return { picks, shape: face[0] };
+  };
+
   const handleAnswer = (value) => {
     const newAnswers = { ...answers, [questions[currentStep].id]: value };
     setAnswers(newAnswers);
@@ -88,11 +109,7 @@ const LensRecommender = () => {
       setCurrentStep(currentStep + 1);
     } else {
       setShowResults(true);
-      // Get recommendations based on face shape and style
-      const faceShape = newAnswers.faceShape || 'oval';
-      const style = newAnswers.style || 'classic';
-      const recommended = recommendations[faceShape]?.[style] || recommendations.oval.classic;
-      setRecommendedProducts(recommended);
+      setRecommendedProducts(recommend(newAnswers).picks);
     }
   };
 
@@ -240,39 +257,43 @@ const LensRecommender = () => {
               </h3>
               <div className="w-16 h-px bg-gradient-to-r from-transparent via-[#c9a227] to-transparent mx-auto mb-4" />
               <p className={`mb-8 ${isDarkMode ? 'text-white/50' : 'text-gray-500'}`}>
-                Based on your answers, here are the perfect frames for you
+                Frames of the demo collection whose shape suits your answers
               </p>
 
               <div className="grid grid-cols-2 gap-3 max-w-xl mx-auto mb-10">
                 {recommendedProducts.map((rec, index) => (
                   <motion.div
-                    key={rec}
+                    key={rec._id}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 + index * 0.1 }}
-                    className={`rounded-xl p-5 border ${
-                      isDarkMode 
-                        ? 'bg-white/5 border-white/10' 
-                        : 'bg-gray-50 border-gray-200'
-                    }`}
                   >
-                    <div className="w-10 h-10 mx-auto mb-3 bg-[#c9a227]/10 rounded-full flex items-center justify-center">
-                      <Glasses className="w-5 h-5 text-[#c9a227]" />
-                    </div>
-                    <div className={`font-serif text-sm ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>{rec}</div>
+                    <Link
+                      to={`/glasses/${rec._id}`}
+                      className={`block h-full rounded-xl border p-3 transition hover:border-[#c9a227] ${
+                        isDarkMode ? 'bg-white/5 border-white/10' : 'bg-gray-50 border-gray-200'
+                      }`}
+                    >
+                      <img src={rec.images?.[0]} alt="" loading="lazy" className="mb-3 aspect-[4/3] w-full rounded-lg bg-white object-cover" />
+                      <div className={`font-serif text-sm ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>{rec.name}</div>
+                      <div className={`text-xs ${isDarkMode ? 'text-white/50' : 'text-gray-500'}`}>
+                        {rec.brand} · {rec.frameShape} · {rec.price} ₪
+                      </div>
+                    </Link>
                   </motion.div>
                 ))}
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Link
-                  to="/glasses"
+                  to={`/glasses?shape=${recommend(answers).shape}`}
                   className="px-8 py-4 bg-[#c9a227] text-black font-semibold tracking-wider uppercase text-sm hover:bg-[#d4af37] transition-all inline-flex items-center justify-center gap-2"
                 >
-                  View Collection
+                  See every match
                   <ChevronRight size={16} />
                 </Link>
                 <button
+                  type="button"
                   onClick={restart}
                   className={`px-8 py-4 border font-semibold tracking-wider uppercase text-sm transition-all inline-flex items-center justify-center gap-2 ${
                     isDarkMode 

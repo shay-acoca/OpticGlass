@@ -96,6 +96,12 @@ export const FavoritesProvider = ({ children }) => {
     }
   }, [isAuthenticated]);
 
+  const isFavorite = useCallback((productId) => {
+    return favorites.some(
+      (fav) => fav._id === productId || fav.id === productId
+    );
+  }, [favorites]);
+
   const toggleFavorite = useCallback(async (product) => {
     const productId = product._id || product.id;
     const isFav = isFavorite(productId);
@@ -105,13 +111,7 @@ export const FavoritesProvider = ({ children }) => {
     } else {
       await addToFavorites(product);
     }
-  }, [addToFavorites, removeFromFavorites]);
-
-  const isFavorite = useCallback((productId) => {
-    return favorites.some(
-      (fav) => fav._id === productId || fav.id === productId
-    );
-  }, [favorites]);
+  }, [addToFavorites, removeFromFavorites, isFavorite]);
 
   const clearFavorites = useCallback(async () => {
     if (isAuthenticated) {
