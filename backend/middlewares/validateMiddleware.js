@@ -148,7 +148,10 @@ export const sanitizeInput = (req, res, next) => {
       for (const key in obj) {
         // MongoDB operators ($ne, $gt…) and dotted paths must never come from a client.
         if (key.startsWith('$') || key.includes('.')) continue;
-        sanitized[key] = sanitize(obj[key]);
+        const value = sanitize(obj[key]);
+        // An object emptied of its operators carries nothing: drop it.
+        if (value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length === 0) continue;
+        sanitized[key] = value;
       }
       return sanitized;
     }

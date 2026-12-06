@@ -10,7 +10,9 @@ export const getAllProducts = async (req, res) => {
     const limit = Math.min(Math.max(parseInt(req.query.limit) || 10, 1), 100);
     const skip = (page - 1) * limit;
 
-    const { category, season, brand, minPrice, maxPrice, search, gender, material, color, type } = req.query;
+    // Only plain strings are filters: ?category[x]=… arrives as an object.
+    const q = Object.fromEntries(Object.entries(req.query).filter(([, v]) => typeof v === 'string' && v !== ''));
+    const { category, season, brand, minPrice, maxPrice, search, gender, material, color, type } = q;
 
     let query = {};
 
