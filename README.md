@@ -2,6 +2,15 @@
 
 Hey! This is my e-commerce project for selling premium eyewear. I built it from scratch using React for the frontend and Express.js for the backend.
 
+## Live demo
+
+| | URL |
+|---|---|
+| Store | https://opticglass-web.onrender.com |
+| API | https://opticglass.onrender.com/api/products |
+
+Both run on Render's free plan: the first request after a pause can take up to a minute. The front end is a Render static site (`cd frontend && npm ci && npm run build && cp dist/index.html dist/404.html`, publish `frontend/dist`, env `VITE_API_URL`); the API is a Render web service (root `backend`, `npm install`, `npm start`). An empty database receives the demo catalog on first start; no user account is created automatically.
+
 ## What is this?
 
 Optic Glass is an online store where you can browse and buy glasses - both optical frames and sunglasses. I wanted to create something that looks clean and professional, with a dark theme and gold accents.
