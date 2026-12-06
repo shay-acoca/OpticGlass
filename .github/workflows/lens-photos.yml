@@ -20,13 +20,8 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq webp >/dev/null
           out=frontend/public/images/lens
           mkdir -p "$out"
-          grep -v '^#' scripts/lens-photos.txt | while IFS='|' read -r id file scene page; do
-            id=$(echo $id | xargs); file=$(echo $file | xargs)
-            page=$(echo $page | xargs)
-            # The public photo page names the image file in its og:image tag.
-            img=$(curl -fsSL -A "Mozilla/5.0 (X11; Linux x86_64)" "$page" | grep -oE '<meta[^>]*property="og:image"[^>]*>' | grep -oE 'https://images\.unsplash\.com/photo-[^?"&]+' | head -1)
-            [ -z "$img" ] && { echo "no image for $file"; exit 1; }
-            echo "$file <- $img"
+          grep -v '^#' scripts/lens-photos.txt | while IFS='|' read -r file img page; do
+            file=$(echo $file | xargs); img=$(echo $img | xargs)
             curl -fsSL "$img?w=2000&q=85&fm=jpg" -o /tmp/$file.jpg
             cwebp -quiet -q 78 -resize 1600 0 /tmp/$file.jpg -o $out/$file.webp
             cwebp -quiet -q 74 -resize 800 0 /tmp/$file.jpg -o $out/$file-800.webp
