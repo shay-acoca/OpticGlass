@@ -4,26 +4,26 @@ const productSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      required: [true, 'Le nom du produit est requis'],
+      required: [true, 'Product name is required'],
       trim: true,
     },
     brand: {
       type: String,
-      required: [true, 'La marque est requise'],
+      required: [true, 'House is required'],
       trim: true,
     },
     price: {
       type: Number,
-      required: [true, 'Le prix est requis'],
-      min: [0, 'Le prix ne peut pas être négatif'],
+      required: [true, 'Price is required'],
+      min: [0, 'Price cannot be negative'],
     },
     originalPrice: {
       type: Number,
-      min: [0, 'Le prix original ne peut pas être négatif'],
+      min: [0, 'Original price cannot be negative'],
     },
     category: {
       type: String,
-      required: [true, 'La catégorie est requise'],
+      required: [true, 'Category is required'],
       enum: ['Solaire', 'Sport', 'Luxe', 'Enfant', 'Vue', 'vue', 'soleil', 'sport', 'vintage', 'sunglasses', 'optical'],
     },
     type: {
@@ -49,7 +49,7 @@ const productSchema = new mongoose.Schema(
     },
     description: {
       type: String,
-      required: [true, 'La description est requise'],
+      required: [true, 'Description is required'],
     },
     shortDescription: {
       type: String,
@@ -73,7 +73,7 @@ const productSchema = new mongoose.Schema(
       type: Number,
       required: true,
       default: 0,
-      min: [0, 'Le stock ne peut pas être négatif'],
+      min: [0, 'Stock cannot be negative'],
     },
     isNewArrival: {
       type: Boolean,
@@ -93,16 +93,7 @@ const productSchema = new mongoose.Schema(
       min: 0,
       max: 100,
     },
-    rating: {
-      type: Number,
-      default: 0,
-      min: 0,
-      max: 5,
-    },
-    reviewsCount: {
-      type: Number,
-      default: 0,
-    },
+    // No rating fields: the demo shop has no customer reviews to show.
     sku: {
       type: String,
       unique: true,

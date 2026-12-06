@@ -274,7 +274,7 @@ const TryOnPage = () => {
                     <div className="w-px h-12 bg-white/10" />
 
                     <div className="flex flex-col items-center gap-2">
-                      <span className="text-xs text-white/50 uppercase tracking-wider">Taille</span>
+                      <span className="text-xs text-white/50 uppercase tracking-wider">Size</span>
                       <input
                         type="range"
                         min="0.5"

@@ -21,7 +21,7 @@ export const getAllRecommendations = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la récupération des recommandations',
+      message: 'Recommendations could not be loaded',
       error: error.message
     });
   }
@@ -36,7 +36,7 @@ export const getRecommendationById = async (req, res) => {
     if (!recommendation) {
       return res.status(404).json({
         success: false,
-        message: 'Recommandation non trouvée'
+        message: 'Recommendation not found'
       });
     }
     
@@ -47,7 +47,7 @@ export const getRecommendationById = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la récupération de la recommandation',
+      message: 'The recommendation could not be loaded',
       error: error.message
     });
   }
@@ -68,13 +68,13 @@ export const createRecommendation = async (req, res) => {
     
     res.status(201).json({
       success: true,
-      message: 'Recommandation créée avec succès',
+      message: 'Recommendation created',
       data: populatedRecommendation
     });
   } catch (error) {
     res.status(400).json({
       success: false,
-      message: 'Erreur lors de la création de la recommandation',
+      message: 'The recommendation could not be created',
       error: error.message
     });
   }
@@ -93,19 +93,19 @@ export const updateRecommendation = async (req, res) => {
     if (!recommendation) {
       return res.status(404).json({
         success: false,
-        message: 'Recommandation non trouvée'
+        message: 'Recommendation not found'
       });
     }
     
     res.json({
       success: true,
-      message: 'Recommandation mise à jour avec succès',
+      message: 'Recommendation updated',
       data: recommendation
     });
   } catch (error) {
     res.status(400).json({
       success: false,
-      message: 'Erreur lors de la mise à jour de la recommandation',
+      message: 'The recommendation could not be updated',
       error: error.message
     });
   }
@@ -118,18 +118,18 @@ export const deleteRecommendation = async (req, res) => {
     if (!recommendation) {
       return res.status(404).json({
         success: false,
-        message: 'Recommandation non trouvée'
+        message: 'Recommendation not found'
       });
     }
     
     res.json({
       success: true,
-      message: 'Recommandation supprimée avec succès'
+      message: 'Recommendation deleted'
     });
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la suppression de la recommandation',
+      message: 'The recommendation could not be deleted',
       error: error.message
     });
   }
@@ -150,7 +150,7 @@ export const getActiveRecommendations = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: 'Erreur lors de la récupération des recommandations actives',
+      message: 'Active recommendations could not be loaded',
       error: error.message
     });
   }

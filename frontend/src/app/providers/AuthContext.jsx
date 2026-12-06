@@ -88,7 +88,7 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       return {
         success: false,
-        message: error.response?.data?.message || 'Erreur de connexion',
+        message: error.response?.data?.message || 'Sign-in failed. Check your email and password.',
       };
     }
   };
@@ -114,7 +114,7 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       return {
         success: false,
-        message: error.response?.data?.message || "Erreur d'inscription",
+        message: error.response?.data?.message || 'Sign-up failed. Please try again.',
       };
     }
   };

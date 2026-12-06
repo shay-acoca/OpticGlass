@@ -19,7 +19,7 @@ const BrandFilter = ({ selectedBrand, onBrandSelect }) => {
               : 'bg-white text-gray-700 border border-gray-300 hover:border-black'
           }`}
         >
-          Toutes les marques
+          All houses
         </motion.button>
 
         {/* Brand Buttons */}

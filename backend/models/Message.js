@@ -4,7 +4,7 @@ const messageSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      required: [true, 'Le nom est requis'],
+      required: [true, 'Last name is required'],
       trim: true,
     },
     email: {
@@ -19,12 +19,12 @@ const messageSchema = new mongoose.Schema(
     },
     subject: {
       type: String,
-      required: [true, 'Le sujet est requis'],
+      required: [true, 'Subject is required'],
       trim: true,
     },
     message: {
       type: String,
-      required: [true, 'Le message est requis'],
+      required: [true, 'Message is required'],
     },
     status: {
       type: String,

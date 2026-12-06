@@ -1,12 +1,18 @@
+import mongoose from 'mongoose';
 import Product from '../models/Product.js';
+
+// Filters come from the query string: escape them before building a RegExp.
+const escapeRegex = (v) => String(v).slice(0, 60).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 export const getAllProducts = async (req, res) => {
   try {
     const page = parseInt(req.query.page) || 1;
-    const limit = parseInt(req.query.limit) || 10;
+    const limit = Math.min(Math.max(parseInt(req.query.limit) || 10, 1), 100);
     const skip = (page - 1) * limit;
 
-    const { category, season, brand, minPrice, maxPrice, search, gender, material, color, type } = req.query;
+    // Only plain strings are filters: ?category[x]=… arrives as an object.
+    const q = Object.fromEntries(Object.entries(req.query).filter(([, v]) => typeof v === 'string' && v !== ''));
+    const { category, season, brand, minPrice, maxPrice, search, gender, material, color, type } = q;
 
     let query = {};
 
@@ -27,15 +33,15 @@ export const getAllProducts = async (req, res) => {
     }
 
     if (gender) {
-      query.gender = { $regex: new RegExp(`^${gender}$`, 'i') };
+      query.gender = { $regex: new RegExp(`^${escapeRegex(gender)}$`, 'i') };
     }
 
     if (material) {
-      query.material = { $regex: new RegExp(material, 'i') };
+      query.material = { $regex: new RegExp(escapeRegex(material), 'i') };
     }
 
     if (color) {
-      query.colors = { $regex: new RegExp(color, 'i') };
+      query.colors = { $regex: new RegExp(escapeRegex(color), 'i') };
     }
 
     if (minPrice || maxPrice) {
@@ -74,12 +80,12 @@ export const getAllProducts = async (req, res) => {
 
 export const getProductById = async (req, res) => {
   try {
-    const product = await Product.findById(req.params.id);
+    const product = mongoose.isValidObjectId(req.params.id) ? await Product.findById(req.params.id) : null;
 
     if (!product) {
       return res.status(404).json({
         success: false,
-        message: 'Produit non trouvé',
+        message: 'Product not found',
       });
     }
 
@@ -101,7 +107,7 @@ export const createProduct = async (req, res) => {
 
     res.status(201).json({
       success: true,
-      message: 'Produit créé avec succès',
+      message: 'Product created',
       data: product,
     });
   } catch (error) {
@@ -126,13 +132,13 @@ export const updateProduct = async (req, res) => {
     if (!product) {
       return res.status(404).json({
         success: false,
-        message: 'Produit non trouvé',
+        message: 'Product not found',
       });
     }
 
     res.status(200).json({
       success: true,
-      message: 'Produit mis à jour avec succès',
+      message: 'Product updated',
       data: product,
     });
   } catch (error) {
@@ -150,13 +156,13 @@ export const deleteProduct = async (req, res) => {
     if (!product) {
       return res.status(404).json({
         success: false,
-        message: 'Produit non trouvé',
+        message: 'Product not found',
       });
     }
 
     res.status(200).json({
       success: true,
-      message: 'Produit supprimé avec succès',
+      message: 'Product deleted',
     });
   } catch (error) {
     res.status(500).json({

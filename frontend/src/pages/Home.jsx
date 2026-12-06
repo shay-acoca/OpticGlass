@@ -423,7 +423,7 @@ const Home = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5">
-                  <span className="text-[#c9a227] text-[10px] tracking-[0.2em] uppercase">UV400 Protection</span>
+                  <span className="text-[#c9a227] text-[10px] tracking-[0.2em] uppercase">Sun frames</span>
                   <h3 className="text-xl font-serif text-white mt-1">Sun Collection</h3>
                 </div>
               </Link>
@@ -481,14 +481,14 @@ const Home = () => {
         <div className={styles.container}>
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <motion.div {...fadeInUp}>
-              <p className="text-[#c9a227] text-sm tracking-[0.3em] uppercase mb-4">Partners</p>
+              <p className="text-[#c9a227] text-sm tracking-[0.3em] uppercase mb-4">The houses</p>
               <h2 className={`text-4xl md:text-5xl font-serif mb-6 leading-tight ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
                 The Greatest<br />
                 <span className="italic text-[#c9a227]">Houses</span>
               </h2>
               <div className="w-16 h-px bg-gradient-to-r from-[#c9a227] to-transparent mb-6" />
               <p className={`text-lg mb-10 leading-relaxed ${isDarkMode ? 'text-white/60' : 'text-gray-600'}`}>
-                An exclusive selection of the most prestigious houses. Each piece embodies excellence and exceptional craftsmanship.
+                Fictional houses, each with its own style, imagined for this demo collection.
               </p>
               <div className="flex flex-wrap items-center gap-x-1 gap-y-2 mb-10">
                 {['Solera', 'Zenith', 'Aurelia', 'Vespera', 'Equinox', 'Orion'].map((brand, index) => (
@@ -553,9 +553,9 @@ const Home = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              { icon: <Eye size={32} />, title: 'Optical Expertise', desc: 'Our qualified opticians accompany you with state-of-the-art equipment.' },
-              { icon: <Truck size={32} />, title: 'Premium Delivery', desc: 'Free express delivery. Premium packaging and personalized tracking.' },
-              { icon: <Shield size={32} />, title: 'Exclusive Warranty', desc: '2-year warranty and after-sales service dedicated to your satisfaction.' }
+              { icon: <Eye size={32} />, title: 'Through the Lens', desc: 'See a scene through 9 tints in 6 settings before choosing a frame. An aesthetic simulation.' },
+              { icon: <Truck size={32} />, title: 'Demo Orders', desc: 'A full cart and checkout, priced by the server. No card, no payment, nothing ships.' },
+              { icon: <Shield size={32} />, title: 'Honest Demo', desc: 'Fictional houses and showrooms, clearly labelled. No invented reviews or partners.' }
             ].map((service, i) => (
               <motion.div  
                 key={service.title} 
@@ -645,21 +645,9 @@ const Home = () => {
             </h2>
             <div className="w-16 h-px bg-gradient-to-r from-transparent via-[#c9a227] to-transparent mx-auto mb-6" />
             <p className="text-white/50 mb-10 text-lg leading-relaxed">
-              Get early access to new collections, private sales, and exclusive events.
+              A working form, not a real mailing list: try it, nothing is stored.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-lg mx-auto">
-              <input
-                type="email"
-                placeholder="Your email address"
-                className="flex-1 px-6 py-4 bg-white/5 border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-[#c9a227]/50 transition-colors text-sm tracking-wide rounded-lg"
-              />
-              <button className="px-8 py-4 bg-[#c9a227] text-black font-semibold tracking-wider uppercase text-sm hover:bg-[#d4af37] transition-all">
-                Subscribe
-              </button>
-            </div>
-            <p className="text-white/30 text-xs mt-6 tracking-wide">
-              By subscribing, you agree to our privacy policy
-            </p>
+            <NewsletterDemo />
           </motion.div>
         </div>
       </section>
@@ -752,5 +740,42 @@ const DesignerTicker = () => (
     </p>
   </section>
 );
+
+// The newsletter of a demo shop: validates the address, stores nothing.
+function NewsletterDemo() {
+  const [email, setEmail] = useState('');
+  const [state, setState] = useState('idle'); // idle | invalid | done
+  const submit = (e) => {
+    e.preventDefault();
+    setState(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? 'done' : 'invalid');
+  };
+  return (
+    <form onSubmit={submit} noValidate className="max-w-lg mx-auto" data-testid="newsletter-form">
+      <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <label className="flex-1">
+          <span className="sr-only">Email address</span>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => { setEmail(e.target.value); setState('idle'); }}
+            placeholder="Your email address"
+            aria-invalid={state === 'invalid'}
+            className="w-full min-h-[48px] px-6 py-4 bg-white/5 border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-[#c9a227]/50 transition-colors text-sm tracking-wide rounded-lg"
+          />
+        </label>
+        <button type="submit" className="min-h-[48px] px-8 py-4 bg-[#c9a227] text-black font-semibold tracking-wider uppercase text-sm hover:bg-[#d4af37] transition-all rounded-lg">
+          Subscribe
+        </button>
+      </div>
+      <p className="text-white/50 text-xs mt-6 tracking-wide" role="status" aria-live="polite">
+        {state === 'done'
+          ? 'Thank you! This is a demo: your address was not stored and no email will be sent.'
+          : state === 'invalid'
+            ? 'Please enter a valid email address.'
+            : 'Demo form: no address is stored.'}
+      </p>
+    </form>
+  );
+}
 
 export default Home;

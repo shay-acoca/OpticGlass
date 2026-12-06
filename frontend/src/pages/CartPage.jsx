@@ -2,14 +2,15 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/app/providers/ThemeContext';
-import { 
-  Trash2, 
-  Plus, 
-  Minus, 
-  ShoppingBag, 
-  Truck, 
-  Shield, 
-  CreditCard,
+import { priceOrder, findPromo, normaliseCode, FREE_SHIPPING_FROM } from '@/shared/lib/pricing';
+import { readPromo, savePromo } from '@/shared/lib/promoStore';
+import {
+  Trash2,
+  Plus,
+  Minus,
+  ShoppingBag,
+  Truck,
+  Shield,
   Tag,
   ChevronRight,
   Gift,
@@ -21,26 +22,18 @@ import {
   Glasses,
   X,
   Sparkles,
-  ArrowRight
 } from 'lucide-react';
 
 const CartPage = () => {
   const { isDarkMode } = useTheme();
   const [cart, setCart] = useState([]);
-  const [promoCode, setPromoCode] = useState('');
-  const [promoApplied, setPromoApplied] = useState(false);
-  const [promoDiscount, setPromoDiscount] = useState(0);
+  const [promoCode, setPromoCode] = useState(readPromo);
+  const [promoApplied, setPromoApplied] = useState(() => Boolean(findPromo(readPromo())));
   const [promoError, setPromoError] = useState('');
   const [showPromoSuccess, setShowPromoSuccess] = useState(false);
   const [removingItem, setRemovingItem] = useState(null);
   const navigate = useNavigate();
 
-  const promoCodes = {
-    'optic10': { discount: 0.1, label: '10% off' },
-    'welcome20': { discount: 0.2, label: '20% off' },
-    'vip30': { discount: 0.3, label: '30% VIP discount' },
-    'freeship': { discount: 0, freeShipping: true, label: 'Free Express Shipping' }
-  };
 
   useEffect(() => {
     loadCart();
@@ -94,31 +87,29 @@ const CartPage = () => {
 
   const getSubtotal = () => cart.reduce((total, item) => total + item.price * item.quantity, 0);
   const getTotalItems = () => cart.reduce((total, item) => total + item.quantity, 0);
-  const getShipping = () => getSubtotal() >= 500 ? 0 : 25;
-  const getTax = () => Math.round(getSubtotal() * 0.17);
-  const getTotalPrice = () => getSubtotal() - promoDiscount + getShipping();
+  // Same rules as the API (shared/lib/pricing.js): the checkout records these amounts.
+  const amounts = priceOrder(cart, promoApplied ? promoCode : null);
+  const promoDiscount = amounts.discount;
+  const getShipping = () => amounts.shipping;
+  const getTotalPrice = () => amounts.total;
 
   const applySaleCode = () => {
     setPromoError('');
-    const code = promoCode.toLowerCase().trim();
-    
-    if (promoCodes[code]) {
-      const promo = promoCodes[code];
-      if (promo.discount > 0) {
-        setPromoDiscount(Math.round(getSubtotal() * promo.discount));
-      }
+    if (findPromo(promoCode)) {
+      setPromoCode(normaliseCode(promoCode));
       setPromoApplied(true);
+      savePromo(promoCode);
       setShowPromoSuccess(true);
       setTimeout(() => setShowPromoSuccess(false), 3000);
     } else {
-      setPromoError('Invalid promo code. Try OPTIC10, WELCOME20 or VIP30');
+      setPromoError('Unknown code. Demo codes: OPTIC10, WELCOME20 (first order), VIP30, FREESHIP.');
     }
   };
 
   const removePromo = () => {
     setPromoApplied(false);
-    setPromoDiscount(0);
     setPromoCode('');
+    savePromo(null);
   };
 
   const handleCheckout = () => {
@@ -509,7 +500,7 @@ const CartPage = () => {
                   
                   {getShipping() > 0 && (
                     <p className={`text-xs p-2 rounded-lg ${isDarkMode ? 'text-white/40 bg-white/5' : 'text-gray-500 bg-gray-100'}`}>
-                      Add {(500 - getSubtotal()).toLocaleString()} ₪ more for free shipping
+                      Add {(FREE_SHIPPING_FROM - getSubtotal()).toLocaleString()} ₪ more for free shipping
                     </p>
                   )}
                   

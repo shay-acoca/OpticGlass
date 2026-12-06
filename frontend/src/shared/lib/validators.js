@@ -37,7 +37,7 @@ export const isStrongPassword = (password) => {
  * Retourne la force du mot de passe
  */
 export const getPasswordStrength = (password) => {
-  if (!password) return { score: 0, label: 'Vide', color: 'gray' };
+  if (!password) return { score: 0, label: 'Empty', color: 'gray' };
   
   let score = 0;
   
@@ -49,10 +49,10 @@ export const getPasswordStrength = (password) => {
   if (/[0-9]/.test(password)) score++;
   if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) score++;
 
-  if (score <= 2) return { score, label: 'Faible', color: 'red' };
-  if (score <= 4) return { score, label: 'Moyen', color: 'yellow' };
-  if (score <= 5) return { score, label: 'Fort', color: 'green' };
-  return { score, label: 'Très fort', color: 'emerald' };
+  if (score <= 2) return { score, label: 'Weak', color: 'red' };
+  if (score <= 4) return { score, label: 'Fair', color: 'yellow' };
+  if (score <= 5) return { score, label: 'Strong', color: 'green' };
+  return { score, label: 'Very strong', color: 'emerald' };
 };
 
 /**
@@ -159,15 +159,15 @@ export const isValidAddress = (address) => {
   const errors = {};
   
   if (!address.street || address.street.trim().length < 3) {
-    errors.street = 'Adresse requise (min. 3 caractères)';
+    errors.street = 'Street required (3 characters minimum)';
   }
   
   if (!address.city || address.city.trim().length < 2) {
-    errors.city = 'Ville requise';
+    errors.city = 'City required';
   }
   
   if (!address.postalCode || !isValidPostalCode(address.postalCode)) {
-    errors.postalCode = 'Code postal invalide';
+    errors.postalCode = 'Invalid postcode';
   }
 
   return {
@@ -183,15 +183,15 @@ export const validateLoginForm = (data) => {
   const errors = {};
 
   if (!data.email) {
-    errors.email = 'Email requis';
+    errors.email = 'Email required';
   } else if (!isValidEmail(data.email)) {
-    errors.email = 'Email invalide';
+    errors.email = 'Invalid email';
   }
 
   if (!data.password) {
-    errors.password = 'Mot de passe requis';
+    errors.password = 'Password required';
   } else if (!isValidPassword(data.password)) {
-    errors.password = `Minimum ${VALIDATION.PASSWORD_MIN_LENGTH} caractères`;
+    errors.password = `${VALIDATION.PASSWORD_MIN_LENGTH} characters minimum`;
   }
 
   return {
@@ -207,31 +207,31 @@ export const validateRegisterForm = (data) => {
   const errors = {};
 
   if (!data.firstName) {
-    errors.firstName = 'Prénom requis';
+    errors.firstName = 'First name required';
   } else if (!isValidName(data.firstName)) {
-    errors.firstName = 'Prénom trop court';
+    errors.firstName = 'First name too short';
   }
 
   if (!data.lastName) {
-    errors.lastName = 'Nom requis';
+    errors.lastName = 'Name required';
   } else if (!isValidName(data.lastName)) {
-    errors.lastName = 'Nom trop court';
+    errors.lastName = 'Last name too short';
   }
 
   if (!data.email) {
-    errors.email = 'Email requis';
+    errors.email = 'Email required';
   } else if (!isValidEmail(data.email)) {
-    errors.email = 'Email invalide';
+    errors.email = 'Invalid email';
   }
 
   if (!data.password) {
-    errors.password = 'Mot de passe requis';
+    errors.password = 'Password required';
   } else if (!isValidPassword(data.password)) {
-    errors.password = `Minimum ${VALIDATION.PASSWORD_MIN_LENGTH} caractères`;
+    errors.password = `${VALIDATION.PASSWORD_MIN_LENGTH} characters minimum`;
   }
 
   if (data.confirmPassword !== undefined && data.password !== data.confirmPassword) {
-    errors.confirmPassword = 'Les mots de passe ne correspondent pas';
+    errors.confirmPassword = 'Passwords do not match';
   }
 
   return {
@@ -247,31 +247,31 @@ export const validateCheckoutForm = (data) => {
   const errors = {};
 
   if (!data.firstName || !isValidName(data.firstName)) {
-    errors.firstName = 'First Name requis';
+    errors.firstName = 'First name required';
   }
 
   if (!data.lastName || !isValidName(data.lastName)) {
-    errors.lastName = 'Name requis';
+    errors.lastName = 'Last name required';
   }
 
   if (!data.email || !isValidEmail(data.email)) {
-    errors.email = 'Email invalide';
+    errors.email = 'Invalid email';
   }
 
   if (!data.phone || !isValidPhone(data.phone)) {
-    errors.phone = 'Téléphone invalide';
+    errors.phone = 'Invalid phone number';
   }
 
   if (!data.street || data.street.trim().length < 3) {
-    errors.street = 'Adresse requise';
+    errors.street = 'Street required';
   }
 
   if (!data.city || data.city.trim().length < 2) {
-    errors.city = 'Ville requise';
+    errors.city = 'City required';
   }
 
   if (!data.postalCode || !isValidPostalCode(data.postalCode)) {
-    errors.postalCode = 'Code postal invalide (7 chiffres)';
+    errors.postalCode = 'Invalid postcode (7 digits)';
   }
 
   return {
@@ -287,19 +287,19 @@ export const validateContactForm = (data) => {
   const errors = {};
 
   if (!data.name || !isValidName(data.name)) {
-    errors.name = 'Nom requis';
+    errors.name = 'Name required';
   }
 
   if (!data.email || !isValidEmail(data.email)) {
-    errors.email = 'Email invalide';
+    errors.email = 'Invalid email';
   }
 
   if (!data.subject || data.subject.trim().length < 3) {
-    errors.subject = 'Sujet requis';
+    errors.subject = 'Subject required';
   }
 
   if (!data.message || data.message.trim().length < 10) {
-    errors.message = 'Message trop court (min. 10 caractères)';
+    errors.message = 'Message too short (10 characters minimum)';
   }
 
   return {
@@ -347,11 +347,11 @@ export const isValidImageFile = (file) => {
   const maxSize = 5 * 1024 * 1024; // 5MB
 
   if (!validTypes.includes(file.type)) {
-    return { isValid: false, error: 'Format non supporté (JPG, PNG, GIF, WebP)' };
+    return { isValid: false, error: 'Unsupported format (JPG, PNG, GIF, WebP)' };
   }
 
   if (file.size > maxSize) {
-    return { isValid: false, error: 'Fichier trop volumineux (max 5MB)' };
+    return { isValid: false, error: 'File too large (5 MB maximum)' };
   }
 
   return { isValid: true };

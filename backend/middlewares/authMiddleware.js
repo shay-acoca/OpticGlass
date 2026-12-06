@@ -18,7 +18,7 @@ export const protect = async (req, res, next) => {
       if (!req.user) {
         return res.status(401).json({
           success: false,
-          message: 'Utilisateur non trouvé',
+          message: 'User not found',
         });
       }
 
@@ -27,7 +27,7 @@ export const protect = async (req, res, next) => {
       console.error('Erreur auth:', error.message);
       return res.status(401).json({
         success: false,
-        message: 'Non autorisé, token invalide',
+        message: 'Not authorised: invalid token',
       });
     }
   }
@@ -35,7 +35,7 @@ export const protect = async (req, res, next) => {
   if (!token) {
     return res.status(401).json({
       success: false,
-      message: 'Non autorisé, aucun token fourni',
+      message: 'Not authorised: no token',
     });
   }
 };
@@ -46,7 +46,7 @@ export const admin = (req, res, next) => {
   } else {
     res.status(401).json({
       success: false,
-      message: 'Non autorisé, réservé aux administrateurs',
+      message: 'Not authorised: admins only',
     });
   }
 };

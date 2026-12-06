@@ -1,173 +1,87 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { useAuth } from './AuthContext';
-import api from '@/shared/api/api';
 
 const CartContext = createContext(null);
+const KEY = 'cart';
 
+const read = () => {
+  try {
+    const items = JSON.parse(localStorage.getItem(KEY) || '[]');
+    return Array.isArray(items) ? items : [];
+  } catch {
+    return [];
+  }
+};
+
+const write = (items) => {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(items));
+  } catch {
+    /* storage full or blocked: the cart lives for this page only */
+  }
+  window.dispatchEvent(new Event('cartUpdated'));
+};
+
+/**
+ * One cart for everyone, kept in this browser. Product cards, the product
+ * page, the cart page and the checkout all read and write the same list; the
+ * API only sees it at checkout, where it prices every line itself.
+ */
 export const CartProvider = ({ children }) => {
-  const { isAuthenticated } = useAuth();
-  const [cart, setCart] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [cart, setCart] = useState(read);
 
-  // Charger le cart au démarrage
   useEffect(() => {
-    loadCart();
-  }, [isAuthenticated]);
-
-  // Écouter les événements de mise à jour du panier
-  useEffect(() => {
-    const handleCartUpdate = () => loadCart();
-    window.addEventListener('cartUpdated', handleCartUpdate);
-    return () => window.removeEventListener('cartUpdated', handleCartUpdate);
+    const sync = () => setCart(read());
+    window.addEventListener('cartUpdated', sync);
+    window.addEventListener('storage', sync); // other tabs
+    return () => {
+      window.removeEventListener('cartUpdated', sync);
+      window.removeEventListener('storage', sync);
+    };
   }, []);
 
-  const loadCart = useCallback(async () => {
-    if (isAuthenticated) {
-      try {
-        setLoading(true);
-        const response = await api.get('/cart');
-        setCart(response.data.data || []);
-      } catch (err) {
-        console.error('Error loading cart:', err);
-        // Fallback sur localStorage
-        try {
-          const localCart = JSON.parse(localStorage.getItem('cart') || '[]');
-          setCart(localCart);
-        } catch (e) {
-          console.error('Error reading local cart:', e);
-          setCart([]);
-        }
-      } finally {
-        setLoading(false);
-      }
-    } else {
-      try {
-        const localCart = JSON.parse(localStorage.getItem('cart') || '[]');
-        setCart(localCart);
-      } catch {
-        setCart([]);
-      }
-    }
-  }, [isAuthenticated]);
-
   const addToCart = useCallback(async (product, quantity = 1, options = {}) => {
-    const cartItem = {
-      productId: product._id || product.id,
-      name: product.name,
-      brand: product.brand,
-      price: product.price,
-      image: product.images?.[0] || product.image || '',
-      quantity,
-      color: options.color || null,
-    };
+    const productId = product._id || product.id;
+    const color = options.color || product.colors?.[0] || null;
+    const items = read();
+    const existing = items.find((i) => i.productId === productId && (i.color || null) === color);
+    if (existing) existing.quantity = Math.min(existing.quantity + quantity, 20);
+    else
+      items.push({
+        productId,
+        name: product.name,
+        brand: product.brand,
+        price: product.price,
+        image: product.images?.[0] || product.image || '',
+        quantity,
+        color,
+      });
+    write(items);
+  }, []);
 
-    if (isAuthenticated) {
-      try {
-        setLoading(true);
-        await api.post('/cart', {
-          productId: cartItem.productId,
-          quantity,
-          ...options,
-        });
-        await loadCart();
-      } catch (err) {
-        console.error('Error adding to cart:', err);
-        setError('Error adding to cart');
-      } finally {
-        setLoading(false);
-      }
-    } else {
-      // Mode local
-      try {
-        const localCart = JSON.parse(localStorage.getItem('cart') || '[]');
-        const existingIndex = localCart.findIndex(
-          (item) => item.productId === cartItem.productId && item.color === cartItem.color
-        );
-
-        if (existingIndex > -1) {
-          localCart[existingIndex].quantity += quantity;
-        } else {
-          localCart.push(cartItem);
-        }
-
-        localStorage.setItem('cart', JSON.stringify(localCart));
-        setCart(localCart);
-        window.dispatchEvent(new Event('cartUpdated'));
-      } catch (e) {
-        console.error('Error adding to local cart:', e);
-      }
-    }
-  }, [isAuthenticated, loadCart]);
-
-  const updateQuantity = useCallback(async (index, newQuantity) => {
-    if (newQuantity < 1) return;
-
-    if (isAuthenticated) {
-      try {
-        const item = cart[index];
-        await api.put(`/cart/${item._id || item.productId}`, { quantity: newQuantity });
-        await loadCart();
-      } catch (err) {
-        console.error('Error updating quantity:', err);
-      }
-    } else {
-      const localCart = [...cart];
-      localCart[index].quantity = newQuantity;
-      localStorage.setItem('cart', JSON.stringify(localCart));
-      setCart(localCart);
-      window.dispatchEvent(new Event('cartUpdated'));
-    }
-  }, [cart, isAuthenticated, loadCart]);
+  const updateQuantity = useCallback(async (index, quantity) => {
+    if (quantity < 1) return;
+    const items = read();
+    if (!items[index]) return;
+    items[index].quantity = Math.min(quantity, 20);
+    write(items);
+  }, []);
 
   const removeFromCart = useCallback(async (index) => {
-    if (isAuthenticated) {
-      try {
-        const item = cart[index];
-        await api.delete(`/cart/${item._id || item.productId}`);
-        await loadCart();
-      } catch (err) {
-        console.error('Error removing from cart:', err);
-      }
-    } else {
-      const localCart = cart.filter((_, i) => i !== index);
-      localStorage.setItem('cart', JSON.stringify(localCart));
-      setCart(localCart);
-      window.dispatchEvent(new Event('cartUpdated'));
-    }
-  }, [cart, isAuthenticated, loadCart]);
+    write(read().filter((_, i) => i !== index));
+  }, []);
 
   const clearCart = useCallback(async () => {
-    if (isAuthenticated) {
-      try {
-        await api.delete('/cart/clear');
-        setCart([]);
-      } catch (err) {
-        console.error('Error clearing cart:', err);
-      }
-    } else {
-      localStorage.removeItem('cart');
-      setCart([]);
-      window.dispatchEvent(new Event('cartUpdated'));
-    }
-  }, [isAuthenticated]);
+    write([]);
+  }, []);
 
-  const getCartTotal = useCallback(() => {
-    return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
-  }, [cart]);
-
-  const getCartCount = useCallback(() => {
-    return cart.reduce((count, item) => count + item.quantity, 0);
-  }, [cart]);
-
-  const isInCart = useCallback((productId) => {
-    return cart.some((item) => item.productId === productId || item._id === productId);
-  }, [cart]);
+  const getCartTotal = useCallback(() => cart.reduce((t, i) => t + i.price * i.quantity, 0), [cart]);
+  const getCartCount = useCallback(() => cart.reduce((n, i) => n + i.quantity, 0), [cart]);
+  const isInCart = useCallback((id) => cart.some((i) => i.productId === id), [cart]);
 
   const value = {
     cart,
-    loading,
-    error,
+    loading: false,
+    error: null,
     addToCart,
     updateQuantity,
     removeFromCart,
@@ -175,7 +89,7 @@ export const CartProvider = ({ children }) => {
     getCartTotal,
     getCartCount,
     isInCart,
-    refreshCart: loadCart,
+    refreshCart: () => setCart(read()),
   };
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

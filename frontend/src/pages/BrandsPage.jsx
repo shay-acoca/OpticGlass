@@ -93,7 +93,7 @@ const BrandsPage = () => {
             transition={{ delay: 0.6 }}
             className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-8"
           >
-            Over {brands.length} prestigious brands selected for their excellence and craftsmanship
+            {brands.length} fictional houses imagined for this demo collection
           </motion.p>
           
           {/* Golden Line Bottom */}
@@ -109,7 +109,7 @@ const BrandsPage = () => {
             {[
               { value: brands.length + '+', label: 'Brands' },
               { value: brandsWithProducts.length, label: 'In Stock' },
-              { value: '100%', label: 'Authentic' },
+              { value: 'Fictional', label: 'Demo houses' },
             ].map((stat, i) => (
               <motion.div
                 key={stat.label}

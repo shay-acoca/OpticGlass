@@ -1,39 +1,39 @@
 import { motion } from 'framer-motion';
-import { Award, Users, Heart, Globe, Sparkles, Eye, Shield, Truck } from 'lucide-react';
+import {
+  Award,
+  Heart,
+  Eye,
+  Shield,
+  Truck,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '@/app/providers/ThemeContext';
 
 const AboutPage = () => {
   const { isDarkMode } = useTheme();
 
+  // OpticGlass is a portfolio project: this page tells how it was built
+  // instead of inventing a company history, a team or customer numbers.
   const timeline = [
-    { year: '2018', title: 'Foundation', description: 'Creation of Optic Glass with a vision: making elegance accessible.' },
-    { year: '2019', title: 'First Boutique', description: 'Opening of our first boutique in Paris.' },
-    { year: '2020', title: 'E-commerce', description: 'Launch of our online platform.' },
-    { year: '2021', title: 'Expansion', description: 'Opening of 5 new boutiques in France.' },
-    { year: '2022', title: 'Innovation', description: 'Introduction of virtual try-on.' },
-    { year: '2023', title: 'Excellence', description: 'Over 100,000 satisfied customers.' },
+    { year: '01', title: 'Catalogue', description: '70 demo frames from fictional houses, served by a Node.js API and MongoDB.' },
+    { year: '02', title: 'Accounts', description: 'Sign-up, sign-in with JWT, profile, favourites and a cart kept in sync with the server.' },
+    { year: '03', title: 'Demo orders', description: 'Stock and prices checked by the server, promo codes, cancellation. No payment is taken.' },
+    { year: '04', title: 'Admin', description: 'Dashboard for products, orders, users and the messages sent from the contact form.' },
+    { year: '05', title: 'Through the Lens', description: 'A scroll-driven 3D journey and a studio to compare 9 tints in 6 settings.' },
   ];
 
   const values = [
-    { icon: Eye, title: 'Excellence', description: 'We select only the best designs.' },
-    { icon: Heart, title: 'Passion', description: 'Optics has always been our passion.' },
-    { icon: Shield, title: 'Trust', description: '2-year warranty on all our products.' },
-    { icon: Truck, title: 'Service', description: 'Free delivery and 30-day returns.' },
-  ];
-
-  const team = [
-    { name: 'Sophie Martin', role: 'Founder & CEO', image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300' },
-    { name: 'Marc Dubois', role: 'Artistic Director', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300' },
-    { name: 'Claire Pandit', role: 'Chief Optician', image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300' },
-    { name: 'Thomas Laurent', role: 'E-commerce Manager', image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300' },
+    { icon: Eye, title: 'Design', description: 'An editorial, gold-on-black identity, built for mobile first.' },
+    { icon: Heart, title: 'Craft', description: 'Animations that respect reduced motion and keep pages fast.' },
+    { icon: Shield, title: 'Honesty', description: 'No invented reviews, partners or guarantees: what is fictional is labelled.' },
+    { icon: Truck, title: 'Full stack', description: 'React, Express and MongoDB, tested in the browser and on the API.' },
   ];
 
   const stats = [
-    { value: '100K+', label: 'Satisfied Customers' },
-    { value: '50+', label: 'Partner Brands' },
-    { value: '15', label: 'Stores in France' },
-    { value: '98%', label: 'Satisfaction Rate' },
+    { value: '70', label: 'Demo frames' },
+    { value: '30', label: 'Fictional houses' },
+    { value: '9', label: 'Lens tints' },
+    { value: '0', label: 'Payments taken' },
   ];
 
   return (
@@ -75,7 +75,7 @@ const AboutPage = () => {
             transition={{ delay: 0.4 }}
             className="text-[#c9a227] text-sm tracking-[0.3em] uppercase mb-4"
           >
-            Our Story
+            About this demo
           </motion.p>
           
           {/* Main Title */}
@@ -96,7 +96,7 @@ const AboutPage = () => {
             transition={{ delay: 0.6 }}
             className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-8"
           >
-            Since 2018, we have been revolutionizing premium eyewear with passion and expertise
+            A portfolio project by Shay Acoca: a premium eyewear shop, designed and built end to end
           </motion.p>
           
           {/* Golden Line Bottom */}
@@ -148,11 +148,11 @@ const AboutPage = () => {
               </h2>
               <div className="w-16 h-px bg-gradient-to-r from-[#c9a227] to-transparent mb-8" />
               <p className={`text-lg mb-6 ${isDarkMode ? 'text-white/70' : 'text-gray-600'}`}>
-                At Optic Glass, we believe that everyone deserves to see the world with style.
-                Our mission is to make premium eyewear accessible while offering an exceptional shopping experience.
+                OpticGlass imagines how a luxury eyewear house could sell online: an editorial home page,
+                a catalogue you can filter, product pages and a lens studio to see the world through each tint.
               </p>
               <p className={`text-lg mb-8 ${isDarkMode ? 'text-white/70' : 'text-gray-600'}`}>
-                We work directly with the greatest eyewear houses to offer you exclusive collections at fair prices, accompanied by impeccable customer service.
+                The houses, showrooms and prices are fictional. Nothing is sold: orders placed here are demo orders, kept in your account so the full flow can be tried.
               </p>
               <Link
                 to="/glasses"
@@ -177,8 +177,8 @@ const AboutPage = () => {
                 <div className="flex items-center gap-3">
                   <Award className="w-10 h-10 text-[#c9a227]" />
                   <div>
-                    <div className={`font-bold ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>Certified Excellence</div>
-                    <div className={`text-sm ${isDarkMode ? 'text-white/50' : 'text-gray-500'}`}>Premium Service</div>
+                    <div className={`font-bold ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>Portfolio project</div>
+                    <div className={`text-sm ${isDarkMode ? 'text-white/50' : 'text-gray-500'}`}>React · Node.js · MongoDB</div>
                   </div>
                 </div>
               </div>
@@ -237,9 +237,9 @@ const AboutPage = () => {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <p className="text-[#c9a227] text-sm tracking-[0.3em] uppercase mb-4">Our History</p>
+            <p className="text-[#c9a227] text-sm tracking-[0.3em] uppercase mb-4">How it was built</p>
             <h2 className={`text-4xl md:text-5xl font-serif mb-4 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-              Our <span className="italic text-[#c9a227]">Journey</span>
+              Five <span className="italic text-[#c9a227]">Stages</span>
             </h2>
             <div className="w-16 h-px bg-gradient-to-r from-transparent via-[#c9a227] to-transparent mx-auto" />
           </motion.div>
@@ -273,46 +273,33 @@ const AboutPage = () => {
         </div>
       </section>
 
-      {/* Team Section - Premium */}
+      {/* Author */}
       <section className={`py-24 px-4 ${isDarkMode ? 'bg-[#111]' : 'bg-gray-50'}`}>
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <p className="text-[#c9a227] text-sm tracking-[0.3em] uppercase mb-4">The People Behind</p>
-            <h2 className={`text-4xl md:text-5xl font-serif mb-4 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-              Our <span className="italic text-[#c9a227]">Team</span>
-            </h2>
-            <div className="w-16 h-px bg-gradient-to-r from-transparent via-[#c9a227] to-transparent mx-auto" />
-          </motion.div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {team.map((member, index) => (
-              <motion.div
-                key={member.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -10 }}
-                className={`${isDarkMode ? 'bg-[#1a1a1a] border border-white/10' : 'bg-white'} rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all group`}
-              >
-                <div className="h-64 overflow-hidden">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-6 text-center">
-                  <h3 className={`font-serif text-xl mb-1 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>{member.name}</h3>
-                  <p className="text-[#c9a227] text-sm tracking-wider">{member.role}</p>
-                </div>
-              </motion.div>
-            ))}
+        <div className="max-w-3xl mx-auto text-center">
+          <p className="text-[#c9a227] text-sm tracking-[0.3em] uppercase mb-4">Behind the project</p>
+          <h2 className={`text-4xl md:text-5xl font-serif mb-6 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+            Shay <span className="italic text-[#c9a227]">Acoca</span>
+          </h2>
+          <p className={`text-lg leading-relaxed mb-8 ${isDarkMode ? 'text-white/60' : 'text-gray-600'}`}>
+            Full-stack developer in Jerusalem. Design, front end, API and deployment of OpticGlass.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <a
+              href="https://portfolio-pro-1-27wk.onrender.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center rounded-full bg-[#c9a227] px-6 text-sm font-medium text-black transition hover:bg-[#d4af37]"
+            >
+              Portfolio
+            </a>
+            <a
+              href="https://github.com/shay-acoca/OpticGlass"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex min-h-[44px] items-center rounded-full border px-6 text-sm font-medium transition hover:border-[#c9a227] hover:text-[#c9a227] ${isDarkMode ? 'border-white/20 text-white' : 'border-gray-300 text-gray-800'}`}
+            >
+              Source code
+            </a>
           </div>
         </div>
       </section>
@@ -335,7 +322,7 @@ const AboutPage = () => {
             </h2>
             <div className="w-16 h-px bg-gradient-to-r from-transparent via-[#c9a227] to-transparent mx-auto mb-6" />
             <p className="text-lg text-white/60 mb-10 max-w-2xl mx-auto">
-              Discover our collections and find the perfect glasses for you
+              Browse the demo collection or try a tint in the lens studio
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link

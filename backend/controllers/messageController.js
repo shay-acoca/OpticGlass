@@ -21,7 +21,7 @@ export const getMessageById = async (req, res) => {
     if (!message) {
       return res.status(404).json({
         success: false,
-        message: 'Message non trouvé',
+        message: 'Message not found',
       });
     }
     res.status(200).json({
@@ -41,7 +41,7 @@ export const createMessage = async (req, res) => {
     const message = await Message.create(req.body);
     res.status(201).json({
       success: true,
-      message: 'Message envoyé avec succès',
+      message: 'Message sent',
       data: message,
     });
   } catch (error) {
@@ -62,7 +62,7 @@ export const markAsRead = async (req, res) => {
     if (!message) {
       return res.status(404).json({
         success: false,
-        message: 'Message non trouvé',
+        message: 'Message not found',
       });
     }
     res.status(200).json({
@@ -91,7 +91,7 @@ export const replyToMessage = async (req, res) => {
     if (!messageDoc) {
       return res.status(404).json({
         success: false,
-        message: 'Message non trouvé',
+        message: 'Message not found',
       });
     }
     res.status(200).json({
@@ -112,12 +112,12 @@ export const deleteMessage = async (req, res) => {
     if (!message) {
       return res.status(404).json({
         success: false,
-        message: 'Message non trouvé',
+        message: 'Message not found',
       });
     }
     res.status(200).json({
       success: true,
-      message: 'Message supprimé avec succès',
+      message: 'Message deleted',
     });
   } catch (error) {
     res.status(500).json({

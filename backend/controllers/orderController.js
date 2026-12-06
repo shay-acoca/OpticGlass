@@ -1,35 +1,22 @@
 import Order from '../models/Order.js';
+import { placeOrder, cancelOrder, sendOrderError } from '../utils/placeOrder.js';
 
 export const createOrder = async (req, res) => {
   try {
-    const { items, shippingAddress, totalAmount } = req.body;
-
-    if (!items || items.length === 0) {
-      return res.status(400).json({
-        success: false,
-        message: 'Aucun article dans la commande',
-      });
-    }
-
-    const order = await Order.create({
-      user: req.user._id,
-      items,
-      shippingAddress,
-      totalAmount,
-      status: 'pending',
-      paymentStatus: 'paid', // Simulation paiement réussi
-    });
-
-    res.status(201).json({
-      success: true,
-      message: 'Commande créée avec succès',
-      data: order,
-    });
+    const order = await placeOrder(req.user, req.body);
+    await order.populate('items.product');
+    res.status(201).json({ success: true, message: 'Demo order recorded. No payment was taken.', data: order });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    sendOrderError(res, error);
+  }
+};
+
+export const cancelMyOrder = async (req, res) => {
+  try {
+    const order = await cancelOrder(req.user, req.params.id);
+    res.status(200).json({ success: true, message: 'Order cancelled.', data: order });
+  } catch (error) {
+    sendOrderError(res, error);
   }
 };
 
@@ -58,15 +45,14 @@ export const getOrderById = async (req, res) => {
     if (!order) {
       return res.status(404).json({
         success: false,
-        message: 'Commande non trouvée',
+        message: 'Order not found.',
       });
     }
 
-    // Vérifier que l'utilisateur est propriétaire ou admin
     if (order.user.toString() !== req.user._id.toString() && req.user.role !== 'admin') {
       return res.status(403).json({
         success: false,
-        message: 'Accès non autorisé',
+        message: 'Not allowed.',
       });
     }
 

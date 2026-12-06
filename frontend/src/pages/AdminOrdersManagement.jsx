@@ -21,15 +21,7 @@ const AdminOrdersManagement = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(10);
 
-  const sampleOrders = [
-    { _id: '1', orderNumber: 'OG-2024-001', user: { _id: 'u1', firstName: 'Jean', lastName: 'Dupont', email: 'jean@example.com', phone: '+33 6 12 34 56 78' }, createdAt: new Date(), status: 'pending', totalAmount: 1250, items: [{ product: { name: 'Aviator Classic', brand: 'Soléra', images: ['/images/products/optical-01.jpg'] }, quantity: 1, price: 890 }, { product: { name: 'Round Vintage', brand: 'Optic Glass', images: ['/images/products/optical-02.jpg'] }, quantity: 1, price: 360 }], shippingAddress: { street: '123 Rue de la Paix', postalCode: '75001', city: 'Paris', country: 'France' }, messages: [{ from: 'client', text: 'Quand sera expédiée ma commande ?', date: new Date() }] },
-    { _id: '2', orderNumber: 'OG-2024-002', user: { _id: 'u2', firstName: 'Marie', lastName: 'Martin', email: 'marie@example.com', phone: '+33 6 98 76 54 32' }, createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000), status: 'validated', totalAmount: 1680, items: [{ product: { name: 'Lumina SoReal', brand: 'Lumina', images: ['/images/products/sun-01.jpg'] }, quantity: 1, price: 1680 }], shippingAddress: { street: '45 Avenue des Champs', postalCode: '75008', city: 'Paris', country: 'France' }, messages: [] },
-    { _id: '3', orderNumber: 'OG-2024-003', user: { _id: 'u1', firstName: 'Jean', lastName: 'Dupont', email: 'jean@example.com', phone: '+33 6 12 34 56 78' }, createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000), status: 'shipped', totalAmount: 2150, items: [{ product: { name: 'Aurélia GG', brand: 'Aurélia', images: ['/images/products/optical-05.jpg'] }, quantity: 1, price: 1580 }, { product: { name: 'Cat Eye Elite', brand: 'Optic Glass', images: ['/images/products/optical-08.jpg'] }, quantity: 1, price: 570 }], shippingAddress: { street: '123 Rue de la Paix', postalCode: '75001', city: 'Paris', country: 'France' }, messages: [{ from: 'client', text: 'Numéro de suivi ?', date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000) }, { from: 'admin', text: 'TR123456789FR', date: new Date() }] },
-    { _id: '4', orderNumber: 'OG-2024-004', user: { _id: 'u3', firstName: 'Pierre', lastName: 'Bernard', email: 'pierre@example.com', phone: '+33 6 11 22 33 44' }, createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000), status: 'delivered', totalAmount: 890, items: [{ product: { name: 'Zenith Pro', brand: 'Zenith', images: ['/images/products/sun-05.jpg'] }, quantity: 1, price: 890 }], shippingAddress: { street: '78 Boulevard Haussmann', postalCode: '75009', city: 'Paris', country: 'France' }, messages: [] },
-    { _id: '5', orderNumber: 'OG-2024-005', user: { _id: 'u2', firstName: 'Marie', lastName: 'Martin', email: 'marie@example.com', phone: '+33 6 98 76 54 32' }, createdAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000), status: 'delivered', totalAmount: 3200, items: [{ product: { name: 'Orion Elite', brand: 'Orion', images: ['/images/products/optical-10.jpg'] }, quantity: 2, price: 1600 }], shippingAddress: { street: '45 Avenue des Champs', postalCode: '75008', city: 'Paris', country: 'France' }, messages: [] },
-    { _id: '6', orderNumber: 'OG-2024-006', user: { _id: 'u4', firstName: 'Sophie', lastName: 'Petit', email: 'sophie@example.com', phone: '+33 6 55 66 77 88' }, createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000), status: 'pending', totalAmount: 1450, items: [{ product: { name: 'Vespera Night', brand: 'Vespera', images: ['/images/products/sun-10.jpg'] }, quantity: 1, price: 1450 }], shippingAddress: { street: '12 Rue du Commerce', postalCode: '75015', city: 'Paris', country: 'France' }, messages: [] },
-    { _id: '7', orderNumber: 'OG-2024-007', user: { _id: 'u5', firstName: 'Lucas', lastName: 'Moreau', email: 'lucas@example.com', phone: '+33 6 99 88 77 66' }, createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), status: 'cancelled', totalAmount: 750, items: [{ product: { name: 'Artis Frame', brand: 'Artis', images: ['/images/products/optical-15.jpg'] }, quantity: 1, price: 750 }], shippingAddress: { street: '56 Rue de Rivoli', postalCode: '75004', city: 'Paris', country: 'France' }, messages: [] },
-  ];
+  const [loadError, setLoadError] = useState('');
 
   useEffect(() => { fetchOrders(); }, []);
 
@@ -37,7 +29,10 @@ const AdminOrdersManagement = () => {
     try {
       const response = await api.get('/admin/orders');
       setOrders(response.data.data || []);
-    } catch { setOrders(sampleOrders); }
+    } catch (err) {
+      setOrders([]);
+      setLoadError(err.response?.data?.message || 'Orders could not be loaded. The API may be waking up.');
+    }
     finally { setLoading(false); }
   };
 
@@ -80,7 +75,7 @@ const AdminOrdersManagement = () => {
 
   const updateOrderStatus = async (orderId, newStatus) => {
     try { await api.put(`/admin/orders/${orderId}/status`, { status: newStatus }); fetchOrders(); }
-    catch { setOrders(orders.map(o => o._id === orderId ? { ...o, status: newStatus } : o)); }
+    catch (err) { setLoadError(err.response?.data?.message || 'The status could not be updated.'); }
   };
 
   const sendMessage = async () => {
@@ -144,6 +139,11 @@ const AdminOrdersManagement = () => {
   return (
     <div className="p-6 bg-[#0a0a0a] min-h-screen">
       <div className="max-w-[1600px] mx-auto">
+        {loadError && (
+          <p role="alert" className="mb-6 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300">
+            {loadError}
+          </p>
+        )}
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
           <div>

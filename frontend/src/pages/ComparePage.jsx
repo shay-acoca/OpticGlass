@@ -2,8 +2,12 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { X, Plus, Check, ShoppingCart } from 'lucide-react';
 import api from '@/shared/api/api';
+import { products as localProducts } from '@/shared/data/products';
+import { useCart } from '@/app/providers/CartContext';
 
 const ComparePage = () => {
+  const { addToCart } = useCart();
+  const [added, setAdded] = useState(null);
   const [compareProducts, setCompareProducts] = useState([null, null, null]);
   const [allProducts, setAllProducts] = useState([]);
   const [showProductSelector, setShowProductSelector] = useState(null);
@@ -16,12 +20,12 @@ const ComparePage = () => {
 
   const fetchProducts = async () => {
     try {
-      const response = await api.get('/products');
-      if (response.data.data && response.data.data.length > 0) {
-        setAllProducts(response.data.data);
-      }
-    } catch (error) {
-      console.error('Error loading products:', error);
+      const response = await api.get('/products?limit=100');
+      const data = response.data.data;
+      setAllProducts(Array.isArray(data) && data.length > 0 ? data : localProducts);
+    } catch {
+      // The API sleeps on free hosting: compare the bundled catalogue meanwhile.
+      setAllProducts(localProducts);
     }
   };
 
@@ -110,9 +114,17 @@ const ComparePage = () => {
                   <div className="p-6">
                     <h3 className="text-xl font-bold mb-2">{product.name}</h3>
                     <p className="text-[#c9a227] font-bold text-2xl mb-4">{product.price}₪</p>
-                    <button className="w-full bg-[#c9a227] hover:bg-[#d4af37] text-black py-3 rounded-lg font-bold transition-colors flex items-center justify-center gap-2">
-                      <ShoppingCart size={20} />
-                      Add to Cart
+                    <button
+                      type="button"
+                      onClick={() => {
+                        addToCart(product);
+                        setAdded(product._id);
+                        setTimeout(() => setAdded(null), 2000);
+                      }}
+                      className="w-full bg-[#c9a227] hover:bg-[#d4af37] text-black py-3 rounded-lg font-bold transition-colors flex items-center justify-center gap-2"
+                    >
+                      {added === product._id ? <Check size={20} /> : <ShoppingCart size={20} />}
+                      {added === product._id ? 'Added to cart' : 'Add to Cart'}
                     </button>
                   </div>
                 </>

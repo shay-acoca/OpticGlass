@@ -1,705 +1,212 @@
-import { useState, useRef, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  MessageCircle, 
-  X, 
-  Send, 
-  Calendar, 
-  Package, 
-  HelpCircle, 
-  Phone, 
-  Clock, 
-  MapPin,
-  CheckCircle,
-  ArrowLeft,
-  User,
-  Mail,
-  Sparkles
-} from 'lucide-react';
+import { MessageCircle, X, ArrowLeft, Sparkles, Glasses, Sun, Package, HelpCircle, Mail } from 'lucide-react';
+
+// A scripted guide, not a live agent: every answer below is fixed text that
+// describes what this demo shop really does.
+const TOPICS = [
+  {
+    id: 'frames',
+    icon: Glasses,
+    label: 'Find a frame',
+    answer: 'The demo collection has 70 frames from fictional houses. Filter them by type, gender, shape, material or price.',
+    links: [
+      { to: '/glasses?type=optical', label: 'Optical frames' },
+      { to: '/sunglasses', label: 'Sunglasses' },
+      { to: '/brands', label: 'The houses' },
+    ],
+  },
+  {
+    id: 'tint',
+    icon: Sun,
+    label: 'Try a tint',
+    answer: 'Through the Lens shows a scene through 9 tints in 6 settings. It is an aesthetic simulation: it does not reproduce UV protection, polarisation or prescription lenses.',
+    links: [{ to: '/through-the-lens', label: 'Open the lens studio' }],
+  },
+  {
+    id: 'orders',
+    icon: Package,
+    label: 'My orders',
+    answer: 'Orders placed here are demo orders: no payment is taken and nothing ships. You can see and cancel them from your account.',
+    links: [{ to: '/orders', label: 'My orders' }],
+  },
+  {
+    id: 'demo',
+    icon: HelpCircle,
+    label: 'About this demo',
+    answer: 'OpticGlass is a portfolio project by Shay Acoca (React, Node.js, MongoDB). The houses, showrooms and prices are fictional, and the shop is not affiliated with any real brand.',
+    links: [{ to: '/faq', label: 'Read the FAQ' }],
+  },
+  {
+    id: 'contact',
+    icon: Mail,
+    label: 'Contact',
+    answer: 'The contact form stores your message in the demo database, where the admin dashboard can read it. There is no phone line.',
+    links: [{ to: '/contact', label: 'Contact form' }],
+  },
+];
+
+const WELCOME = { from: 'bot', text: 'Hello! I am the OpticGlass guide. Pick a topic below.' };
 
 const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [language, setLanguage] = useState('en');
-  const [messages, setMessages] = useState([]);
-  const [inputValue, setInputValue] = useState('');
-  const [currentStep, setCurrentStep] = useState('menu');
-  const [appointmentData, setAppointmentData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    date: '',
-    time: '',
-    service: '',
-  });
-  const [orderNumber, setOrderNumber] = useState('');
-  const messagesEndRef = useRef(null);
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const [messages, setMessages] = useState([WELCOME]);
+  const [showMenu, setShowMenu] = useState(true);
+  const endRef = useRef(null);
+  const openButton = useRef(null);
+  const closeButton = useRef(null);
 
   useEffect(() => {
-    scrollToBottom();
-  }, [messages]);
+    endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }, [messages, showMenu]);
 
   useEffect(() => {
-    if (isOpen && messages.length === 0) {
-      addBotMessage(getWelcomeMessage());
-    }
+    if (!isOpen) return undefined;
+    closeButton.current?.focus();
+    const onKey = (e) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, [isOpen]);
 
-  const getWelcomeMessage = () => {
-    const greetings = {
-      fr: "Bonjour ! Je suis l'assistant virtuel d'Optic Glass. Comment puis-je vous aider aujourd'hui ?",
-      en: "Hello! I'm the Optic Glass virtual assistant. How can I help you today?",
-      he: "שלום! אני העוזר הווירטואלי של Optic Glass. איך אוכל לעזור לך היום?"
-    };
-    return greetings[language] || greetings.en;
+  const close = () => {
+    setIsOpen(false);
+    openButton.current?.focus();
   };
 
-  const menuOptions = {
-    fr: [
-      { id: 'appointment', icon: Calendar, label: 'Prendre un rendez-vous', color: 'bg-blue-500' },
-      { id: 'order', icon: Package, label: 'Vérifier ma commande', color: 'bg-green-500' },
-      { id: 'faq', icon: HelpCircle, label: 'Questions fréquentes', color: 'bg-purple-500' },
-      { id: 'contact', icon: Phone, label: 'Contacter un conseiller', color: 'bg-amber-500' },
-    ],
-    en: [
-      { id: 'appointment', icon: Calendar, label: 'Book an appointment', color: 'bg-blue-500' },
-      { id: 'order', icon: Package, label: 'Check my order', color: 'bg-green-500' },
-      { id: 'faq', icon: HelpCircle, label: 'FAQ', color: 'bg-purple-500' },
-      { id: 'contact', icon: Phone, label: 'Contact an advisor', color: 'bg-amber-500' },
-    ],
-    he: [
-      { id: 'appointment', icon: Calendar, label: 'קביעת תור', color: 'bg-blue-500' },
-      { id: 'order', icon: Package, label: 'בדיקת הזמנה', color: 'bg-green-500' },
-      { id: 'faq', icon: HelpCircle, label: 'שאלות נפוצות', color: 'bg-purple-500' },
-      { id: 'contact', icon: Phone, label: 'יצירת קשר', color: 'bg-amber-500' },
-    ],
+  const ask = (topic) => {
+    setMessages((m) => [...m, { from: 'user', text: topic.label }, { from: 'bot', text: topic.answer, links: topic.links }]);
+    setShowMenu(false);
   };
 
-  const services = {
-    fr: [
-      { id: 'eye-exam', label: 'Examen de vue', duration: '30 min' },
-      { id: 'fitting', label: 'Essayage de frames', duration: '45 min' },
-      { id: 'adjustment', label: 'Ajustement de glasses', duration: '15 min' },
-      { id: 'consultation', label: 'Consultation personnalisée', duration: '1h' },
-    ],
-    en: [
-      { id: 'eye-exam', label: 'Eye exam', duration: '30 min' },
-      { id: 'fitting', label: 'Frame fitting', duration: '45 min' },
-      { id: 'adjustment', label: 'Glasses adjustment', duration: '15 min' },
-      { id: 'consultation', label: 'Personal consultation', duration: '1h' },
-    ],
-    he: [
-      { id: 'eye-exam', label: 'בדיקת ראייה', duration: '30 דק' },
-      { id: 'fitting', label: 'מדידת מסגרות', duration: '45 דק' },
-      { id: 'adjustment', label: 'התאמת משקפיים', duration: '15 דק' },
-      { id: 'consultation', label: 'ייעוץ אישי', duration: 'שעה' },
-    ],
-  };
-
-  const faqItems = {
-    fr: [
-      { q: 'Quels sont vos horaires ?', a: 'Nous sommes ouverts du lundi au samedi de 9h à 19h.' },
-      { q: 'Livraison gratuite ?', a: 'Oui, la livraison est gratuite pour toute commande supérieure à 100₪.' },
-      { q: 'Garantie des produits ?', a: 'Tous nos produits sont garantis 2 ans.' },
-      { q: 'Retours possibles ?', a: 'Vous avez 30 jours pour retourner un produit non satisfaisant.' },
-      { q: 'Modes de paiement ?', a: 'Nous acceptons CB, PayPal, et paiement en 3x sans frais.' },
-    ],
-    en: [
-      { q: 'What are your hours?', a: 'We are open Monday to Saturday from 9am to 7pm.' },
-      { q: 'Free shipping?', a: 'Yes, shipping is free for orders over ₪100.' },
-      { q: 'Product warranty?', a: 'All our products come with a 2-year warranty.' },
-      { q: 'Returns possible?', a: 'You have 30 days to return an unsatisfactory product.' },
-      { q: 'Payment methods?', a: 'We accept credit cards, PayPal, and 3x interest-free payments.' },
-    ],
-    he: [
-      { q: 'מה שעות הפעילות?', a: 'אנחנו פתוחים משני עד שבת מ-9 עד 19.' },
-      { q: 'משלוח חינם?', a: 'כן, משלוח חינם להזמנות מעל 400₪.' },
-      { q: 'אחריות למוצרים?', a: 'כל המוצרים שלנו באחריות לשנתיים.' },
-      { q: 'אפשר להחזיר?', a: 'יש לך 30 יום להחזיר מוצר.' },
-      { q: 'אמצעי תשלום?', a: 'אנחנו מקבלים כרטיסי אשראי, PayPal ותשלומים.' },
-    ],
-  };
-
-  const timeSlots = ['09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
-
-  // Save important messages to the Messages page
-  const saveToMessagesPage = (type, subject, content, details = null) => {
-    const userEmail = localStorage.getItem('userEmail') || 'guest';
-    const existingMessages = JSON.parse(localStorage.getItem(`user_messages_${userEmail}`) || '[]');
-    
-    const newMessage = {
-      id: Date.now(),
-      type,
-      subject,
-      content,
-      details,
-      timestamp: new Date().toISOString(),
-      read: false,
-      from: 'Optic Glass'
-    };
-    
-    const updatedMessages = [newMessage, ...existingMessages];
-    localStorage.setItem(`user_messages_${userEmail}`, JSON.stringify(updatedMessages));
-    
-    // Dispatch event to update Messages page if open
-    window.dispatchEvent(new CustomEvent('newUserMessage', { detail: newMessage }));
-  };
-
-  const addBotMessage = (text, options = null) => {
-    setMessages(prev => [...prev, { type: 'bot', text, options, timestamp: new Date() }]);
-  };
-
-  const addUserMessage = (text) => {
-    setMessages(prev => [...prev, { type: 'user', text, timestamp: new Date() }]);
-  };
-
-  const handleMenuSelect = (optionId) => {
-    const option = (menuOptions[language] || menuOptions.fr).find(o => o.id === optionId);
-    addUserMessage(option.label);
-
-    switch (optionId) {
-      case 'appointment':
-        setCurrentStep('appointment-service');
-        setTimeout(() => {
-          addBotMessage(
-            language === 'he' ? 'מעולה! איזה שירות תרצה?' :
-            language === 'en' ? 'Great! What service would you like?' :
-            'Parfait ! Quel service souhaitez-vous ?'
-          );
-        }, 500);
-        break;
-      case 'order':
-        setCurrentStep('order-check');
-        setTimeout(() => {
-          addBotMessage(
-            language === 'he' ? 'אנא הזן את מספר ההזמנה שלך (לדוגמה: OG-2024-001):' :
-            language === 'en' ? 'Please enter your order number (e.g., OG-2024-001):' :
-            'Veuillez entrer votre numéro de commande (ex: OG-2024-001) :'
-          );
-        }, 500);
-        break;
-      case 'faq':
-        setCurrentStep('faq');
-        setTimeout(() => {
-          addBotMessage(
-            language === 'he' ? 'הנה השאלות הנפוצות שלנו:' :
-            language === 'en' ? 'Here are our frequently asked questions:' :
-            'Voici nos questions fréquentes :'
-          );
-        }, 500);
-        break;
-      case 'contact':
-        setCurrentStep('contact');
-        setTimeout(() => {
-          const contactInfo = language === 'he' 
-            ? '• Phone: +33 1 23 45 67 89\n• Email: contact@opticglass.com\n• Address: 123 Champs-Élysées, Paris\n\nOpening hours:\nMon-Sat: 9:00-19:00'
-            : language === 'en'
-            ? '• Phone: +33 1 23 45 67 89\n• Email: contact@opticglass.com\n• Address: 123 Champs-Élysées, Paris\n\nOpening hours:\nMon-Sat: 9am-7pm'
-            : '• Phone : +33 1 23 45 67 89\n• Email : contact@opticglass.com\n• Address : 123 Champs-Élysées, Paris\n\nHours :\nLun-Sam : 9h-19h';
-          addBotMessage(contactInfo);
-          setTimeout(() => {
-            addBotMessage(
-              language === 'he' ? 'האם יש עוד משהו שאוכל לעזור בו?' :
-              language === 'en' ? 'Is there anything else I can help you with?' :
-              'Y a-t-il autre chose que je puisse faire pour vous ?'
-            );
-            setCurrentStep('menu');
-          }, 1000);
-        }, 500);
-        break;
-    }
-  };
-
-  const handleServiceSelect = (serviceId) => {
-    const service = (services[language] || services.fr).find(s => s.id === serviceId);
-    setAppointmentData(prev => ({ ...prev, service: service.label }));
-    addUserMessage(service.label);
-    setCurrentStep('appointment-date');
-    setTimeout(() => {
-      addBotMessage(
-        language === 'he' ? 'באיזה תאריך תרצה להגיע? (בחר תאריך)' :
-        language === 'en' ? 'What date would you like to come? (Select a date)' :
-        'À quelle date souhaitez-vous venir ? (Sélectionnez une date)'
-      );
-    }, 500);
-  };
-
-  const handleDateSelect = (date) => {
-    setAppointmentData(prev => ({ ...prev, date }));
-    addUserMessage(date);
-    setCurrentStep('appointment-time');
-    setTimeout(() => {
-      addBotMessage(
-        language === 'he' ? 'באיזו שעה?' :
-        language === 'en' ? 'What time?' :
-        'À quelle heure ?'
-      );
-    }, 500);
-  };
-
-  const handleTimeSelect = (time) => {
-    setAppointmentData(prev => ({ ...prev, time }));
-    addUserMessage(time);
-    setCurrentStep('appointment-name');
-    setTimeout(() => {
-      addBotMessage(
-        language === 'he' ? 'מה שמך המלא?' :
-        language === 'en' ? 'What is your full name?' :
-        'Quel est votre nom complet ?'
-      );
-    }, 500);
-  };
-
-  const handleOrderCheck = (orderNum) => {
-    addUserMessage(orderNum);
-    
-    // Order status lookup
-    const orderDatabase = {
-      'OG-2024-001': { status: 'shipped', anda: '2 jours' },
-      'OG-2024-002': { status: 'delivered', anda: null },
-      'OG-2024-003': { status: 'processing', anda: '5 jours' },
-    };
-
-    setTimeout(() => {
-      const order = orderDatabase[orderNum.toUpperCase()];
-      if (order) {
-        const statusMessages = {
-          fr: {
-            shipped: `[Shipped] Your order ${orderNum} is on its way!\nEstimated delivery: ${order.anda}\n\nYou will receive an SMS upon delivery.`,
-            delivered: `[Delivered] Your order ${orderNum} has been delivered!\n\nThank you for your trust.`,
-            processing: `[Processing] Your order ${orderNum} is being prepared.\nExpected shipping in ${order.anda}.`,
-          },
-          en: {
-            shipped: `[Shipped] Your order ${orderNum} is on its way!\nEstimated delivery: ${order.anda}\n\nYou will receive an SMS upon delivery.`,
-            delivered: `[Delivered] Your order ${orderNum} has been delivered!\n\nThank you for your trust.`,
-            processing: `[Processing] Your order ${orderNum} is being prepared.\nExpected shipping in ${order.anda}.`,
-          },
-          he: {
-            shipped: `[Shipped] Your order ${orderNum} is on its way!\nEstimated delivery: ${order.anda}\n\nYou will receive an SMS upon delivery.`,
-            delivered: `[Delivered] Your order ${orderNum} has been delivered!\n\nThank you for your trust.`,
-            processing: `[Processing] Your order ${orderNum} is being prepared.\nExpected shipping in ${order.anda}.`,
-          },
-        };
-        const statusMessage = (statusMessages[language] || statusMessages.en)[order.status];
-        addBotMessage(statusMessage);
-        
-        // Save order status to Messages page
-        saveToMessagesPage(
-          'order',
-          `Order ${orderNum} - ${order.status.charAt(0).toUpperCase() + order.status.slice(1)}`,
-          statusMessage.replace(/\[.*?\]\s*/, ''),
-          {
-            'Order Number': orderNum,
-            'Status': order.status.charAt(0).toUpperCase() + order.status.slice(1),
-            'Estimated Delivery': order.anda
-          }
-        );
-      } else {
-        addBotMessage(
-          language === 'he' ? `[Not Found] No order found with number ${orderNum}. Please check the number and try again.` :
-          language === 'en' ? `[Not Found] No order found with number ${orderNum}. Please check the number and try again.` :
-          `[Not Found] Aucune commande trouvée avec le numéro ${orderNum}. Veuillez vérifier le numéro et réessayer.`
-        );
-      }
-      setTimeout(() => {
-        addBotMessage(
-          language === 'he' ? 'האם יש עוד משהו שאוכל לעזור בו?' :
-          language === 'en' ? 'Is there anything else I can help you with?' :
-          'Y a-t-il autre chose que je puisse faire pour vous ?'
-        );
-        setCurrentStep('menu');
-      }, 1000);
-    }, 1000);
-  };
-
-  const handleFaqSelect = (faqIndex) => {
-    const faq = (faqItems[language] || faqItems.fr)[faqIndex];
-    addUserMessage(faq.q);
-    setTimeout(() => {
-      addBotMessage(faq.a);
-      setTimeout(() => {
-        addBotMessage(
-          language === 'he' ? 'יש לך שאלה נוספת?' :
-          language === 'en' ? 'Do you have another question?' :
-          'Avez-vous une autre question ?'
-        );
-      }, 500);
-    }, 500);
-  };
-
-  const handleInputSubmit = (e) => {
-    e.preventDefault();
-    if (!inputValue.trim()) return;
-
-    const value = inputValue.trim();
-    setInputValue('');
-
-    switch (currentStep) {
-      case 'order-check':
-        handleOrderCheck(value);
-        break;
-      case 'appointment-name':
-        setAppointmentData(prev => ({ ...prev, name: value }));
-        addUserMessage(value);
-        setCurrentStep('appointment-email');
-        setTimeout(() => {
-          addBotMessage(
-            language === 'he' ? 'מה כתובת האימייל שלך?' :
-            language === 'en' ? 'What is your email address?' :
-            'Quelle est votre adresse email ?'
-          );
-        }, 500);
-        break;
-      case 'appointment-email':
-        setAppointmentData(prev => ({ ...prev, email: value }));
-        addUserMessage(value);
-        setCurrentStep('appointment-phone');
-        setTimeout(() => {
-          addBotMessage(
-            language === 'he' ? 'מה מספר הטלפון שלך?' :
-            language === 'en' ? 'What is your phone number?' :
-            'Quel est votre numéro de téléphone ?'
-          );
-        }, 500);
-        break;
-      case 'appointment-phone':
-        setAppointmentData(prev => ({ ...prev, phone: value }));
-        addUserMessage(value);
-        setCurrentStep('appointment-confirm');
-        setTimeout(() => {
-          const confirmMsg = language === 'he' 
-            ? `[Appointment Summary]\n\n• Service: ${appointmentData.service}\n• Date: ${appointmentData.date}\n• Time: ${appointmentData.time}\n• Name: ${appointmentData.name}\n• Email: ${appointmentData.email}\n• Phone: ${value}\n\nConfirm this appointment?`
-            : language === 'en'
-            ? `[Appointment Summary]\n\n• Service: ${appointmentData.service}\n• Date: ${appointmentData.date}\n• Time: ${appointmentData.time}\n• Name: ${appointmentData.name}\n• Email: ${appointmentData.email}\n• Phone: ${value}\n\nConfirm this appointment?`
-            : `[Résumé du rendez-vous]\n\n• Service : ${appointmentData.service}\n• Date : ${appointmentData.date}\n• Heure : ${appointmentData.time}\n• Nom : ${appointmentData.name}\n• Email : ${appointmentData.email}\n• Téléphone : ${value}\n\nConfirmer ce rendez-vous ?`;
-          addBotMessage(confirmMsg);
-        }, 500);
-        break;
-      default:
-        addUserMessage(value);
-        setTimeout(() => {
-          addBotMessage(
-            language === 'he' ? 'תודה על ההודעה! איך אוכל לעזור לך?' :
-            language === 'en' ? 'Thank you for your message! How can I help you?' :
-            'Merci pour votre message ! Comment puis-je vous aider ?'
-          );
-          setCurrentStep('menu');
-        }, 500);
-    }
-  };
-
-  const handleConfirmAppointment = (confirmed) => {
-    if (confirmed) {
-      addUserMessage(language === 'he' ? 'כן, אשר' : language === 'en' ? 'Yes, confirm' : 'Oui, confirmer');
-      setTimeout(() => {
-        const confirmMessage = language === 'he' 
-          ? '[Confirmed] Excellent! Your appointment is confirmed!\n\nYou will receive a confirmation email shortly.\n\nThank you for choosing Optic Glass!' 
-          : language === 'en' 
-          ? '[Confirmed] Excellent! Your appointment is confirmed!\n\nYou will receive a confirmation email shortly.\n\nThank you for choosing Optic Glass!' 
-          : '[Confirmé] Parfait ! Votre rendez-vous est confirmé !\n\nVous recevrez un email de confirmation sous peu.\n\nMerci d\'avoir choisi Optic Glass !';
-        
-        addBotMessage(confirmMessage);
-        
-        // Save appointment confirmation to Messages page
-        saveToMessagesPage(
-          'appointment',
-          'Appointment Confirmed',
-          `Your appointment at Optic Glass has been confirmed.\n\nYou will receive a confirmation email shortly.\n\nThank you for choosing Optic Glass!`,
-          {
-            'Service': appointmentData.service,
-            'Date': appointmentData.date,
-            'Time': appointmentData.time,
-            'Name': appointmentData.name,
-            'Email': appointmentData.email,
-            'Phone': appointmentData.phone
-          }
-        );
-        
-        setAppointmentData({ name: '', email: '', phone: '', date: '', time: '', service: '' });
-        setTimeout(() => {
-          addBotMessage(
-            language === 'he' ? 'האם יש עוד משהו שאוכל לעזור בו?' :
-            language === 'en' ? 'Is there anything else I can help you with?' :
-            'Y a-t-il autre chose que je puisse faire pour vous ?'
-          );
-          setCurrentStep('menu');
-        }, 1000);
-      }, 500);
-    } else {
-      addUserMessage(language === 'he' ? 'לא, בטל' : language === 'en' ? 'No, cancel' : 'No, annuler');
-      setAppointmentData({ name: '', email: '', phone: '', date: '', time: '', service: '' });
-      setTimeout(() => {
-        addBotMessage(
-          language === 'he' ? 'בסדר, התור בוטל. איך אוכל לעזור לך?' :
-          language === 'en' ? 'Okay, appointment cancelled. How can I help you?' :
-          'D\'accord, rendez-vous annulé. Comment puis-je vous aider ?'
-        );
-        setCurrentStep('menu');
-      }, 500);
-    }
-  };
-
-  const goBackToMenu = () => {
-    setCurrentStep('menu');
-    setAppointmentData({ name: '', email: '', phone: '', date: '', time: '', service: '' });
-    addBotMessage(
-      language === 'he' ? 'איך אוכל לעזור לך?' :
-      language === 'en' ? 'How can I help you?' :
-      'Comment puis-je vous aider ?'
-    );
-  };
-
-  const getNextDays = () => {
-    const days = [];
-    const today = new Date();
-    for (let i = 1; i <= 7; i++) {
-      const date = new Date(today);
-      date.setDate(today.getDate() + i);
-      if (date.getDay() !== 0) { // Skip Sunday
-        days.push(date.toLocaleDateString(language === 'he' ? 'he-IL' : language === 'en' ? 'en-US' : 'fr-FR', { 
-          weekday: 'short', 
-          day: 'numeric', 
-          month: 'short' 
-        }));
-      }
-    }
-    return days.slice(0, 5);
+  const restart = () => {
+    setMessages([WELCOME]);
+    setShowMenu(true);
   };
 
   return (
     <>
-      {/* Chat Button - Modern Design */}
       <motion.button
+        ref={openButton}
+        type="button"
         onClick={() => setIsOpen(true)}
-        className={`fixed bottom-6 right-6 z-50 w-14 h-14 bg-gradient-to-br from-[#c9a227] via-[#d4af37] to-[#e5c04a] rounded-2xl shadow-[0_8px_32px_rgba(201,162,39,0.4)] flex items-center justify-center hover:shadow-[0_12px_40px_rgba(201,162,39,0.6)] transition-all duration-500 ${isOpen ? 'scale-0 opacity-0' : 'scale-100 opacity-100'}`}
-        whileHover={{ scale: 1.05, rotate: 5 }}
+        aria-label="Open the OpticGlass guide"
+        aria-expanded={isOpen}
+        data-testid="chat-open"
+        className={`fixed bottom-4 right-4 z-50 h-12 w-12 sm:bottom-6 sm:right-6 sm:h-14 sm:w-14 bg-gradient-to-br from-[#c9a227] via-[#d4af37] to-[#e5c04a] rounded-2xl shadow-[0_8px_32px_rgba(201,162,39,0.4)] flex items-center justify-center transition-all duration-500 ${isOpen ? 'pointer-events-none scale-0 opacity-0' : 'scale-100 opacity-100'}`}
+        whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        initial={{ scale: 0 }}
-        animate={{ scale: isOpen ? 0 : 1 }}
       >
-        <MessageCircle size={24} className="text-black" />
-        <span className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white" />
+        <MessageCircle size={24} className="text-black" aria-hidden="true" />
       </motion.button>
 
-      {/* Chat Window */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.8, y: 20 }}
+            role="dialog"
+            aria-modal="false"
+            aria-labelledby="og-guide-title"
+            data-testid="chat-panel"
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 20 }}
-            className="fixed bottom-6 right-6 z-50 w-[380px] max-w-[calc(100vw-48px)] h-[600px] max-h-[calc(100vh-100px)] bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+            exit={{ opacity: 0, scale: 0.9, y: 20 }}
+            className="fixed bottom-4 right-4 z-50 flex h-[560px] max-h-[calc(100dvh-6rem)] w-[360px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl sm:bottom-6 sm:right-6"
           >
-            {/* Header */}
-            <div className="bg-gradient-to-r from-[#0a0a0a] to-[#1a1a1a] p-4 flex items-center justify-between">
+            <div className="flex items-center justify-between bg-gradient-to-r from-[#0a0a0a] to-[#1a1a1a] p-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-gradient-to-r from-[#c9a227] to-[#d4af37] rounded-full flex items-center justify-center">
-                  <Sparkles size={20} className="text-black" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-[#c9a227] to-[#d4af37]">
+                  <Sparkles size={20} className="text-black" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="text-white font-semibold">Optic Glass</h3>
-                  <p className="text-green-400 text-xs flex items-center gap-1">
-                    <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                    {language === 'he' ? 'מחובר' : language === 'en' ? 'Online' : 'En ligne'}
-                  </p>
+                  <h2 id="og-guide-title" className="font-semibold text-white">OpticGlass guide</h2>
+                  <p className="text-xs text-white/60">Scripted answers · demo shop</p>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
-                {currentStep !== 'menu' && (
+              <div className="flex items-center gap-1">
+                {!showMenu && (
                   <button
-                    onClick={goBackToMenu}
-                    className="p-2 text-white/60 hover:text-white hover:bg-white/10 rounded-lg transition"
+                    type="button"
+                    onClick={restart}
+                    aria-label="Back to topics"
+                    className="flex h-11 w-11 items-center justify-center rounded-lg text-white/70 transition hover:bg-white/10 hover:text-white"
                   >
                     <ArrowLeft size={20} />
                   </button>
                 )}
                 <button
-                  onClick={() => setIsOpen(false)}
-                  className="p-2 text-white/60 hover:text-white hover:bg-white/10 rounded-lg transition"
+                  ref={closeButton}
+                  type="button"
+                  onClick={close}
+                  aria-label="Close the guide"
+                  className="flex h-11 w-11 items-center justify-center rounded-lg text-white/70 transition hover:bg-white/10 hover:text-white"
                 >
                   <X size={20} />
                 </button>
               </div>
             </div>
 
-            {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50">
-              {messages.map((msg, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className={`flex ${msg.type === 'user' ? 'justify-end' : 'justify-start'}`}
-                >
+            <div className="flex-1 space-y-4 overflow-y-auto bg-gray-50 p-4" aria-live="polite">
+              {messages.map((msg, i) => (
+                <div key={i} className={`flex ${msg.from === 'user' ? 'justify-end' : 'justify-start'}`}>
                   <div
-                    className={`max-w-[80%] p-3 rounded-2xl ${
-                      msg.type === 'user'
-                        ? 'bg-gradient-to-r from-[#c9a227] to-[#d4af37] text-black rounded-br-sm'
-                        : 'bg-white shadow-md text-gray-800 rounded-bl-sm'
+                    className={`max-w-[85%] rounded-2xl p-3 text-sm ${
+                      msg.from === 'user'
+                        ? 'rounded-br-sm bg-gradient-to-r from-[#c9a227] to-[#d4af37] text-black'
+                        : 'rounded-bl-sm bg-white text-gray-800 shadow-md'
                     }`}
                   >
-                    <p className="text-sm whitespace-pre-line">{msg.text}</p>
+                    <p className="leading-relaxed">{msg.text}</p>
+                    {msg.links && (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {msg.links.map((l) => (
+                          <Link
+                            key={l.to}
+                            to={l.to}
+                            onClick={() => setIsOpen(false)}
+                            className="inline-flex min-h-[36px] items-center rounded-full border border-[#c9a227]/50 px-3 text-xs font-medium text-[#8a6d12] transition hover:bg-[#c9a227] hover:text-black"
+                          >
+                            {l.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                </motion.div>
+                </div>
               ))}
 
-              {/* Menu Options */}
-              {currentStep === 'menu' && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="grid grid-cols-2 gap-2"
-                >
-                  {(menuOptions[language] || menuOptions.fr).map((option) => {
-                    const Icon = option.icon;
+              {showMenu ? (
+                <div className="grid grid-cols-2 gap-2">
+                  {TOPICS.map((t) => {
+                    const Icon = t.icon;
                     return (
                       <button
-                        key={option.id}
-                        onClick={() => handleMenuSelect(option.id)}
-                        className="p-3 bg-white rounded-xl shadow-sm hover:shadow-md transition flex flex-col items-center gap-2 text-center"
+                        key={t.id}
+                        type="button"
+                        onClick={() => ask(t)}
+                        data-testid={`chat-topic-${t.id}`}
+                        className="flex min-h-[84px] flex-col items-center justify-center gap-2 rounded-xl bg-white p-3 text-center shadow-sm transition hover:shadow-md"
                       >
-                        <div className={`w-10 h-10 ${option.color} rounded-full flex items-center justify-center`}>
-                          <Icon size={20} className="text-white" />
-                        </div>
-                        <span className="text-xs font-medium text-gray-700">{option.label}</span>
+                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#c9a227]/15 text-[#8a6d12]">
+                          <Icon size={18} aria-hidden="true" />
+                        </span>
+                        <span className="text-xs font-medium text-gray-700">{t.label}</span>
                       </button>
                     );
                   })}
-                </motion.div>
-              )}
-
-              {/* Service Selection */}
-              {currentStep === 'appointment-service' && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="space-y-2"
-                >
-                  {(services[language] || services.fr).map((service) => (
-                    <button
-                      key={service.id}
-                      onClick={() => handleServiceSelect(service.id)}
-                      className="w-full p-3 bg-white rounded-xl shadow-sm hover:shadow-md transition flex items-center justify-between"
-                    >
-                      <span className="font-medium text-gray-800">{service.label}</span>
-                      <span className="text-xs text-gray-500 flex items-center gap-1">
-                        <Clock size={12} />
-                        {service.duration}
-                      </span>
-                    </button>
-                  ))}
-                </motion.div>
-              )}
-
-              {/* Date Selection */}
-              {currentStep === 'appointment-date' && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex flex-wrap gap-2"
-                >
-                  {getNextDays().map((date, index) => (
-                    <button
-                      key={index}
-                      onClick={() => handleDateSelect(date)}
-                      className="px-4 py-2 bg-white rounded-lg shadow-sm hover:shadow-md hover:bg-[#c9a227] hover:text-black transition text-sm font-medium"
-                    >
-                      {date}
-                    </button>
-                  ))}
-                </motion.div>
-              )}
-
-              {/* Time Selection */}
-              {currentStep === 'appointment-time' && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex flex-wrap gap-2"
-                >
-                  {timeSlots.map((time) => (
-                    <button
-                      key={time}
-                      onClick={() => handleTimeSelect(time)}
-                      className="px-4 py-2 bg-white rounded-lg shadow-sm hover:shadow-md hover:bg-[#c9a227] hover:text-black transition text-sm font-medium"
-                    >
-                      {time}
-                    </button>
-                  ))}
-                </motion.div>
-              )}
-
-              {/* FAQ Selection */}
-              {currentStep === 'faq' && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="space-y-2"
-                >
-                  {(faqItems[language] || faqItems.fr).map((faq, index) => (
-                    <button
-                      key={index}
-                      onClick={() => handleFaqSelect(index)}
-                      className="w-full p-3 bg-white rounded-xl shadow-sm hover:shadow-md transition text-left"
-                    >
-                      <span className="text-sm font-medium text-gray-800">{faq.q}</span>
-                    </button>
-                  ))}
-                </motion.div>
-              )}
-
-              {/* Appointment Confirmation */}
-              {currentStep === 'appointment-confirm' && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex gap-2"
-                >
-                  <button
-                    onClick={() => handleConfirmAppointment(true)}
-                    className="flex-1 p-3 bg-green-500 text-white rounded-xl font-medium hover:bg-green-600 transition flex items-center justify-center gap-2"
-                  >
-                    <CheckCircle size={18} />
-                    {language === 'he' ? 'אשר' : language === 'en' ? 'Confirm' : 'Confirm'}
-                  </button>
-                  <button
-                    onClick={() => handleConfirmAppointment(false)}
-                    className="flex-1 p-3 bg-gray-200 text-gray-700 rounded-xl font-medium hover:bg-gray-300 transition flex items-center justify-center gap-2"
-                  >
-                    <X size={18} />
-                    {language === 'he' ? 'בטל' : language === 'en' ? 'Cancel' : 'Cancel'}
-                  </button>
-                </motion.div>
-              )}
-
-              <div ref={messagesEndRef} />
-            </div>
-
-            {/* Input */}
-            <form onSubmit={handleInputSubmit} className="p-4 bg-white border-t">
-              <div className="flex items-center gap-2">
-                <input
-                  type="text"
-                  value={inputValue}
-                  onChange={(e) => setInputValue(e.target.value)}
-                  placeholder={
-                    currentStep === 'order-check' 
-                      ? (language === 'he' ? 'מספר הזמנה...' : language === 'en' ? 'Order number...' : 'Numéro de commande...')
-                      : (language === 'he' ? 'כתוב הודעה...' : language === 'en' ? 'Type a message...' : 'Écrivez un message...')
-                  }
-                  className="flex-1 px-4 py-3 bg-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#c9a227] text-sm"
-                />
+                </div>
+              ) : (
                 <button
-                  type="submit"
-                  className="p-3 bg-gradient-to-r from-[#c9a227] to-[#d4af37] rounded-xl hover:shadow-lg transition"
+                  type="button"
+                  onClick={() => setShowMenu(true)}
+                  className="w-full rounded-xl border border-dashed border-gray-300 p-3 text-xs font-medium text-gray-600 transition hover:border-[#c9a227] hover:text-gray-900"
                 >
-                  <Send size={20} className="text-black" />
+                  Another question
                 </button>
-              </div>
-            </form>
+              )}
+              <div ref={endRef} />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

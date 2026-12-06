@@ -5,30 +5,22 @@ import { useTheme } from '@/app/providers/ThemeContext';
 import { useFavorites } from '@/app/providers/FavoritesContext';
 import api from '@/shared/api/api';
 import { motion } from 'framer-motion';
-import { 
-  User, 
-  Mail, 
-  Shield, 
-  Package, 
-  Heart, 
-  Settings, 
-  CreditCard,
+import {
+  User,
+  Mail,
+  Shield,
+  Package,
+  Heart,
+  Settings,
   MapPin,
   Phone,
-  Calendar,
   Edit2,
   LogOut,
   ChevronRight,
-  Eye,
-  Plus,
-  Trash2,
-  Check,
-  Home,
-  Building,
-  Star,
   Sparkles,
   ArrowLeft,
-  Crown
+  Crown,
+  Download,
 } from 'lucide-react';
 
 const ProfilePage = () => {
@@ -37,24 +29,26 @@ const ProfilePage = () => {
   const { getFavoritesCount } = useFavorites();
   const [searchParams] = useSearchParams();
   
-  const [activeTab, setActiveTab] = useState(searchParams.get('tab') || 'profile');
+  const TABS = ['profile', 'addresses', 'settings'];
+  const initialTab = TABS.includes(searchParams.get('tab')) ? searchParams.get('tab') : 'profile';
+  const [activeTab, setActiveTab] = useState(initialTab);
   const [ordersCount, setOrdersCount] = useState(0);
   const [totalSpent, setTotalSpent] = useState(0);
   
   // Update tab when URL changes
   useEffect(() => {
     const tab = searchParams.get('tab');
-    if (tab) setActiveTab(tab);
+    if (TABS.includes(tab)) setActiveTab(tab);
   }, [searchParams]);
 
   // Fetch real orders data
   useEffect(() => {
     const fetchOrdersData = async () => {
       try {
-        const response = await api.get('/orders');
-        const orders = response.data.data || response.data || [];
+        const response = await api.get('/orders/my-orders');
+        const orders = (response.data.data || []).filter((o) => o.status !== 'cancelled');
         setOrdersCount(orders.length);
-        const spent = orders.reduce((sum, order) => sum + (order.total || 0), 0);
+        const spent = orders.reduce((sum, order) => sum + (order.totalAmount || 0), 0);
         setTotalSpent(spent);
       } catch (error) {
         console.error('Error fetching orders:', error);
@@ -96,12 +90,29 @@ const ProfilePage = () => {
     }
   };
 
+  const downloadMyData = async () => {
+    let orders = [];
+    try {
+      orders = (await api.get('/orders/my-orders')).data.data || [];
+    } catch {
+      /* the file still holds the profile */
+    }
+    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), profile: user, orders }, null, 2)], {
+      type: 'application/json',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'opticglass-my-data.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const menuItems = [
     { id: 'profile', label: 'My Profile', icon: User },
     { id: 'orders', label: 'My Orders', icon: Package, link: '/orders' },
     { id: 'favorites', label: 'My Favorites', icon: Heart, link: '/favorites' },
     { id: 'addresses', label: 'My Addresses', icon: MapPin },
-    { id: 'payments', label: 'Payment Methods', icon: CreditCard },
     { id: 'settings', label: 'Settings', icon: Settings },
   ];
 
@@ -400,273 +411,61 @@ const ProfilePage = () => {
 
               {/* Addresses Tab */}
               {activeTab === 'addresses' && (
-                <div className="space-y-6">
-                   <div className={`flex items-center justify-between border-b pb-6 ${isDarkMode ? 'border-white/10' : 'border-gray-100'}`}>
-                     <h2 className={`text-xl font-serif ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-                       My <span className="italic text-[#c9a227]">Addresses</span>
-                     </h2>
-                     <button className="flex items-center gap-2 px-4 py-2 bg-[#c9a227] text-black text-sm font-medium rounded-lg hover:bg-[#d4af37] transition-colors">
-                       <Plus size={16} />
-                       Add Address
-                     </button>
-                   </div>
-                   <div className="grid md:grid-cols-2 gap-4">
-                      {/* Home Address */}
-                      <div className={`border p-5 rounded-xl relative group ${
-                        isDarkMode 
-                          ? 'border-[#c9a227]/50 bg-[#c9a227]/5' 
-                          : 'border-[#c9a227] bg-[#c9a227]/5'
-                      }`}>
-                        <div className="absolute top-4 right-4 flex items-center gap-2">
-                          <span className="text-[#c9a227] text-xs font-medium uppercase border border-[#c9a227] px-2 py-1 rounded flex items-center gap-1">
-                            <Star size={10} fill="currentColor" /> Default
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-3 mb-3">
-                          <div className="w-9 h-9 bg-[#c9a227]/20 rounded-full flex items-center justify-center">
-                            <Home size={18} className="text-[#c9a227]" />
-                          </div>
-                          <h3 className={`font-medium ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>Home</h3>
-                        </div>
-                        <p className={`text-sm leading-relaxed ${isDarkMode ? 'text-white/60' : 'text-gray-600'}`}>
-                          {user?.firstName} {user?.lastName}<br />
-                          123 Premium Avenue<br />
-                          75008 Paris<br />
-                          France<br />
-                          <span className={isDarkMode ? 'text-white/40' : 'text-gray-400'}>+33 6 12 34 56 78</span>
-                        </p>
-                        <div className={`flex gap-4 mt-4 pt-4 border-t ${isDarkMode ? 'border-white/10' : 'border-gray-100'}`}>
-                          <button className="text-xs text-[#c9a227] hover:text-[#d4af37] font-medium flex items-center gap-1">
-                            <Edit2 size={12} /> Edit
-                          </button>
-                          <button className="text-xs text-red-500 hover:text-red-400 font-medium flex items-center gap-1">
-                            <Trash2 size={12} /> Delete
-                          </button>
-                        </div>
-                      </div>
-                      
-                      {/* Work Address */}
-                      <div className={`border p-5 rounded-xl relative group transition-colors ${
-                        isDarkMode 
-                          ? 'border-white/10 bg-white/5 hover:border-white/20' 
-                          : 'border-gray-200 bg-gray-50 hover:border-gray-300'
-                      }`}>
-                        <div className="flex items-center gap-3 mb-3">
-                          <div className={`w-9 h-9 rounded-full flex items-center justify-center ${isDarkMode ? 'bg-white/10' : 'bg-gray-200'}`}>
-                            <Building size={18} className={isDarkMode ? 'text-white/60' : 'text-gray-500'} />
-                          </div>
-                          <h3 className={`font-medium ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>Work</h3>
-                        </div>
-                        <p className={`text-sm leading-relaxed ${isDarkMode ? 'text-white/60' : 'text-gray-600'}`}>
-                          {user?.firstName} {user?.lastName}<br />
-                          456 Business Center<br />
-                          75001 Paris<br />
-                          France<br />
-                          <span className={isDarkMode ? 'text-white/40' : 'text-gray-400'}>+33 1 23 45 67 89</span>
-                        </p>
-                        <div className={`flex gap-4 mt-4 pt-4 border-t ${isDarkMode ? 'border-white/10' : 'border-gray-100'}`}>
-                          <button className={`text-xs font-medium flex items-center gap-1 ${isDarkMode ? 'text-white/60 hover:text-[#c9a227]' : 'text-gray-500 hover:text-[#c9a227]'}`}>
-                            <Star size={12} /> Set Default
-                          </button>
-                          <button className="text-xs text-[#c9a227] hover:text-[#d4af37] font-medium flex items-center gap-1">
-                            <Edit2 size={12} /> Edit
-                          </button>
-                          <button className="text-xs text-red-500 hover:text-red-400 font-medium flex items-center gap-1">
-                            <Trash2 size={12} /> Delete
-                          </button>
-                        </div>
-                      </div>
-                      
-                      {/* Add New Address Button */}
-                      <button className={`border-2 border-dashed rounded-xl p-5 flex flex-col items-center justify-center gap-2 transition-all min-h-[180px] ${
-                        isDarkMode 
-                          ? 'border-white/10 text-white/40 hover:border-[#c9a227] hover:text-[#c9a227]' 
-                          : 'border-gray-200 text-gray-400 hover:border-[#c9a227] hover:text-[#c9a227]'
-                      }`}>
-                        <div className={`w-10 h-10 rounded-full flex items-center justify-center mb-1 ${isDarkMode ? 'bg-white/5' : 'bg-gray-100'}`}>
-                           <Plus size={20} />
-                        </div>
-                        <span className="text-sm font-medium">Add New Address</span>
-                        <span className={`text-xs ${isDarkMode ? 'text-white/20' : 'text-gray-300'}`}>Shipping or billing</span>
-                      </button>
-                   </div>
+                <div className="space-y-6" data-testid="profile-addresses">
+                  <h2 className={`text-xl font-serif ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+                    My <span className="italic text-[#c9a227]">Addresses</span>
+                  </h2>
+                  <div className={`rounded-xl border p-5 ${isDarkMode ? 'border-white/10 bg-white/5' : 'border-gray-200 bg-gray-50'}`}>
+                    <p className={`text-sm leading-relaxed ${isDarkMode ? 'text-white/60' : 'text-gray-600'}`}>
+                      Delivery addresses are entered at checkout and kept with each demo order, not in a separate
+                      address book. You can find them in the details of each order.
+                    </p>
+                    <Link
+                      to="/orders"
+                      className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#c9a227] px-4 text-sm font-medium text-black transition-colors hover:bg-[#d4af37]"
+                    >
+                      <Package size={16} /> My orders
+                    </Link>
+                  </div>
                 </div>
               )}
 
-              {/* Payment Methods Tab */}
-              {activeTab === 'payments' && (
-                <div className="space-y-6">
-                  <div className={`flex items-center justify-between border-b pb-6 ${isDarkMode ? 'border-white/10' : 'border-gray-100'}`}>
-                    <h2 className={`text-xl font-serif ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-                      Payment <span className="italic text-[#c9a227]">Methods</span>
-                    </h2>
-                    <button className="flex items-center gap-2 px-4 py-2 bg-[#c9a227] text-black text-sm font-medium rounded-lg hover:bg-[#d4af37] transition-colors">
-                      <Plus size={16} />
-                      Add Card
-                    </button>
-                  </div>
-                  
-                  <div className="grid md:grid-cols-2 gap-4">
-                    {/* Visa Card */}
-                    <div className="relative bg-gradient-to-br from-[#1a1a1a] to-[#2a2a2a] p-6 rounded-xl border border-white/10 overflow-hidden">
-                      <div className="absolute top-0 right-0 w-32 h-32 bg-[#c9a227]/10 rounded-full blur-3xl" />
-                      <div className="relative">
-                        <div className="flex items-center justify-between mb-6">
-                          <span className="text-[#c9a227] text-xs font-bold uppercase border border-[#c9a227] px-2 py-1 rounded flex items-center gap-1">
-                            <Star size={12} fill="currentColor" /> Default
-                          </span>
-                          <span className="text-2xl font-bold text-white/80">VISA</span>
-                        </div>
-                        <p className="text-white/40 text-xs mb-1">Card Number</p>
-                        <p className="text-white font-mono text-lg tracking-wider mb-4">•••• •••• •••• 4242</p>
-                        <div className="flex justify-between items-end">
-                          <div>
-                            <p className="text-white/40 text-xs mb-1">Cardholder</p>
-                            <p className="text-white font-medium">{user?.firstName} {user?.lastName}</p>
-                          </div>
-                          <div>
-                            <p className="text-white/40 text-xs mb-1">Expires</p>
-                            <p className="text-white font-medium">12/26</p>
-                          </div>
-                        </div>
-                        <div className="flex gap-4 mt-4 pt-4 border-t border-white/10">
-                          <button className="text-sm text-[#c9a227] hover:text-[#d4af37] font-medium">Edit</button>
-                          <button className="text-sm text-red-500 hover:text-red-400 font-medium">Remove</button>
-                        </div>
-                      </div>
-                    </div>
-                    
-                    {/* Mastercard */}
-                    <div className="relative bg-gradient-to-br from-[#1a1a1a] to-[#2a2a2a] p-6 rounded-xl border border-white/10 overflow-hidden">
-                      <div className="absolute top-0 right-0 w-32 h-32 bg-red-500/10 rounded-full blur-3xl" />
-                      <div className="relative">
-                        <div className="flex items-center justify-between mb-6">
-                          <span className="text-white/40 text-xs">Secondary</span>
-                          <div className="flex">
-                            <div className="w-8 h-8 bg-red-500 rounded-full -mr-3"></div>
-                            <div className="w-8 h-8 bg-yellow-500 rounded-full opacity-80"></div>
-                          </div>
-                        </div>
-                        <p className="text-white/40 text-xs mb-1">Card Number</p>
-                        <p className="text-white font-mono text-lg tracking-wider mb-4">•••• •••• •••• 8888</p>
-                        <div className="flex justify-between items-end">
-                          <div>
-                            <p className="text-white/40 text-xs mb-1">Cardholder</p>
-                            <p className="text-white font-medium">{user?.firstName} {user?.lastName}</p>
-                          </div>
-                          <div>
-                            <p className="text-white/40 text-xs mb-1">Expires</p>
-                            <p className="text-white font-medium">08/25</p>
-                          </div>
-                        </div>
-                        <div className="flex gap-4 mt-4 pt-4 border-t border-white/10">
-                          <button className="text-sm text-white/70 hover:text-[#c9a227] font-medium">Set Default</button>
-                          <button className="text-sm text-[#c9a227] hover:text-[#d4af37] font-medium">Edit</button>
-                          <button className="text-sm text-red-500 hover:text-red-400 font-medium">Remove</button>
-                        </div>
-                      </div>
-                    </div>
-                    
-                    {/* Add New Card */}
-                    <button className="border-2 border-dashed border-white/10 rounded-xl p-6 flex flex-col items-center justify-center gap-2 text-white/50 hover:border-[#c9a227] hover:text-[#c9a227] transition-all min-h-[200px]">
-                      <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center mb-2">
-                        <CreditCard size={24} />
-                      </div>
-                      <span className="font-medium">Add New Card</span>
-                      <span className="text-xs text-white/30">Visa, Mastercard, Amex</span>
-                    </button>
-                  </div>
-                  
-                  <div className="mt-6 p-4 bg-white/5 rounded-xl border border-white/10 flex items-center gap-3">
-                    <Shield size={20} className="text-[#c9a227]" />
-                    <p className="text-white/60 text-sm">Your payment information is encrypted and secure. We never store your full card details.</p>
-                  </div>
-                </div>
-              )}
-              
               {/* Settings Tab */}
               {activeTab === 'settings' && (
-                <div className="space-y-6">
-                  <div className={`border-b pb-6 ${isDarkMode ? 'border-white/10' : 'border-gray-100'}`}>
-                    <h2 className={`text-xl font-serif ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-                      Account <span className="italic text-[#c9a227]">Settings</span>
-                    </h2>
-                  </div>
-                  
-                  {/* Notifications */}
-                  <div className="space-y-4">
-                    <h3 className={`text-sm font-medium uppercase tracking-wider ${isDarkMode ? 'text-white/60' : 'text-gray-500'}`}>Notifications</h3>
-                    <div className="space-y-3">
-                      {[
-                        { label: 'Order updates', desc: 'Get notified about your order status', checked: true },
-                        { label: 'Promotions', desc: 'Receive exclusive offers and discounts', checked: true },
-                        { label: 'New arrivals', desc: 'Be the first to know about new products', checked: false },
-                        { label: 'Newsletter', desc: 'Weekly curated content and tips', checked: true },
-                      ].map((item, i) => (
-                        <div key={i} className={`flex items-center justify-between p-4 rounded-xl border ${
-                          isDarkMode 
-                            ? 'bg-white/5 border-white/10' 
-                            : 'bg-gray-50 border-gray-200'
-                        }`}>
-                          <div>
-                            <p className={`font-medium text-sm ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>{item.label}</p>
-                            <p className={`text-xs ${isDarkMode ? 'text-white/40' : 'text-gray-400'}`}>{item.desc}</p>
-                          </div>
-                          <label className="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" defaultChecked={item.checked} className="sr-only peer" />
-                            <div className={`w-10 h-5 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#c9a227] ${
-                              isDarkMode ? 'bg-white/10' : 'bg-gray-200'
-                            }`}></div>
-                          </label>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  
-                  {/* Privacy */}
-                  <div className={`space-y-4 pt-6 border-t ${isDarkMode ? 'border-white/10' : 'border-gray-100'}`}>
-                    <h3 className={`text-sm font-medium uppercase tracking-wider ${isDarkMode ? 'text-white/60' : 'text-gray-500'}`}>Privacy & Security</h3>
-                    <div className="space-y-3">
-                      <button className={`w-full flex items-center justify-between p-4 rounded-xl border transition-colors text-left ${
-                        isDarkMode 
-                          ? 'bg-white/5 border-white/10 hover:border-[#c9a227]/50' 
-                          : 'bg-gray-50 border-gray-200 hover:border-[#c9a227]/50'
-                      }`}>
-                        <div>
-                          <p className={`font-medium text-sm ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>Two-Factor Authentication</p>
-                          <p className={`text-xs ${isDarkMode ? 'text-white/40' : 'text-gray-400'}`}>Add an extra layer of security</p>
-                        </div>
-                        <ChevronRight size={18} className={isDarkMode ? 'text-white/40' : 'text-gray-400'} />
-                      </button>
-                      <button className={`w-full flex items-center justify-between p-4 rounded-xl border transition-colors text-left ${
-                        isDarkMode 
-                          ? 'bg-white/5 border-white/10 hover:border-[#c9a227]/50' 
-                          : 'bg-gray-50 border-gray-200 hover:border-[#c9a227]/50'
-                      }`}>
-                        <div>
-                          <p className={`font-medium text-sm ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>Download My Data</p>
-                          <p className={`text-xs ${isDarkMode ? 'text-white/40' : 'text-gray-400'}`}>Get a copy of your personal data</p>
-                        </div>
-                        <ChevronRight size={18} className={isDarkMode ? 'text-white/40' : 'text-gray-400'} />
-                      </button>
-                    </div>
-                  </div>
-                  
-                  {/* Danger Zone */}
-                  <div className={`space-y-4 pt-6 border-t ${isDarkMode ? 'border-white/10' : 'border-gray-100'}`}>
-                    <h3 className="text-sm font-medium uppercase tracking-wider text-red-400">Danger Zone</h3>
-                    <button className={`w-full flex items-center justify-between p-4 rounded-xl border transition-colors text-left ${
-                      isDarkMode 
-                        ? 'bg-red-500/10 border-red-500/20 hover:border-red-500/50' 
-                        : 'bg-red-50 border-red-200 hover:border-red-300'
-                    }`}>
-                      <div>
-                        <p className="font-medium text-sm text-red-500">Delete Account</p>
-                        <p className="text-sm text-red-400/60">Permanently delete your account and all data</p>
-                      </div>
-                      <Trash2 size={20} className="text-red-400" />
+                <div className="space-y-6" data-testid="profile-settings">
+                  <h2 className={`text-xl font-serif ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+                    Account <span className="italic text-[#c9a227]">Settings</span>
+                  </h2>
+                  <div className={`rounded-xl border p-5 ${isDarkMode ? 'border-white/10 bg-white/5' : 'border-gray-200 bg-gray-50'}`}>
+                    <h3 className={`font-medium ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>Download my data</h3>
+                    <p className={`mt-1 ${isDarkMode ? 'text-white/60' : 'text-gray-600'} text-sm`}>
+                      A JSON file with your profile and your demo orders, as stored by the API.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={downloadMyData}
+                      className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#c9a227] px-4 text-sm font-medium text-[#c9a227] transition-colors hover:bg-[#c9a227] hover:text-black"
+                      data-testid="download-my-data"
+                    >
+                      <Download size={16} /> Download
                     </button>
                   </div>
+                  <div className={`rounded-xl border p-5 ${isDarkMode ? 'border-white/10 bg-white/5' : 'border-gray-200 bg-gray-50'}`}>
+                    <h3 className="font-medium text-red-500">Delete my account</h3>
+                    <p className={`mt-1 ${isDarkMode ? 'text-white/60' : 'text-gray-600'} text-sm`}>
+                      Send a request through the contact form with the email of this account: the demo admin deletes it
+                      with its orders and favourites.
+                    </p>
+                    <Link
+                      to="/contact"
+                      className="mt-4 inline-flex min-h-[44px] items-center rounded-lg border border-red-500/40 px-4 text-sm font-medium text-red-500 transition-colors hover:bg-red-500 hover:text-white"
+                    >
+                      Contact form
+                    </Link>
+                  </div>
+                  <p className={`text-xs ${isDarkMode ? 'text-white/40' : 'text-gray-500'}`}>
+                    No payment method is stored: the demo checkout never asks for a card.
+                  </p>
                 </div>
               )}
 

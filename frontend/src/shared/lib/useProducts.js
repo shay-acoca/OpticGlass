@@ -41,7 +41,7 @@ export const useProducts = (initialFilters = {}) => {
       }));
     } catch (err) {
       console.error('Error chargement produits:', err);
-      setError('Erreur lors du chargement des produits');
+      setError('The products could not be loaded.');
     } finally {
       setLoading(false);
     }
@@ -121,7 +121,7 @@ export const useProduct = (productId) => {
         setProduct(response.data.data || response.data);
       } catch (err) {
         console.error('Erreur chargement produit:', err);
-        setError('Produit non trouvé');
+        setError('Product not found');
       } finally {
         setLoading(false);
       }

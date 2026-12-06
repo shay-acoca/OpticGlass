@@ -9,7 +9,9 @@
     "dev": "nodemon server.js",
     "seed": "node utils/seedData.js",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.config.cjs",
-    "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.config.cjs --coverage"
+    "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.config.cjs --coverage",
+    "test:unit": "node --test tests/pricing.spec.mjs",
+    "test:int": "node --test tests/orders.int.mjs"
   },
   "keywords": [
     "ecommerce",

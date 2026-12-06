@@ -4,7 +4,7 @@ const brandSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      required: [true, 'Le nom de la marque est requis'],
+      required: [true, 'House name is required'],
       unique: true,
       trim: true,
     },
@@ -14,7 +14,7 @@ const brandSchema = new mongoose.Schema(
     },
     description: {
       type: String,
-      required: [true, 'La description est requise'],
+      required: [true, 'Description is required'],
     },
     country: {
       type: String,

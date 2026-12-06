@@ -2,8 +2,11 @@ import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { Heart, ShoppingCart, Eye, Check, Sun } from 'lucide-react';
 import { useState } from 'react';
+import { useFavorites } from '@/app/providers/FavoritesContext';
 
-const Glass3DCard = ({ product, onAddToFavorites, isFavorite }) => {
+const Glass3DCard = ({ product, onAddToFavorites, isFavorite: isFavoriteProp }) => {
+  const favoritesCtx = useFavorites();
+  const isFavorite = isFavoriteProp ?? favoritesCtx.isFavorite(product._id);
   const [isHovered, setIsHovered] = useState(false);
   const [addedToCart, setAddedToCart] = useState(false);
   const [imageError, setImageError] = useState(false);
@@ -110,14 +113,14 @@ const Glass3DCard = ({ product, onAddToFavorites, isFavorite }) => {
 
             {/* Badges */}
             <div className="absolute top-2 left-2 flex flex-col gap-1">
-              {product.isNew && (
+              {(product.isNewArrival || product.isNew) && (
                 <span className="px-2 py-1 bg-red-600 text-white text-[10px] font-bold rounded shadow-lg">
                   NEW
                 </span>
               )}
               {product.isBestseller && (
                 <span className="px-2 py-1 bg-[#c9a227] text-black text-[10px] font-bold rounded shadow-lg">
-                  BEST
+                  FEATURED
                 </span>
               )}
               {product.discount > 0 && (
@@ -132,8 +135,11 @@ const Glass3DCard = ({ product, onAddToFavorites, isFavorite }) => {
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                onAddToFavorites?.(product._id);
+                if (onAddToFavorites) onAddToFavorites(product._id);
+                else favoritesCtx.toggleFavorite(product);
               }}
+              aria-label={isFavorite ? `Remove ${product.name} from favourites` : `Add ${product.name} to favourites`}
+              aria-pressed={Boolean(isFavorite)}
               className={`absolute top-2 right-2 p-2 rounded-full backdrop-blur-sm transition-all ${
                 isFavorite
                   ? 'bg-red-600 text-white'
@@ -167,7 +173,9 @@ const Glass3DCard = ({ product, onAddToFavorites, isFavorite }) => {
               </div>
 
               <button
+                type="button"
                 onClick={handleAddToCart}
+                aria-label={addedToCart ? `${product.name} added to cart` : `Add ${product.name} to cart`}
                 className={`p-2 rounded-lg transition-all ${
                   addedToCart 
                     ? 'bg-green-600 text-white' 
@@ -178,26 +186,6 @@ const Glass3DCard = ({ product, onAddToFavorites, isFavorite }) => {
               </button>
             </div>
 
-            {/* Rating */}
-            {(product.rating > 0 || product.reviews > 0) && (
-              <div className="mt-2 flex items-center gap-1">
-                {[...Array(5)].map((_, i) => (
-                  <span
-                    key={i}
-                    className={`text-xs ${
-                      i < Math.floor(product.rating || 4)
-                        ? 'text-[#c9a227]'
-                        : 'text-gray-300'
-                    }`}
-                  >
-                    ★
-                  </span>
-                ))}
-                <span className="text-xs text-gray-500 ml-1">
-                  ({product.reviewsCount || product.reviews || 0})
-                </span>
-              </div>
-            )}
           </div>
         </div>
       </Link>

@@ -8,7 +8,7 @@ export const register = async (req, res) => {
     if (!firstName || !lastName || !email || !password) {
       return res.status(400).json({
         success: false,
-        message: 'Tous les champs sont requis',
+        message: 'All fields are required',
       });
     }
 
@@ -17,7 +17,7 @@ export const register = async (req, res) => {
     if (userExists) {
       return res.status(400).json({
         success: false,
-        message: 'Cet email est déjà utilisé',
+        message: 'This email is already registered',
       });
     }
 
@@ -32,7 +32,7 @@ export const register = async (req, res) => {
 
     res.status(201).json({
       success: true,
-      message: 'Inscription réussie',
+      message: 'Account created',
       data: {
         _id: user._id,
         firstName: user.firstName,
@@ -57,7 +57,7 @@ export const login = async (req, res) => {
     if (!email || !password) {
       return res.status(400).json({
         success: false,
-        message: 'Email et mot de passe requis',
+        message: 'Email and password are required',
       });
     }
 
@@ -66,7 +66,7 @@ export const login = async (req, res) => {
     if (!user) {
       return res.status(401).json({
         success: false,
-        message: 'Email ou mot de passe incorrect',
+        message: 'Wrong email or password',
       });
     }
 
@@ -75,7 +75,7 @@ export const login = async (req, res) => {
     if (!isPasswordValid) {
       return res.status(401).json({
         success: false,
-        message: 'Email ou mot de passe incorrect',
+        message: 'Wrong email or password',
       });
     }
 
@@ -83,7 +83,7 @@ export const login = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: 'Connexion réussie',
+      message: 'Signed in',
       data: {
         _id: user._id,
         firstName: user.firstName,
@@ -148,7 +148,7 @@ export const updateProfile = async (req, res) => {
     } else {
       res.status(404).json({
         success: false,
-        message: 'Utilisateur non trouvé',
+        message: 'User not found',
       });
     }
   } catch (error) {

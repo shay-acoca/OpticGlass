@@ -1,5 +1,20 @@
 import { Link, useLocation } from 'react-router-dom';
-import { ShoppingCart, Heart, User, Menu, X, Sun, Moon, Package, MapPin, CreditCard, Settings, LogOut, Shield, LayoutDashboard, Mail } from 'lucide-react';
+import {
+  ShoppingCart,
+  Heart,
+  User,
+  Menu,
+  X,
+  Sun,
+  Moon,
+  Package,
+  MapPin,
+  Settings,
+  LogOut,
+  Shield,
+  LayoutDashboard,
+  Mail,
+} from 'lucide-react';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useAuth } from '@/app/providers/AuthContext';
 import { useTheme } from '@/app/providers/ThemeContext';
@@ -232,10 +247,6 @@ const Navbar = () => {
                         <Link to="/profile?tab=addresses" className="flex items-center gap-3 px-4 py-2.5 text-white/70 hover:text-[#c9a227] hover:bg-white/5 transition-colors text-sm">
                           <MapPin size={16} />
                           My Addresses
-                        </Link>
-                        <Link to="/profile?tab=payments" className="flex items-center gap-3 px-4 py-2.5 text-white/70 hover:text-[#c9a227] hover:bg-white/5 transition-colors text-sm">
-                          <CreditCard size={16} />
-                          Payment Methods
                         </Link>
                         <Link to="/profile?tab=settings" className="flex items-center gap-3 px-4 py-2.5 text-white/70 hover:text-[#c9a227] hover:bg-white/5 transition-colors text-sm">
                           <Settings size={16} />

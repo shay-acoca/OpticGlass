@@ -71,15 +71,21 @@ const FloatingCart = () => {
 
   return (
     <>
+      {/* Shown only once the cart holds something: an empty floating cart
+          would cover product buttons on phones for nothing. */}
+      {itemCount > 0 && (
       <motion.button
+        type="button"
+        aria-label={`Open the cart (${itemCount} ${itemCount === 1 ? 'item' : 'items'})`}
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-24 right-6 z-40 bg-primary hover:bg-[#d4af37] text-white p-4 rounded-full shadow-2xl shadow-primary/50 transition-colors"
+        className="fixed bottom-24 right-6 z-40 bg-primary hover:bg-[#d4af37] text-white p-3 sm:p-4 rounded-full shadow-2xl shadow-primary/50 transition-colors"
+        data-testid="floating-cart"
       >
-        <ShoppingCart size={28} />
+        <ShoppingCart size={24} />
         {itemCount > 0 && (
           <motion.span
             initial={{ scale: 0 }}
@@ -90,6 +96,7 @@ const FloatingCart = () => {
           </motion.span>
         )}
       </motion.button>
+      )}
 
       <AnimatePresence>
         {isOpen && (

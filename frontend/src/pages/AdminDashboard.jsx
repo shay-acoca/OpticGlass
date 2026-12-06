@@ -21,28 +21,19 @@ const AdminDashboard = () => {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Default statistics for initial display
+  const [loadError, setLoadError] = useState('');
+
+  // Shown when the API cannot answer: zeros, never invented figures.
   const defaultStats = {
-    totalUsers: 1247,
-    totalProducts: 156,
-    totalOrders: 892,
-    totalRevenue: 458750,
-    userGrowth: 12.5,
-    orderGrowth: 8.3,
-    revenueGrowth: 15.2,
-    recentOrders: [
-      { _id: '1', orderNumber: 'OG-2024-001', user: { firstName: 'John', lastName: 'Doe' }, createdAt: new Date(), totalAmount: 1250, status: 'validated' },
-      { _id: '2', orderNumber: 'OG-2024-002', user: { firstName: 'Mary', lastName: 'Martin' }, createdAt: new Date(), totalAmount: 890, status: 'pending' },
-      { _id: '3', orderNumber: 'OG-2024-003', user: { firstName: 'Peter', lastName: 'Bernard' }, createdAt: new Date(), totalAmount: 2100, status: 'shipped' },
-      { _id: '4', orderNumber: 'OG-2024-004', user: { firstName: 'Sophie', lastName: 'Small' }, createdAt: new Date(), totalAmount: 750, status: 'validated' },
-      { _id: '5', orderNumber: 'OG-2024-005', user: { firstName: 'Lucas', lastName: 'Moreau' }, createdAt: new Date(), totalAmount: 1680, status: 'pending' },
-    ],
-    topProducts: [
-      { _id: '1', name: 'Aviator Classic', brand: 'Soléra', sales: 145, revenue: 129050 },
-      { _id: '2', name: 'Classic Square Original', brand: 'Soléra', sales: 98, revenue: 73500 },
-      { _id: '3', name: 'Aurélia Square', brand: 'Aurélia', sales: 67, revenue: 97150 },
-      { _id: '4', name: 'Lumina SoReal', brand: 'Lumina', sales: 54, revenue: 90720 },
-    ],
+    totalUsers: 0,
+    totalProducts: 0,
+    totalOrders: 0,
+    totalRevenue: 0,
+    userGrowth: 0,
+    orderGrowth: 0,
+    revenueGrowth: 0,
+    recentOrders: [],
+    topProducts: [],
   };
 
   useEffect(() => {
@@ -53,8 +44,9 @@ const AdminDashboard = () => {
     try {
       const response = await api.get('/admin/stats');
       setStats(response.data.data);
-    } catch {
+    } catch (err) {
       setStats(defaultStats);
+      setLoadError(err.response?.data?.message || 'Statistics could not be loaded. The API may be waking up: try again in a minute.');
     } finally {
       setLoading(false);
     }
@@ -93,6 +85,11 @@ const AdminDashboard = () => {
 
   return (
     <div className="p-8">
+      {loadError && (
+        <p role="alert" className="mb-6 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300">
+          {loadError}
+        </p>
+      )}
       {/* KPI Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         {[

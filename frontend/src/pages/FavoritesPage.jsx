@@ -27,7 +27,7 @@ const FavoritesPage = () => {
         const favProducts = localProducts.filter(p => localFavorites.includes(p._id));
         setFavorites(favProducts);
       } else {
-        setFavorites(localProducts.filter(p => p.isBestseller).slice(0, 4));
+        setFavorites([]);
       }
     } finally {
       setLoading(false);

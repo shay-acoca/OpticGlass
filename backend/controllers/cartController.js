@@ -1,3 +1,4 @@
+import { placeOrder, sendOrderError } from '../utils/placeOrder.js';
 import Order from '../models/Order.js';
 import Product from '../models/Product.js';
 import Cart from '../models/Cart.js';
@@ -62,7 +63,7 @@ export const updateCartItem = async (req, res) => {
     const productId = req.params.id; // Note: Frontend might send Product ID, not Item ID in cart array logic
     
     let cart = await Cart.findOne({ user: req.user._id });
-    if (!cart) return res.status(404).json({ success: false, message: 'Panier non trouvé' });
+    if (!cart) return res.status(404).json({ success: false, message: 'Cart not found' });
 
     // Simplification: find item by product id
     const itemIndex = cart.items.findIndex(p => p.product.toString() === productId);
@@ -72,7 +73,7 @@ export const updateCartItem = async (req, res) => {
       await cart.save();
       await getCart(req, res);
     } else {
-      res.status(404).json({ success: false, message: 'Article non trouvé dans le panier' });
+      res.status(404).json({ success: false, message: 'Item not in cart' });
     }
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
@@ -83,7 +84,7 @@ export const removeFromCart = async (req, res) => {
   try {
     const productId = req.params.id;
     let cart = await Cart.findOne({ user: req.user._id });
-    if (!cart) return res.status(404).json({ success: false, message: 'Panier non trouvé' });
+    if (!cart) return res.status(404).json({ success: false, message: 'Cart not found' });
 
     cart.items = cart.items.filter(p => p.product.toString() !== productId);
     await cart.save();
@@ -100,7 +101,7 @@ export const clearCart = async (req, res) => {
       cart.items = [];
       await cart.save();
     }
-    res.status(200).json({ success: true, message: 'Panier vidé', data: [] });
+    res.status(200).json({ success: true, message: 'Cart emptied', data: [] });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
@@ -108,74 +109,12 @@ export const clearCart = async (req, res) => {
 
 export const checkout = async (req, res) => {
   try {
-    const { items, shippingAddress } = req.body;
-
-    if (!items || items.length === 0) {
-      return res.status(400).json({
-        success: false,
-        message: 'Le panier est vide',
-      });
-    }
-
-    let totalAmount = 0;
-    const orderItems = [];
-
-    for (const item of items) {
-      const product = await Product.findById(item.productId);
-
-      if (!product) {
-        return res.status(404).json({
-          success: false,
-          message: `Produit ${item.productId} non trouvé`,
-        });
-      }
-
-      if (product.stock < item.quantity) {
-        return res.status(400).json({
-          success: false,
-          message: `Stock insuffisant pour ${product.name}`,
-        });
-      }
-
-      const itemTotal = product.price * item.quantity;
-      totalAmount += itemTotal;
-
-      orderItems.push({
-        product: product._id,
-        quantity: item.quantity,
-        price: product.price,
-        color: item.color,
-        size: item.size,
-      });
-
-      product.stock -= item.quantity;
-      await product.save();
-    }
-
-    const order = await Order.create({
-      user: req.user._id,
-      items: orderItems,
-      totalAmount,
-      status: 'validated',
-      paymentStatus: 'paid',
-      shippingAddress,
-    });
-
+    const order = await placeOrder(req.user, req.body);
     await order.populate('items.product');
-
-    // Vider le panier serveur
     await Cart.findOneAndDelete({ user: req.user._id });
-
-    res.status(201).json({
-      success: true,
-      message: 'Commande validée avec succès',
-      data: order,
-    });
+    res.status(201).json({ success: true, message: 'Demo order recorded. No payment was taken.', data: order });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    sendOrderError(res, error);
   }
 };
 
@@ -204,14 +143,14 @@ export const getOrderById = async (req, res) => {
     if (!order) {
       return res.status(404).json({
         success: false,
-        message: 'Commande non trouvée',
+        message: 'Order not found',
       });
     }
 
     if (order.user.toString() !== req.user._id.toString() && req.user.role !== 'admin') {
       return res.status(403).json({
         success: false,
-        message: 'Accès refusé',
+        message: 'Access denied',
       });
     }
 
