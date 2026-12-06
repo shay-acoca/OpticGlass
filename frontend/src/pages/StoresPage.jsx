@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Phone, Clock, Navigation, Search, Lightbulb } from 'lucide-react';
+import { MapPin, Clock, Navigation, Search, Lightbulb } from 'lucide-react';
 
 const StoresPage = () => {
   
@@ -13,7 +13,6 @@ const StoresPage = () => {
       id: 1,
       name: 'Optic Glass Paris Champs-Élysées',
       address: '75 Avenue des Champs-Élysées, 75008 Paris',
-      phone: '+33 1 42 25 96 47',
       hours: 'Mon-Sat: 10am-8pm, Sun: 11am-7pm',
       city: 'Paris',
       lat: 48.8698,
@@ -24,7 +23,6 @@ const StoresPage = () => {
       id: 2,
       name: 'Optic Glass Lyon Part-Dieu',
       address: '17 Rue du Docteur Borchut, 69003 Lyon',
-      phone: '+33 4 78 60 12 34',
       hours: 'Mon-Sat: 9:30am-7:30pm',
       city: 'Lyon',
       lat: 45.7603,
@@ -35,7 +33,6 @@ const StoresPage = () => {
       id: 3,
       name: 'Optic Glass Marseille Vieux-Port',
       address: '45 Quai du Port, 13002 Marseille',
-      phone: '+33 4 91 90 12 34',
       hours: 'Mon-Sat: 10am-7pm',
       city: 'Marseille',
       lat: 43.2965,
@@ -46,7 +43,6 @@ const StoresPage = () => {
       id: 4,
       name: 'Optic Glass Bordeaux Centre',
       address: '28 Cours de l\'Intendance, 33000 Bordeaux',
-      phone: '+33 5 56 44 12 34',
       hours: 'Mon-Sat: 10am-7pm',
       city: 'Bordeaux',
       lat: 44.8378,
@@ -57,7 +53,6 @@ const StoresPage = () => {
       id: 5,
       name: 'Optic Glass Nice Promenade',
       address: '12 Promenade des Anglais, 06000 Nice',
-      phone: '+33 4 93 87 12 34',
       hours: 'Mon-Sat: 9:30am-7:30pm, Sun: 10am-6pm',
       city: 'Nice',
       lat: 43.6947,
@@ -68,7 +63,6 @@ const StoresPage = () => {
       id: 6,
       name: 'Optic Glass Toulouse Capitole',
       address: '8 Place du Capitole, 31000 Toulouse',
-      phone: '+33 5 61 23 12 34',
       hours: 'Mon-Sat: 10am-7pm',
       city: 'Toulouse',
       lat: 43.6043,
@@ -101,6 +95,7 @@ const StoresPage = () => {
           <h1 className="text-5xl font-display font-bold text-white mb-4">
             Our <span className="text-primary">Stores</span>
           </h1>
+          <p className="mx-auto mb-4 max-w-2xl rounded-full border border-white/15 px-4 py-2 text-sm text-gray-300">Fictional showrooms for this demo: there is no real store, address or phone line.</p>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
             Find the Optic Glass boutique nearest you
           </p>
@@ -185,12 +180,6 @@ const StoresPage = () => {
                     <div className="flex items-start gap-3 text-gray-300">
                       <MapPin size={18} className="text-primary mt-1 flex-shrink-0" />
                       <span>{store.address}</span>
-                    </div>
-                    <div className="flex items-center gap-3 text-gray-300">
-                      <Phone size={18} className="text-primary flex-shrink-0" />
-                      <a href={`tel:${store.phone}`} className="hover:text-primary transition-colors">
-                        {store.phone}
-                      </a>
                     </div>
                     <div className="flex items-center gap-3 text-gray-300">
                       <Clock size={18} className="text-primary flex-shrink-0" />

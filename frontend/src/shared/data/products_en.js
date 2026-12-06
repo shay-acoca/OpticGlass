@@ -6,13 +6,13 @@ export const products = [
     "season": "winter",
     "price": 172,
     "originalPrice": 378,
-    "description": "Le modèle Radia Glance incarne l'élégance moderne. Avec sa monture Transparent Cristal de forme round, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Frost Spectrum Elegance by Orion is a pair of round sunglasses in acetate, designed for women. Available in Crystal Clear and Forest Green. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-01.jpg"
     ],
     "colors": [
-      "Transparent Cristal",
-      "Vert Forêt"
+      "Crystal Clear",
+      "Forest Green"
     ],
     "frameShape": "round",
     "material": "Acetate",
@@ -31,13 +31,13 @@ export const products = [
     "season": "winter",
     "price": 329,
     "originalPrice": 241,
-    "description": "Le modèle Aéria Look incarne l'élégance moderne. Avec sa monture Bleu Océan de forme geometric, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Arctic Ray Glam by Lumina is a pair of geometric sunglasses in acetate, designed for women. Available in Ocean Blue and Forest Green. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-02.jpg"
     ],
     "colors": [
-      "Bleu Océan",
-      "Vert Forêt"
+      "Ocean Blue",
+      "Forest Green"
     ],
     "frameShape": "geometric",
     "material": "Acetate",
@@ -56,13 +56,13 @@ export const products = [
     "season": "summer",
     "price": 131,
     "originalPrice": 189,
-    "description": "Le modèle Aether Sight incarne l'élégance moderne. Avec sa monture Rose Poudré de forme oversized, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Coral Glow Frame by Soléra is a pair of oversized sunglasses in acetate, designed for everyone. Available in Powder Pink and Midnight Black. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-03.jpg"
     ],
     "colors": [
-      "Rose Poudré",
-      "Noir Minuit"
+      "Powder Pink",
+      "Midnight Black"
     ],
     "frameShape": "oversized",
     "material": "Acetate",
@@ -81,13 +81,13 @@ export const products = [
     "season": "winter",
     "price": 287,
     "originalPrice": 208,
-    "description": "Le modèle Polaris Vista incarne l'élégance moderne. Avec sa monture Transparent Cristal de forme cat-eye, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Ice Shine Sport by Ethereal is a pair of cat-eye sunglasses in metal, designed for men. Available in Crystal Clear and Midnight Black. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-04.jpg"
     ],
     "colors": [
-      "Transparent Cristal",
-      "Noir Minuit"
+      "Crystal Clear",
+      "Midnight Black"
     ],
     "frameShape": "cat-eye",
     "material": "Metal",
@@ -106,13 +106,13 @@ export const products = [
     "season": "summer",
     "price": 236,
     "originalPrice": 174,
-    "description": "Le modèle Mira Guard incarne l'élégance moderne. Avec sa monture Or Solaire de forme round, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Sunset Spark Clear by Sportif is a pair of round sunglasses in metal, designed for everyone. Available in Solar Gold and Powder Pink. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-05.jpg"
     ],
     "colors": [
-      "Or Solaire",
-      "Rose Poudré"
+      "Solar Gold",
+      "Powder Pink"
     ],
     "frameShape": "round",
     "material": "Metal",
@@ -131,13 +131,13 @@ export const products = [
     "season": "winter",
     "price": 125,
     "originalPrice": 244,
-    "description": "Le modèle Altair Lens incarne l'élégance moderne. Avec sa monture Noir Minuit de forme round, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Polar Flash Style by Nova is a pair of round sunglasses in acetate, designed for everyone. Available in Midnight Black and Powder Pink. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-06.jpg"
     ],
     "colors": [
-      "Noir Minuit",
-      "Rose Poudré"
+      "Midnight Black",
+      "Powder Pink"
     ],
     "frameShape": "round",
     "material": "Acetate",
@@ -156,13 +156,13 @@ export const products = [
     "season": "summer",
     "price": 335,
     "originalPrice": 362,
-    "description": "Le modèle Sirius Look incarne l'élégance moderne. Avec sa monture Argent Lunaire de forme square, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Breeze Beam Grace by Equinox is a pair of square sunglasses in metal, designed for women. Available in Lunar Silver and Tortoiseshell. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-07.jpg"
     ],
     "colors": [
-      "Argent Lunaire",
-      "Écaille Tortue"
+      "Lunar Silver",
+      "Tortoiseshell"
     ],
     "frameShape": "square",
     "material": "Metal",
@@ -181,13 +181,13 @@ export const products = [
     "season": "summer",
     "price": 334,
     "originalPrice": 344,
-    "description": "Le modèle Ion Core incarne l'élégance moderne. Avec sa monture Rose Poudré de forme aviator, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Coastal Light Optic by Apex is a pair of aviator sunglasses in metal, designed for everyone. Available in Powder Pink and Solar Gold. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-08.jpg"
     ],
     "colors": [
-      "Rose Poudré",
-      "Or Solaire"
+      "Powder Pink",
+      "Solar Gold"
     ],
     "frameShape": "aviator",
     "material": "Metal",
@@ -206,13 +206,13 @@ export const products = [
     "season": "winter",
     "price": 242,
     "originalPrice": 289,
-    "description": "Le modèle Vesta Air incarne l'élégance moderne. Avec sa monture Brun Terre de forme rectangular, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Frost Shade View by Roma is a pair of rectangular sunglasses in metal, designed for everyone. Available in Earth Brown and Solar Gold. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-09.jpg"
     ],
     "colors": [
-      "Brun Terre",
-      "Or Solaire"
+      "Earth Brown",
+      "Solar Gold"
     ],
     "frameShape": "rectangular",
     "material": "Metal",
@@ -231,13 +231,13 @@ export const products = [
     "season": "winter",
     "price": 132,
     "originalPrice": 212,
-    "description": "Le modèle Radia Aspect incarne l'élégance moderne. Avec sa monture Noir Minuit de forme browline, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Arctic Tint Look by Vespera is a pair of browline sunglasses in acetate, designed for everyone. Available in Midnight Black and Ocean Blue. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-10.jpg"
     ],
     "colors": [
-      "Noir Minuit",
-      "Bleu Océan"
+      "Midnight Black",
+      "Ocean Blue"
     ],
     "frameShape": "browline",
     "material": "Acetate",
@@ -256,13 +256,13 @@ export const products = [
     "season": "winter",
     "price": 281,
     "originalPrice": 337,
-    "description": "Le modèle Ventus Glance incarne l'élégance moderne. Avec sa monture Bleu Océan de forme browline, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Snow Hue Max by Heritage is a pair of browline sunglasses in metal, designed for men. Available in Ocean Blue and Forest Green. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-11.jpg"
     ],
     "colors": [
-      "Bleu Océan",
-      "Vert Forêt"
+      "Ocean Blue",
+      "Forest Green"
     ],
     "frameShape": "browline",
     "material": "Metal",
@@ -281,13 +281,13 @@ export const products = [
     "season": "summer",
     "price": 341,
     "originalPrice": 179,
-    "description": "Le modèle Terra Frame incarne l'élégance moderne. Avec sa monture Gris Ardoise de forme square, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Tropic Tone Aura by Lumina is a pair of square sunglasses in metal, designed for women. Available in Slate Grey and Tortoiseshell. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-12.jpg"
     ],
     "colors": [
-      "Gris Ardoise",
-      "Écaille Tortue"
+      "Slate Grey",
+      "Tortoiseshell"
     ],
     "frameShape": "square",
     "material": "Metal",
@@ -306,13 +306,13 @@ export const products = [
     "season": "winter",
     "price": 164,
     "originalPrice": 228,
-    "description": "Le modèle Aéria Shade incarne l'élégance moderne. Avec sa monture Or Solaire de forme browline, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Crystal Blend Clear by Céleste is a pair of browline sunglasses in acetate, designed for everyone. Available in Solar Gold and Midnight Black. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-13.jpg"
     ],
     "colors": [
-      "Or Solaire",
-      "Noir Minuit"
+      "Solar Gold",
+      "Midnight Black"
     ],
     "frameShape": "browline",
     "material": "Acetate",
@@ -331,13 +331,13 @@ export const products = [
     "season": "summer",
     "price": 259,
     "originalPrice": 170,
-    "description": "Le modèle Orion Clear incarne l'élégance moderne. Avec sa monture Brun Terre de forme round, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Wave Mix Style by Heritage is a pair of round sunglasses in acetate, designed for everyone. Available in Earth Brown and Ocean Blue. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-14.jpg"
     ],
     "colors": [
-      "Brun Terre",
-      "Bleu Océan"
+      "Earth Brown",
+      "Ocean Blue"
     ],
     "frameShape": "round",
     "material": "Acetate",
@@ -356,13 +356,13 @@ export const products = [
     "season": "summer",
     "price": 248,
     "originalPrice": 348,
-    "description": "Le modèle Sirius Clear incarne l'élégance moderne. Avec sa monture Vert Forêt de forme round, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Breeze Fusion Vision by Sportif is a pair of round sunglasses in metal, designed for everyone. Available in Forest Green and Powder Pink. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-15.jpg"
     ],
     "colors": [
-      "Vert Forêt",
-      "Rose Poudré"
+      "Forest Green",
+      "Powder Pink"
     ],
     "frameShape": "round",
     "material": "Metal",
@@ -381,13 +381,13 @@ export const products = [
     "season": "winter",
     "price": 170,
     "originalPrice": 292,
-    "description": "Le modèle Quartz Max incarne l'élégance moderne. Avec sa monture Gris Ardoise de forme rectangular, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Alpine Core Optic by Heritage is a pair of rectangular sunglasses in acetate, designed for everyone. Available in Slate Grey and Earth Brown. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-16.jpg"
     ],
     "colors": [
-      "Gris Ardoise",
-      "Brun Terre"
+      "Slate Grey",
+      "Earth Brown"
     ],
     "frameShape": "rectangular",
     "material": "Acetate",
@@ -406,13 +406,13 @@ export const products = [
     "season": "winter",
     "price": 294,
     "originalPrice": 359,
-    "description": "Le modèle Ventus Shade incarne l'élégance moderne. Avec sa monture Brun Terre de forme rectangular, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Frost Pure View by Nova is a pair of rectangular sunglasses in metal, designed for everyone. Available in Earth Brown and Lunar Silver. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-17.jpg"
     ],
     "colors": [
-      "Brun Terre",
-      "Argent Lunaire"
+      "Earth Brown",
+      "Lunar Silver"
     ],
     "frameShape": "rectangular",
     "material": "Metal",
@@ -431,13 +431,13 @@ export const products = [
     "season": "winter",
     "price": 182,
     "originalPrice": 336,
-    "description": "Le modèle Sirius Prime incarne l'élégance moderne. Avec sa monture Écaille Tortue de forme cat-eye, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Arctic True Look by Ethereal is a pair of cat-eye sunglasses in metal, designed for everyone. Available in Tortoiseshell and Earth Brown. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-18.jpg"
     ],
     "colors": [
-      "Écaille Tortue",
-      "Brun Terre"
+      "Tortoiseshell",
+      "Earth Brown"
     ],
     "frameShape": "cat-eye",
     "material": "Metal",
@@ -456,13 +456,13 @@ export const products = [
     "season": "winter",
     "price": 251,
     "originalPrice": 399,
-    "description": "Le modèle Altair Max incarne l'élégance moderne. Avec sa monture Rose Poudré de forme geometric, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Snow Real Frame by London is a pair of geometric sunglasses in acetate, designed for everyone. Available in Powder Pink and Midnight Black. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-19.jpg"
     ],
     "colors": [
-      "Rose Poudré",
-      "Noir Minuit"
+      "Powder Pink",
+      "Midnight Black"
     ],
     "frameShape": "geometric",
     "material": "Acetate",
@@ -481,13 +481,13 @@ export const products = [
     "season": "winter",
     "price": 166,
     "originalPrice": 192,
-    "description": "Le modèle Aéria View incarne l'élégance moderne. Avec sa monture Écaille Tortue de forme oversized, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Ice Vista Aura by Artis is a pair of oversized sunglasses in acetate, designed for women. Available in Tortoiseshell and Solar Gold. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-20.jpg"
     ],
     "colors": [
-      "Écaille Tortue",
-      "Or Solaire"
+      "Tortoiseshell",
+      "Solar Gold"
     ],
     "frameShape": "oversized",
     "material": "Acetate",
@@ -506,13 +506,13 @@ export const products = [
     "season": "summer",
     "price": 299,
     "originalPrice": 178,
-    "description": "Le modèle Prisma Core incarne l'élégance moderne. Avec sa monture Gris Ardoise de forme geometric, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Sunset Horizon Clear by Céleste is a pair of geometric sunglasses in acetate, designed for everyone. Available in Slate Grey and Powder Pink. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-01.jpg"
     ],
     "colors": [
-      "Gris Ardoise",
-      "Rose Poudré"
+      "Slate Grey",
+      "Powder Pink"
     ],
     "frameShape": "geometric",
     "material": "Acetate",
@@ -531,13 +531,13 @@ export const products = [
     "season": "winter",
     "price": 265,
     "originalPrice": 280,
-    "description": "Le modèle Aether Shade incarne l'élégance moderne. Avec sa monture Brun Terre de forme geometric, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Polar Clarity Style by Rossi is a pair of geometric sunglasses in acetate, designed for everyone. Available in Earth Brown and Tortoiseshell. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-02.jpg"
     ],
     "colors": [
-      "Brun Terre",
-      "Écaille Tortue"
+      "Earth Brown",
+      "Tortoiseshell"
     ],
     "frameShape": "geometric",
     "material": "Acetate",
@@ -556,13 +556,13 @@ export const products = [
     "season": "winter",
     "price": 349,
     "originalPrice": 250,
-    "description": "Le modèle Nova Soft incarne l'élégance moderne. Avec sa monture Écaille Tortue de forme square, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Nordic Focus Vision by Baron is a pair of square sunglasses in metal, designed for everyone. Available in Tortoiseshell and Crystal Clear. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-03.jpg"
     ],
     "colors": [
-      "Écaille Tortue",
-      "Transparent Cristal"
+      "Tortoiseshell",
+      "Crystal Clear"
     ],
     "frameShape": "square",
     "material": "Metal",
@@ -581,13 +581,13 @@ export const products = [
     "season": "summer",
     "price": 230,
     "originalPrice": 332,
-    "description": "Le modèle Chronos Air incarne l'élégance moderne. Avec sa monture Noir Minuit de forme cat-eye, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Coastal Prism Edge by Roma is a pair of cat-eye sunglasses in metal, designed for men. Available in Midnight Black and Solar Gold. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-04.jpg"
     ],
     "colors": [
-      "Noir Minuit",
-      "Or Solaire"
+      "Midnight Black",
+      "Solar Gold"
     ],
     "frameShape": "cat-eye",
     "material": "Metal",
@@ -606,13 +606,13 @@ export const products = [
     "season": "summer",
     "price": 151,
     "originalPrice": 397,
-    "description": "Le modèle Terra Vista incarne l'élégance moderne. Avec sa monture Noir Minuit de forme browline, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Sun Spectrum View by London is a pair of browline sunglasses in metal, designed for everyone. Available in Midnight Black and Crystal Clear. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-05.jpg"
     ],
     "colors": [
-      "Noir Minuit",
-      "Transparent Cristal"
+      "Midnight Black",
+      "Crystal Clear"
     ],
     "frameShape": "browline",
     "material": "Metal",
@@ -631,13 +631,13 @@ export const products = [
     "season": "summer",
     "price": 141,
     "originalPrice": 322,
-    "description": "Le modèle Aether Flash incarne l'élégance moderne. Avec sa monture Transparent Cristal de forme browline, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Beach Ray Prime by Soléra is a pair of browline sunglasses in metal, designed for men. Available in Crystal Clear and Ocean Blue. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-06.jpg"
     ],
     "colors": [
-      "Transparent Cristal",
-      "Bleu Océan"
+      "Crystal Clear",
+      "Ocean Blue"
     ],
     "frameShape": "browline",
     "material": "Metal",
@@ -656,13 +656,13 @@ export const products = [
     "season": "summer",
     "price": 261,
     "originalPrice": 302,
-    "description": "Le modèle Ventus Guard incarne l'élégance moderne. Avec sa monture Gris Ardoise de forme cat-eye, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Coral Glow Max by Aurélia is a pair of cat-eye sunglasses in acetate, designed for men. Available in Slate Grey and Earth Brown. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-07.jpg"
     ],
     "colors": [
-      "Gris Ardoise",
-      "Brun Terre"
+      "Slate Grey",
+      "Earth Brown"
     ],
     "frameShape": "cat-eye",
     "material": "Acetate",
@@ -681,13 +681,13 @@ export const products = [
     "season": "summer",
     "price": 166,
     "originalPrice": 275,
-    "description": "Le modèle Altair Scope incarne l'élégance moderne. Avec sa monture Argent Lunaire de forme browline, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Tropic Shine Lens by Artis is a pair of browline sunglasses in acetate, designed for everyone. Available in Lunar Silver and Midnight Black. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-08.jpg"
     ],
     "colors": [
-      "Argent Lunaire",
-      "Noir Minuit"
+      "Lunar Silver",
+      "Midnight Black"
     ],
     "frameShape": "browline",
     "material": "Acetate",
@@ -706,13 +706,13 @@ export const products = [
     "season": "summer",
     "price": 129,
     "originalPrice": 182,
-    "description": "Le modèle Vesta Prime incarne l'élégance moderne. Avec sa monture Noir Minuit de forme round, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Sunset Spark Classic by Romano is a pair of round sunglasses in acetate, designed for men. Available in Midnight Black and Forest Green. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-09.jpg"
     ],
     "colors": [
-      "Noir Minuit",
-      "Vert Forêt"
+      "Midnight Black",
+      "Forest Green"
     ],
     "frameShape": "round",
     "material": "Acetate",
@@ -731,13 +731,13 @@ export const products = [
     "season": "summer",
     "price": 192,
     "originalPrice": 236,
-    "description": "Le modèle Soléra Tint incarne l'élégance moderne. Avec sa monture Écaille Tortue de forme rectangular, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Wave Flash Chic by Céleste is a pair of rectangular sunglasses in acetate, designed for women. Available in Tortoiseshell and Midnight Black. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-10.jpg"
     ],
     "colors": [
-      "Écaille Tortue",
-      "Noir Minuit"
+      "Tortoiseshell",
+      "Midnight Black"
     ],
     "frameShape": "rectangular",
     "material": "Acetate",
@@ -756,13 +756,13 @@ export const products = [
     "season": "summer",
     "price": 340,
     "originalPrice": 241,
-    "description": "Le modèle Eclipse Lens incarne l'élégance moderne. Avec sa monture Écaille Tortue de forme browline, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Breeze Beam Grace by Artis is a pair of browline sunglasses in acetate, designed for women. Available in Tortoiseshell and Lunar Silver. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-11.jpg"
     ],
     "colors": [
-      "Écaille Tortue",
-      "Argent Lunaire"
+      "Tortoiseshell",
+      "Lunar Silver"
     ],
     "frameShape": "browline",
     "material": "Acetate",
@@ -781,13 +781,13 @@ export const products = [
     "season": "winter",
     "price": 142,
     "originalPrice": 223,
-    "description": "Le modèle Aether Lens incarne l'élégance moderne. Avec sa monture Transparent Cristal de forme geometric, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Alpine Light Optic by Céleste is a pair of geometric sunglasses in metal, designed for everyone. Available in Crystal Clear and Crystal Clear. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-12.jpg"
     ],
     "colors": [
-      "Transparent Cristal",
-      "Transparent Cristal"
+      "Crystal Clear",
+      "Crystal Clear"
     ],
     "frameShape": "geometric",
     "material": "Metal",
@@ -806,13 +806,13 @@ export const products = [
     "season": "summer",
     "price": 269,
     "originalPrice": 259,
-    "description": "Le modèle Quartz Sight incarne l'élégance moderne. Avec sa monture Argent Lunaire de forme oversized, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Sun Shade Force by Heritage is a pair of oversized sunglasses in metal, designed for men. Available in Lunar Silver and Solar Gold. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-13.jpg"
     ],
     "colors": [
-      "Argent Lunaire",
-      "Or Solaire"
+      "Lunar Silver",
+      "Solar Gold"
     ],
     "frameShape": "oversized",
     "material": "Metal",
@@ -831,13 +831,13 @@ export const products = [
     "season": "summer",
     "price": 282,
     "originalPrice": 300,
-    "description": "Le modèle Ventus Glow incarne l'élégance moderne. Avec sa monture Rose Poudré de forme aviator, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Beach Tint Look by Apex is a pair of aviator sunglasses in metal, designed for everyone. Available in Powder Pink and Slate Grey. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-14.jpg"
     ],
     "colors": [
-      "Rose Poudré",
-      "Gris Ardoise"
+      "Powder Pink",
+      "Slate Grey"
     ],
     "frameShape": "aviator",
     "material": "Metal",
@@ -856,13 +856,13 @@ export const products = [
     "season": "summer",
     "price": 307,
     "originalPrice": 185,
-    "description": "Le modèle Apex Sight incarne l'élégance moderne. Avec sa monture Brun Terre de forme round, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Coral Hue Frame by Orion is a pair of round sunglasses in metal, designed for everyone. Available in Earth Brown and Forest Green. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-15.jpg"
     ],
     "colors": [
-      "Brun Terre",
-      "Vert Forêt"
+      "Earth Brown",
+      "Forest Green"
     ],
     "frameShape": "round",
     "material": "Metal",
@@ -881,13 +881,13 @@ export const products = [
     "season": "summer",
     "price": 303,
     "originalPrice": 245,
-    "description": "Le modèle Apex Max incarne l'élégance moderne. Avec sa monture Bleu Océan de forme geometric, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Tropic Tone Lens by Artis is a pair of geometric sunglasses in metal, designed for everyone. Available in Ocean Blue and Solar Gold. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-16.jpg"
     ],
     "colors": [
-      "Bleu Océan",
-      "Or Solaire"
+      "Ocean Blue",
+      "Solar Gold"
     ],
     "frameShape": "geometric",
     "material": "Metal",
@@ -906,13 +906,13 @@ export const products = [
     "season": "winter",
     "price": 130,
     "originalPrice": 388,
-    "description": "Le modèle Radia Frame incarne l'élégance moderne. Avec sa monture Bleu Océan de forme round, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Crystal Blend Clear by Soléra is a pair of round sunglasses in acetate, designed for everyone. Available in Ocean Blue and Earth Brown. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-17.jpg"
     ],
     "colors": [
-      "Bleu Océan",
-      "Brun Terre"
+      "Ocean Blue",
+      "Earth Brown"
     ],
     "frameShape": "round",
     "material": "Acetate",
@@ -931,13 +931,13 @@ export const products = [
     "season": "winter",
     "price": 347,
     "originalPrice": 200,
-    "description": "Le modèle Ventus Prime incarne l'élégance moderne. Avec sa monture Bleu Océan de forme aviator, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Polar Mix Pro by Heritage is a pair of aviator sunglasses in acetate, designed for men. Available in Ocean Blue and Slate Grey. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-18.jpg"
     ],
     "colors": [
-      "Bleu Océan",
-      "Gris Ardoise"
+      "Ocean Blue",
+      "Slate Grey"
     ],
     "frameShape": "aviator",
     "material": "Acetate",
@@ -956,13 +956,13 @@ export const products = [
     "season": "summer",
     "price": 280,
     "originalPrice": 180,
-    "description": "Le modèle Vesta Tint incarne l'élégance moderne. Avec sa monture Transparent Cristal de forme aviator, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Breeze Fusion Vision by Baron is a pair of aviator sunglasses in metal, designed for everyone. Available in Crystal Clear and Earth Brown. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-19.jpg"
     ],
     "colors": [
-      "Transparent Cristal",
-      "Brun Terre"
+      "Crystal Clear",
+      "Earth Brown"
     ],
     "frameShape": "aviator",
     "material": "Metal",
@@ -981,13 +981,13 @@ export const products = [
     "season": "winter",
     "price": 211,
     "originalPrice": 309,
-    "description": "Le modèle Nova Frame incarne l'élégance moderne. Avec sa monture Rose Poudré de forme round, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Alpine Core Optic by Sportif is a pair of round sunglasses in acetate, designed for everyone. Available in Powder Pink and Midnight Black. Part of the demo collection: lens specifications are not provided.",
     "images": [
       "/images/products/sun-20.jpg"
     ],
     "colors": [
-      "Rose Poudré",
-      "Noir Minuit"
+      "Powder Pink",
+      "Midnight Black"
     ],
     "frameShape": "round",
     "material": "Acetate",
@@ -1006,13 +1006,13 @@ export const products = [
     "season": "winter",
     "price": 295,
     "originalPrice": 229,
-    "description": "Le modèle Radia Edge incarne l'élégance moderne. Avec sa monture Bleu Océan de forme round, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Frost Pure Elegance by Orion is a round optical frame in acetate, designed for women. Available in Ocean Blue and Tortoiseshell. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-11.jpg"
     ],
     "colors": [
-      "Bleu Océan",
-      "Écaille Tortue"
+      "Ocean Blue",
+      "Tortoiseshell"
     ],
     "frameShape": "round",
     "material": "Acetate",
@@ -1031,13 +1031,13 @@ export const products = [
     "season": "summer",
     "price": 178,
     "originalPrice": 206,
-    "description": "Le modèle Spectra Max incarne l'élégance moderne. Avec sa monture Argent Lunaire de forme aviator, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Beach True Look by Nova is a aviator optical frame in acetate, designed for everyone. Available in Lunar Silver and Slate Grey. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-12.jpg"
     ],
     "colors": [
-      "Argent Lunaire",
-      "Gris Ardoise"
+      "Lunar Silver",
+      "Slate Grey"
     ],
     "frameShape": "aviator",
     "material": "Acetate",
@@ -1056,13 +1056,13 @@ export const products = [
     "season": "summer",
     "price": 185,
     "originalPrice": 219,
-    "description": "Le modèle Chronos Look incarne l'élégance moderne. Avec sa monture Écaille Tortue de forme browline, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Coral Real Frame by Royale is a browline optical frame in metal, designed for everyone. Available in Tortoiseshell and Lunar Silver. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-13.jpg"
     ],
     "colors": [
-      "Écaille Tortue",
-      "Argent Lunaire"
+      "Tortoiseshell",
+      "Lunar Silver"
     ],
     "frameShape": "browline",
     "material": "Metal",
@@ -1081,13 +1081,13 @@ export const products = [
     "season": "summer",
     "price": 136,
     "originalPrice": 226,
-    "description": "Le modèle Flux Guard incarne l'élégance moderne. Avec sa monture Brun Terre de forme round, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Tropic Vista Lens by Ethereal is a round optical frame in acetate, designed for everyone. Available in Earth Brown and Lunar Silver. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-14.jpg"
     ],
     "colors": [
-      "Brun Terre",
-      "Argent Lunaire"
+      "Earth Brown",
+      "Lunar Silver"
     ],
     "frameShape": "round",
     "material": "Acetate",
@@ -1106,13 +1106,13 @@ export const products = [
     "season": "summer",
     "price": 137,
     "originalPrice": 255,
-    "description": "Le modèle Radia Scene incarne l'élégance moderne. Avec sa monture Transparent Cristal de forme browline, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Sunset Horizon Clear by Lumina is a browline optical frame in acetate, designed for everyone. Available in Crystal Clear and Solar Gold. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-15.jpg"
     ],
     "colors": [
-      "Transparent Cristal",
-      "Or Solaire"
+      "Crystal Clear",
+      "Solar Gold"
     ],
     "frameShape": "browline",
     "material": "Acetate",
@@ -1131,13 +1131,13 @@ export const products = [
     "season": "summer",
     "price": 240,
     "originalPrice": 220,
-    "description": "Le modèle Radia Guard incarne l'élégance moderne. Avec sa monture Argent Lunaire de forme rectangular, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Wave Clarity Style by Apex is a rectangular optical frame in acetate, designed for everyone. Available in Lunar Silver and Earth Brown. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-01.jpg"
     ],
     "colors": [
-      "Argent Lunaire",
-      "Brun Terre"
+      "Lunar Silver",
+      "Earth Brown"
     ],
     "frameShape": "rectangular",
     "material": "Acetate",
@@ -1156,13 +1156,13 @@ export const products = [
     "season": "summer",
     "price": 254,
     "originalPrice": 394,
-    "description": "Le modèle Orion Glow incarne l'élégance moderne. Avec sa monture Transparent Cristal de forme geometric, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Breeze Focus Vision by Heritage is a geometric optical frame in acetate, designed for everyone. Available in Crystal Clear and Ocean Blue. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-02.jpg"
     ],
     "colors": [
-      "Transparent Cristal",
-      "Bleu Océan"
+      "Crystal Clear",
+      "Ocean Blue"
     ],
     "frameShape": "geometric",
     "material": "Acetate",
@@ -1181,13 +1181,13 @@ export const products = [
     "season": "summer",
     "price": 325,
     "originalPrice": 195,
-    "description": "Le modèle Radia Flash incarne l'élégance moderne. Avec sa monture Transparent Cristal de forme oversized, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Coastal Prism Luxe by Heritage is a oversized optical frame in metal, designed for women. Available in Crystal Clear and Crystal Clear. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-03.jpg"
     ],
     "colors": [
-      "Transparent Cristal",
-      "Transparent Cristal"
+      "Crystal Clear",
+      "Crystal Clear"
     ],
     "frameShape": "oversized",
     "material": "Metal",
@@ -1206,13 +1206,13 @@ export const products = [
     "season": "summer",
     "price": 207,
     "originalPrice": 400,
-    "description": "Le modèle Ventus Aspect incarne l'élégance moderne. Avec sa monture Argent Lunaire de forme cat-eye, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Sun Spectrum View by Heritage is a cat-eye optical frame in acetate, designed for everyone. Available in Lunar Silver and Slate Grey. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-04.jpg"
     ],
     "colors": [
-      "Argent Lunaire",
-      "Gris Ardoise"
+      "Lunar Silver",
+      "Slate Grey"
     ],
     "frameShape": "cat-eye",
     "material": "Acetate",
@@ -1231,13 +1231,13 @@ export const products = [
     "season": "summer",
     "price": 120,
     "originalPrice": 234,
-    "description": "Le modèle Lumen Tint incarne l'élégance moderne. Avec sa monture Brun Terre de forme square, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Beach Ray Look by Sportif is a square optical frame in acetate, designed for everyone. Available in Earth Brown and Midnight Black. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-05.jpg"
     ],
     "colors": [
-      "Brun Terre",
-      "Noir Minuit"
+      "Earth Brown",
+      "Midnight Black"
     ],
     "frameShape": "square",
     "material": "Acetate",
@@ -1256,13 +1256,13 @@ export const products = [
     "season": "winter",
     "price": 166,
     "originalPrice": 226,
-    "description": "Le modèle Apex Ray incarne l'élégance moderne. Avec sa monture Or Solaire de forme aviator, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Snow Glow Frame by Heritage is a aviator optical frame in metal, designed for everyone. Available in Solar Gold and Slate Grey. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-06.jpg"
     ],
     "colors": [
-      "Or Solaire",
-      "Gris Ardoise"
+      "Solar Gold",
+      "Slate Grey"
     ],
     "frameShape": "aviator",
     "material": "Metal",
@@ -1281,13 +1281,13 @@ export const products = [
     "season": "summer",
     "price": 124,
     "originalPrice": 398,
-    "description": "Le modèle Stratus Vista incarne l'élégance moderne. Avec sa monture Or Solaire de forme aviator, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Tropic Shine Lens by Heritage is a aviator optical frame in metal, designed for everyone. Available in Solar Gold and Powder Pink. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-07.jpg"
     ],
     "colors": [
-      "Or Solaire",
-      "Rose Poudré"
+      "Solar Gold",
+      "Powder Pink"
     ],
     "frameShape": "aviator",
     "material": "Metal",
@@ -1306,13 +1306,13 @@ export const products = [
     "season": "summer",
     "price": 239,
     "originalPrice": 388,
-    "description": "Le modèle Vesta Vision incarne l'élégance moderne. Avec sa monture Rose Poudré de forme oversized, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Sunset Spark Clear by Nova is a oversized optical frame in acetate, designed for everyone. Available in Powder Pink and Forest Green. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-08.jpg"
     ],
     "colors": [
-      "Rose Poudré",
-      "Vert Forêt"
+      "Powder Pink",
+      "Forest Green"
     ],
     "frameShape": "oversized",
     "material": "Acetate",
@@ -1331,13 +1331,13 @@ export const products = [
     "season": "winter",
     "price": 254,
     "originalPrice": 386,
-    "description": "Le modèle Aéria Soft incarne l'élégance moderne. Avec sa monture Noir Minuit de forme browline, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Polar Flash Chic by Nova is a browline optical frame in metal, designed for women. Available in Midnight Black and Slate Grey. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-09.jpg"
     ],
     "colors": [
-      "Noir Minuit",
-      "Gris Ardoise"
+      "Midnight Black",
+      "Slate Grey"
     ],
     "frameShape": "browline",
     "material": "Metal",
@@ -1356,13 +1356,13 @@ export const products = [
     "season": "winter",
     "price": 305,
     "originalPrice": 333,
-    "description": "Le modèle Ventus Lite incarne l'élégance moderne. Avec sa monture Transparent Cristal de forme rectangular, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Nordic Beam Grace by Soléra is a rectangular optical frame in metal, designed for women. Available in Crystal Clear and Ocean Blue. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-10.jpg"
     ],
     "colors": [
-      "Transparent Cristal",
-      "Bleu Océan"
+      "Crystal Clear",
+      "Ocean Blue"
     ],
     "frameShape": "rectangular",
     "material": "Metal",
@@ -1381,13 +1381,13 @@ export const products = [
     "season": "winter",
     "price": 320,
     "originalPrice": 239,
-    "description": "Le modèle Mira Beam incarne l'élégance moderne. Avec sa monture Transparent Cristal de forme cat-eye, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Alpine Light Optic by Aurélia is a cat-eye optical frame in acetate, designed for everyone. Available in Crystal Clear and Slate Grey. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-11.jpg"
     ],
     "colors": [
-      "Transparent Cristal",
-      "Gris Ardoise"
+      "Crystal Clear",
+      "Slate Grey"
     ],
     "frameShape": "cat-eye",
     "material": "Acetate",
@@ -1406,13 +1406,13 @@ export const products = [
     "season": "summer",
     "price": 134,
     "originalPrice": 261,
-    "description": "Le modèle Lyra Spark incarne l'élégance moderne. Avec sa monture Brun Terre de forme square, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Sun Shade View by Orion is a square optical frame in metal, designed for everyone. Available in Earth Brown and Slate Grey. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-12.jpg"
     ],
     "colors": [
-      "Brun Terre",
-      "Gris Ardoise"
+      "Earth Brown",
+      "Slate Grey"
     ],
     "frameShape": "square",
     "material": "Metal",
@@ -1431,13 +1431,13 @@ export const products = [
     "season": "summer",
     "price": 334,
     "originalPrice": 245,
-    "description": "Le modèle Prisma Soft incarne l'élégance moderne. Avec sa monture Rose Poudré de forme square, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Beach Tint Glam by Rossi is a square optical frame in metal, designed for women. Available in Powder Pink and Crystal Clear. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-13.jpg"
     ],
     "colors": [
-      "Rose Poudré",
-      "Transparent Cristal"
+      "Powder Pink",
+      "Crystal Clear"
     ],
     "frameShape": "square",
     "material": "Metal",
@@ -1456,13 +1456,13 @@ export const products = [
     "season": "winter",
     "price": 282,
     "originalPrice": 346,
-    "description": "Le modèle Eclipse Look incarne l'élégance moderne. Avec sa monture Écaille Tortue de forme browline, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Snow Hue Frame by Aurélia is a browline optical frame in acetate, designed for everyone. Available in Tortoiseshell and Powder Pink. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-14.jpg"
     ],
     "colors": [
-      "Écaille Tortue",
-      "Rose Poudré"
+      "Tortoiseshell",
+      "Powder Pink"
     ],
     "frameShape": "browline",
     "material": "Acetate",
@@ -1481,13 +1481,13 @@ export const products = [
     "season": "winter",
     "price": 131,
     "originalPrice": 256,
-    "description": "Le modèle Luna Focus incarne l'élégance moderne. Avec sa monture Brun Terre de forme square, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Ice Tone Lens by London is a square optical frame in metal, designed for everyone. Available in Earth Brown and Lunar Silver. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-15.jpg"
     ],
     "colors": [
-      "Brun Terre",
-      "Argent Lunaire"
+      "Earth Brown",
+      "Lunar Silver"
     ],
     "frameShape": "square",
     "material": "Metal",
@@ -1506,13 +1506,13 @@ export const products = [
     "season": "winter",
     "price": 317,
     "originalPrice": 179,
-    "description": "Le modèle Soléra Look incarne l'élégance moderne. Avec sa monture Vert Forêt de forme cat-eye, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Crystal Blend Clear by Lumina is a cat-eye optical frame in metal, designed for everyone. Available in Forest Green and Tortoiseshell. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-01.jpg"
     ],
     "colors": [
-      "Vert Forêt",
-      "Écaille Tortue"
+      "Forest Green",
+      "Tortoiseshell"
     ],
     "frameShape": "cat-eye",
     "material": "Metal",
@@ -1531,13 +1531,13 @@ export const products = [
     "season": "winter",
     "price": 319,
     "originalPrice": 334,
-    "description": "Le modèle Helios Shine incarne l'élégance moderne. Avec sa monture Bleu Océan de forme oversized, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Polar Mix Style by Artis is a oversized optical frame in acetate, designed for everyone. Available in Ocean Blue and Lunar Silver. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-02.jpg"
     ],
     "colors": [
-      "Bleu Océan",
-      "Argent Lunaire"
+      "Ocean Blue",
+      "Lunar Silver"
     ],
     "frameShape": "oversized",
     "material": "Acetate",
@@ -1556,13 +1556,13 @@ export const products = [
     "season": "summer",
     "price": 322,
     "originalPrice": 363,
-    "description": "Le modèle Apex View incarne l'élégance moderne. Avec sa monture Bleu Océan de forme square, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Breeze Fusion Grace by Zenith is a square optical frame in metal, designed for women. Available in Ocean Blue and Forest Green. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-03.jpg"
     ],
     "colors": [
-      "Bleu Océan",
-      "Vert Forêt"
+      "Ocean Blue",
+      "Forest Green"
     ],
     "frameShape": "square",
     "material": "Metal",
@@ -1581,13 +1581,13 @@ export const products = [
     "season": "winter",
     "price": 224,
     "originalPrice": 280,
-    "description": "Le modèle Cirrus Beam incarne l'élégance moderne. Avec sa monture Argent Lunaire de forme round, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Alpine Core Luxe by Nova is a round optical frame in metal, designed for women. Available in Lunar Silver and Ocean Blue. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-04.jpg"
     ],
     "colors": [
-      "Argent Lunaire",
-      "Bleu Océan"
+      "Lunar Silver",
+      "Ocean Blue"
     ],
     "frameShape": "round",
     "material": "Metal",
@@ -1606,13 +1606,13 @@ export const products = [
     "season": "summer",
     "price": 191,
     "originalPrice": 372,
-    "description": "Le modèle Luna Lite incarne l'élégance moderne. Avec sa monture Écaille Tortue de forme geometric, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Sun Pure View by Aurélia is a geometric optical frame in acetate, designed for everyone. Available in Tortoiseshell and Ocean Blue. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-05.jpg"
     ],
     "colors": [
-      "Écaille Tortue",
-      "Bleu Océan"
+      "Tortoiseshell",
+      "Ocean Blue"
     ],
     "frameShape": "geometric",
     "material": "Acetate",
@@ -1631,13 +1631,13 @@ export const products = [
     "season": "summer",
     "price": 188,
     "originalPrice": 391,
-    "description": "Le modèle Eclipse Shield incarne l'élégance moderne. Avec sa monture Brun Terre de forme oversized, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Beach True Look by Aurélia is a oversized optical frame in acetate, designed for everyone. Available in Earth Brown and Forest Green. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-06.jpg"
     ],
     "colors": [
-      "Brun Terre",
-      "Vert Forêt"
+      "Earth Brown",
+      "Forest Green"
     ],
     "frameShape": "oversized",
     "material": "Acetate",
@@ -1656,13 +1656,13 @@ export const products = [
     "season": "summer",
     "price": 309,
     "originalPrice": 321,
-    "description": "Le modèle Flux Lens incarne l'élégance moderne. Avec sa monture Argent Lunaire de forme aviator, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Coral Real Max by Rossi is a aviator optical frame in metal, designed for men. Available in Lunar Silver and Forest Green. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-07.jpg"
     ],
     "colors": [
-      "Argent Lunaire",
-      "Vert Forêt"
+      "Lunar Silver",
+      "Forest Green"
     ],
     "frameShape": "aviator",
     "material": "Metal",
@@ -1681,13 +1681,13 @@ export const products = [
     "season": "summer",
     "price": 274,
     "originalPrice": 367,
-    "description": "Le modèle Luna Lens incarne l'élégance moderne. Avec sa monture Vert Forêt de forme square, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Tropic Vista Sport by Artis is a square optical frame in metal, designed for men. Available in Forest Green and Midnight Black. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-08.jpg"
     ],
     "colors": [
-      "Vert Forêt",
-      "Noir Minuit"
+      "Forest Green",
+      "Midnight Black"
     ],
     "frameShape": "square",
     "material": "Metal",
@@ -1706,13 +1706,13 @@ export const products = [
     "season": "winter",
     "price": 125,
     "originalPrice": 267,
-    "description": "Le modèle Ventus Beam incarne l'élégance moderne. Avec sa monture Gris Ardoise de forme aviator, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Crystal Horizon Clear by Vespera is a aviator optical frame in acetate, designed for everyone. Available in Slate Grey and Ocean Blue. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-09.jpg"
     ],
     "colors": [
-      "Gris Ardoise",
-      "Bleu Océan"
+      "Slate Grey",
+      "Ocean Blue"
     ],
     "frameShape": "aviator",
     "material": "Acetate",
@@ -1731,13 +1731,13 @@ export const products = [
     "season": "summer",
     "price": 260,
     "originalPrice": 181,
-    "description": "Le modèle Quartz Look incarne l'élégance moderne. Avec sa monture Brun Terre de forme cat-eye, il offre un confort exceptionnel et un style intemporel. Conçu pour ceux qui recherchent la distinction au quotidien.",
+    "description": "Wave Clarity Pro by Equinox is a cat-eye optical frame in metal, designed for men. Available in Earth Brown and Lunar Silver. Part of the demo collection: prescription lenses are not sold here.",
     "images": [
       "/images/products/optical-10.jpg"
     ],
     "colors": [
-      "Brun Terre",
-      "Argent Lunaire"
+      "Earth Brown",
+      "Lunar Silver"
     ],
     "frameShape": "cat-eye",
     "material": "Metal",

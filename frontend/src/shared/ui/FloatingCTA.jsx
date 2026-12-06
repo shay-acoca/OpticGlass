@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Phone, X, MessageCircle, Calendar } from 'lucide-react';
+import { X, MessageCircle, Calendar } from 'lucide-react';
 
 const FloatingCTA = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,9 +12,8 @@ const FloatingCTA = () => {
   }, []);
 
   const options = [
-    { icon: Phone, label: 'Appeler', href: 'tel:+33123456789', color: 'bg-green-500' },
-    { icon: MessageCircle, label: 'WhatsApp', href: 'https://wa.me/33123456789', color: 'bg-emerald-500' },
-    { icon: Calendar, label: 'RDV', href: '/contact', color: 'bg-blue-500' },
+    // Demo shop: no phone line or WhatsApp number; the contact page is the only channel.
+    { icon: Calendar, label: 'Contact', href: '/contact', color: 'bg-blue-500' },
   ];
 
   if (!isVisible) return null;
@@ -60,7 +59,7 @@ const FloatingCTA = () => {
         {isOpen ? (
           <X size={24} className="text-white" />
         ) : (
-          <Phone size={24} className="text-black" />
+          <MessageCircle size={24} className="text-black" />
         )}
       </motion.button>
     </div>

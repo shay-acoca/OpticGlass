@@ -18,12 +18,16 @@ export default async function ensureCatalog() {
       await Product.insertMany(products.map(({ _id, ...product }) => product));
       console.log(`Catalog: ${products.length} products loaded`);
     } else {
-      // Keep photo paths in step with the data file (some pointed to files
-      // that do not exist). Only the images field is touched.
+      // Keep photos, descriptions and colour names in step with the data file.
+      // Only these catalogue fields are touched; stock, prices and anything
+      // edited by an admin are left alone.
       const result = await Product.bulkWrite(products.map((p) => ({
-        updateOne: { filter: { name: p.name, images: { $ne: p.images } }, update: { $set: { images: p.images } } },
+        updateOne: {
+          filter: { name: p.name, $or: [{ images: { $ne: p.images } }, { description: { $ne: p.description } }, { colors: { $ne: p.colors } }] },
+          update: { $set: { images: p.images, description: p.description, colors: p.colors } },
+        },
       })));
-      if (result.modifiedCount) console.log(`Catalog: photos updated on ${result.modifiedCount} products`);
+      if (result.modifiedCount) console.log(`Catalog: catalogue copy updated on ${result.modifiedCount} products`);
     }
   } catch (error) {
     console.error(`Catalog load failed: ${error.message}`);

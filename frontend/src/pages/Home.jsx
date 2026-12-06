@@ -8,6 +8,7 @@ import BrandSlider from '@/widgets/home/BrandSlider';
 import LensRecommender from '@/features/products/ui/LensRecommender';
 import SeasonalCarousel from '@/widgets/home/SeasonalCarousel';
 import PromoBanner from '@/widgets/home/PromoBanner';
+import LensJourney from '@/features/lens/LensJourney';
 import api from '@/shared/api/api';
 import { products as localProducts } from '@/shared/data/products_en';
 
@@ -80,13 +81,13 @@ const Home = () => {
       try {
         const response = await api.get('/products?limit=8');
         const products = response.data.data || [];
-        setNewArrivals(products.filter(p => p.isNew).slice(0, 4));
+        setNewArrivals(products.filter(p => p.isNewArrival || p.isNew).slice(0, 4));
         setBestsellers(products.filter(p => p.isBestseller).slice(0, 6));
       } catch (error) {
         console.error('Error loading products:', error);
-        // Use local data on error
-        setNewArrivals(getNewArrivals().slice(0, 4));
-        setBestsellers(getBestsellers().slice(0, 6));
+        // The free API may be asleep: fall back to the catalogue bundled with the site.
+        setNewArrivals(localProducts.filter(p => p.isNewArrival).slice(0, 4));
+        setBestsellers(localProducts.filter(p => p.isBestseller).slice(0, 6));
       } finally {
         setLoading(false);
       }
@@ -237,8 +238,12 @@ const Home = () => {
         </motion.div>
       </section>
 
-      {/* Brand Slider - Trust Indicators */}
+      {/* Scene 2 — The designers: the houses of this catalogue, then an editorial line. */}
       <BrandSlider />
+      <DesignerTicker />
+
+      {/* Scenes 3-6 — The object, into the frame, through the lens, a different perspective */}
+      <LensJourney />
 
       {/* 1. Categories - Quick Navigation */}
       <section className={`py-16 px-4 ${isDarkMode ? 'bg-[#0a0a0a]' : 'bg-white'}`}>
@@ -728,5 +733,24 @@ const Home = () => {
     </div>
   );
 };
+
+// Real designer houses, as editorial context only: no links, no logos, no
+// claim that OpticGlass sells them.
+const DESIGNERS = ['Louis Vuitton', 'Dolce & Gabbana', 'Givenchy', 'Jacquemus', 'Cartier', 'Dior', 'Prada', 'Gucci', 'Chanel', 'Tom Ford', 'Saint Laurent', 'Versace', 'Balenciaga', 'Celine', 'Fendi', 'Loewe', 'Miu Miu', 'Gentle Monster', 'Oliver Peoples', 'Ray-Ban'];
+
+const DesignerTicker = () => (
+  <section className="overflow-hidden border-y border-white/5 bg-[#070707] py-8" aria-labelledby="designers-title">
+    <h2 id="designers-title" className="mb-5 text-center text-xs uppercase tracking-[0.35em] text-[#c9a227]">The designers shaping modern eyewear</h2>
+    <div className="og-marquee flex w-max gap-12 whitespace-nowrap font-serif text-2xl text-white/70 md:text-3xl" aria-hidden="true">
+      {[...DESIGNERS, ...DESIGNERS].map((d, i) => (
+        <span key={i} className="transition-colors hover:text-white">{d}</span>
+      ))}
+    </div>
+    <p className="sr-only">{DESIGNERS.join(', ')}</p>
+    <p className="mx-auto mt-5 max-w-3xl px-4 text-center text-xs text-white/45">
+      Editorial reference only. OpticGlass is a portfolio demonstration: it is not affiliated with these houses, is not an authorised retailer and does not sell their products. The collections in this shop belong to the demo houses above.
+    </p>
+  </section>
+);
 
 export default Home;

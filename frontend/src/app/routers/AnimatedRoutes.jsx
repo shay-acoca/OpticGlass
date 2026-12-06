@@ -31,6 +31,7 @@ import NotFoundPage from '@/pages/NotFoundPage';
 import ComparePage from '@/pages/ComparePage';
 import FAQPage from '@/pages/FAQPage';
 import SunglassesPage from '@/pages/SunglassesPage';
+import ThroughTheLensPage from '@/pages/ThroughTheLensPage';
 import ContactPage from '@/pages/ContactPage';
 import AboutPage from '@/pages/AboutPage';
 import TryOnPage from '@/pages/TryOnPage';
@@ -60,6 +61,7 @@ const AnimatedRoutes = () => {
       <Route path="/compare" element={<ComparePage />} />
       <Route path="/faq" element={<FAQPage />} />
       <Route path="/sunglasses" element={<SunglassesPage />} />
+      <Route path="/through-the-lens" element={<ThroughTheLensPage />} />
       <Route path="/contact" element={<ContactPage />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/reviews" element={<ReviewsPage />} />

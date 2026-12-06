@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail } from 'lucide-react';
 
 const Footer = () => {
   
@@ -19,19 +19,12 @@ const Footer = () => {
             <p className="text-white/40 mb-8 max-w-md font-light leading-relaxed">
               Excellence for your vision
             </p>
-            <div className="space-y-4">
-              <a href="mailto:contact@opticglass.com" className="flex items-center gap-4 text-white/50 hover:text-[#c9a227] transition-colors duration-300">
+            <div className="space-y-3 text-sm text-white/50">
+              <p>A portfolio demonstration by Shay Acoca, Full Stack Developer.</p>
+              <Link to="/contact" className="inline-flex min-h-[44px] items-center gap-3 hover:text-[#c9a227] transition-colors">
                 <Mail size={16} className="text-[#c9a227]" />
-                <span className="text-sm tracking-wide">contact@opticglass.com</span>
-              </a>
-              <a href="tel:+33123456789" className="flex items-center gap-4 text-white/50 hover:text-[#c9a227] transition-colors duration-300">
-                <Phone size={16} className="text-[#c9a227]" />
-                <span className="text-sm tracking-wide">+33 1 23 45 67 89</span>
-              </a>
-              <div className="flex items-center gap-4 text-white/50">
-                <MapPin size={16} className="text-[#c9a227]" />
-                <span className="text-sm tracking-wide">Paris · Lyon · Monaco</span>
-              </div>
+                Contact form (demo)
+              </Link>
             </div>
           </div>
 
@@ -66,24 +59,9 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Services badges */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/5 mb-16">
-          <div className="bg-[#0a0a0a] p-6 text-center">
-            <p className="text-white/70 text-sm font-light">Free Shipping</p>
-            <p className="text-white/30 text-xs mt-1">Orders over ₪100</p>
-          </div>
-          <div className="bg-[#0a0a0a] p-6 text-center">
-            <p className="text-white/70 text-sm font-light">Secure Payment</p>
-            <p className="text-white/30 text-xs mt-1">Cards, PayPal, Installments</p>
-          </div>
-          <div className="bg-[#0a0a0a] p-6 text-center">
-            <p className="text-white/70 text-sm font-light">2-Year Warranty</p>
-            <p className="text-white/30 text-xs mt-1">On all products</p>
-          </div>
-          <div className="bg-[#0a0a0a] p-6 text-center">
-            <p className="text-white/70 text-sm font-light">Free Returns</p>
-            <p className="text-white/30 text-xs mt-1">30 days to return</p>
-          </div>
+        {/* Honest notice instead of store promises: this is a demo shop. */}
+        <div className="mb-16 rounded-2xl border border-white/10 bg-white/[0.02] p-6 text-center text-sm text-white/55" data-testid="demo-notice">
+          Demo store: the houses and models are fictional, prices are illustrative, and no order, payment, delivery or warranty is real.
         </div>
 
         {/* Bottom */}

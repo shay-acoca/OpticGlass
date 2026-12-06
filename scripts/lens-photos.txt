@@ -1,0 +1,7 @@
+# file | image file on the Unsplash CDN | Unsplash photo page (free, Unsplash License)
+beach | https://images.unsplash.com/photo-1491378630646-3440efa57c3b | https://unsplash.com/photos/g0Qdolm3K14
+city | https://images.unsplash.com/photo-1486406146926-c627a92ad1ab | https://unsplash.com/photos/PhYq704ffdA
+mountain | https://images.unsplash.com/photo-1780819699984-b93a081bd9b3 | https://unsplash.com/photos/wAJZCr-1-ig
+paris | https://images.unsplash.com/photo-1751022910863-3ea2611139e8 | https://unsplash.com/photos/_aBomGgnumE
+mediterranean | https://images.unsplash.com/photo-1563789031959-4c02bcb41319 | https://unsplash.com/photos/MdTtpxGlrz8
+road | https://images.unsplash.com/photo-1596072163669-a5379d03a98b | https://unsplash.com/photos/3nImQoFo3sw
