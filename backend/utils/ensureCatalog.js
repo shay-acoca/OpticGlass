@@ -13,7 +13,9 @@ export default async function ensureCatalog() {
       console.log(`Catalog: ${brandsData.length} brands loaded`);
     }
     if ((await Product.estimatedDocumentCount()) === 0) {
-      await Product.insertMany(products);
+      // The data file carries string ids ("prod_1_…") that the Product schema
+      // cannot store (ObjectId): let MongoDB assign them.
+      await Product.insertMany(products.map(({ _id, ...product }) => product));
       console.log(`Catalog: ${products.length} products loaded`);
     }
   } catch (error) {
