@@ -33,7 +33,7 @@ const BrandSlider = () => {
           >
             <span className="inline-flex items-center gap-3 text-[#c9a227] text-xs tracking-[0.3em] uppercase mb-6">
               <span className="w-12 h-px bg-[#c9a227]" />
-              Partners of Excellence
+              The Houses
               <span className="w-12 h-px bg-[#c9a227]" />
             </span>
             

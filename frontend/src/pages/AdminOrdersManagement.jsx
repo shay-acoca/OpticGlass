@@ -74,7 +74,7 @@ const AdminOrdersManagement = () => {
   const totalPages = Math.ceil(filteredOrders.length / itemsPerPage);
 
   const updateOrderStatus = async (orderId, newStatus) => {
-    try { await api.put(`/admin/orders/${orderId}/status`, { status: newStatus }); fetchOrders(); }
+    try { await api.put(`/admin/orders/${orderId}`, { status: newStatus }); fetchOrders(); }
     catch (err) { setLoadError(err.response?.data?.message || 'The status could not be updated.'); }
   };
 
@@ -86,7 +86,7 @@ const AdminOrdersManagement = () => {
       setOrders(orders.map(o => o._id === selectedOrder._id ? { ...o, messages: [...(o.messages || []), newMsg] } : o));
       setSelectedOrder({ ...selectedOrder, messages: [...(selectedOrder.messages || []), newMsg] });
       setMessage('');
-    } catch { alert('Error sending message'); }
+    } catch (err) { setLoadError(err.response?.data?.message || 'The note could not be saved.'); }
   };
 
   const handleSort = (field) => {
@@ -418,7 +418,7 @@ const AdminOrdersManagement = () => {
                       ))}
                     </div>
                     <div className="flex gap-2">
-                      <input type="text" placeholder="Reply to customer..." value={message} onChange={(e) => setMessage(e.target.value)} onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
+                      <input type="text" placeholder="Internal note (no email is sent)" value={message} onChange={(e) => setMessage(e.target.value)} onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
                         className="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white placeholder-white/40 focus:outline-none focus:border-[#c9a227]" />
                       <button onClick={sendMessage} className="px-4 py-2 bg-[#c9a227] text-black rounded-lg hover:bg-[#d4af37] transition font-semibold">
                         <Send size={18} />

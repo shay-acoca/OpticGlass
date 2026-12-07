@@ -6,6 +6,7 @@ import {
   getUserById,
   getAllOrders,
   updateOrderStatus,
+  addOrderMessage,
   getStats,
   getAnalytics,
 } from '../controllers/adminController.js';
@@ -23,6 +24,8 @@ router.delete('/users/:id', protect, isAdmin, deleteUser);
 // Gestion des commandes
 router.get('/orders', protect, isAdmin, getAllOrders);
 router.put('/orders/:id', protect, isAdmin, updateOrderStatus);
+router.put('/orders/:id/status', protect, isAdmin, updateOrderStatus);
+router.post('/orders/:id/message', protect, isAdmin, addOrderMessage);
 
 // Statistiques et analytics
 router.get('/stats', protect, isAdmin, getStats);

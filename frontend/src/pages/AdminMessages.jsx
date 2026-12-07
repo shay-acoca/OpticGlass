@@ -22,57 +22,7 @@ const AdminMessages = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [filter, setFilter] = useState('all');
 
-  // Sample data for display
-  const sampleMessages = [
-    {
-      _id: '1',
-      name: 'John Smith',
-      email: 'john.smith@email.com',
-      phone: '+1 555 123 4567',
-      subject: 'Question about Aviator glasses',
-      message: 'Hello, I would like to know if the Aviator Classic glasses are available in size L. Thank you for your response.',
-      status: 'unread',
-      createdAt: new Date(),
-      replies: []
-    },
-    {
-      _id: '2',
-      name: 'Mary Johnson',
-      email: 'mary.johnson@email.com',
-      phone: '+1 555 987 6543',
-      subject: 'Product return',
-      message: 'I would like to return my order OG-2024-002. The glasses do not fit me. How do I proceed?',
-      status: 'read',
-      createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
-      replies: [
-        { text: 'Hello Mary, you can return your order within 30 days. We are sending you a return label by email.', date: new Date() }
-      ]
-    },
-    {
-      _id: '3',
-      name: 'Peter Williams',
-      email: 'peter.w@email.com',
-      phone: '+1 555 111 2233',
-      subject: 'Business partnership',
-      message: 'Hello, I represent an optical chain and would like to discuss a partnership. Can you contact me?',
-      status: 'unread',
-      createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
-      replies: []
-    },
-    {
-      _id: '4',
-      name: 'Sophie Brown',
-      email: 'sophie.brown@email.com',
-      phone: '+1 555 556 7788',
-      subject: 'Glasses warranty',
-      message: 'My glasses purchased 6 months ago have a defect on the frame. Is this covered by the warranty?',
-      status: 'replied',
-      createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
-      replies: [
-        { text: 'Hello Sophie, yes your 2-year warranty covers this type of defect. Please send us photos of the defect.', date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000) }
-      ]
-    },
-  ];
+  const [loadError, setLoadError] = useState('');
 
   useEffect(() => {
     fetchMessages();
@@ -82,8 +32,9 @@ const AdminMessages = () => {
     try {
       const response = await api.get('/admin/messages');
       setMessages(response.data.data || []);
-    } catch {
-      setMessages(sampleMessages);
+    } catch (err) {
+      setMessages([]);
+      setLoadError(err.response?.data?.message || 'Messages could not be loaded. The API may be waking up.');
     } finally {
       setLoading(false);
     }
@@ -96,8 +47,9 @@ const AdminMessages = () => {
     
     try {
       await api.post(`/admin/messages/${selectedMessage._id}/reply`, { message: reply });
-    } catch {
-      // Continue with local update
+    } catch (err) {
+      setLoadError(err.response?.data?.message || 'The reply could not be saved.');
+      return;
     }
 
     setMessages(messages.map(m => 
@@ -117,7 +69,7 @@ const AdminMessages = () => {
     try {
       await api.put(`/admin/messages/${messageId}/read`);
     } catch {
-      // Continue with local update
+      return;
     }
     setMessages(messages.map(m => 
       m._id === messageId ? { ...m, status: 'read' } : m
@@ -129,8 +81,9 @@ const AdminMessages = () => {
     
     try {
       await api.delete(`/admin/messages/${messageId}`);
-    } catch {
-      // Continue with local update
+    } catch (err) {
+      setLoadError(err.response?.data?.message || 'The message could not be deleted.');
+      return;
     }
     setMessages(messages.filter(m => m._id !== messageId));
     if (selectedMessage?._id === messageId) {
@@ -175,6 +128,11 @@ const AdminMessages = () => {
   return (
     <div className="p-8">
       <div className="max-w-7xl mx-auto">
+        {loadError && (
+          <p role="alert" className="mb-6 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300">
+            {loadError}
+          </p>
+        )}
         {/* Header */}
         <div className="bg-[#111] border border-white/10 rounded-xl p-6 mb-6">
           <div className="flex items-center justify-between mb-4">

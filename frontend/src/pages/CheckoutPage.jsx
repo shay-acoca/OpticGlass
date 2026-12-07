@@ -319,7 +319,7 @@ const CheckoutPage = () => {
                           value={formData.phone}
                           onChange={handleChange}
                           required
-                          placeholder="+33 6 12 34 56 78"
+                          placeholder="Optional"
                           className={`w-full pl-11 pr-4 py-3 border rounded-lg focus:border-[#c9a227] focus:outline-none focus:ring-1 focus:ring-[#c9a227]/20 transition-colors ${
                             isDarkMode 
                               ? 'bg-white/5 border-white/10 text-white placeholder-white/30' 

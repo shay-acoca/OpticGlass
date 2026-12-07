@@ -1,8 +1,18 @@
 import Contact from '../models/Contact.js';
+import Message from '../models/Message.js';
 
 export const submitContact = async (req, res) => {
   try {
-    const message = await Contact.create(req.body);
+    // Saved as a Message: that is the collection the admin dashboard reads.
+    // Only the form's fields are taken from the request.
+    const { firstName = '', lastName = '', email, phone, subject, message: text } = req.body;
+    const message = await Message.create({
+      name: `${firstName} ${lastName}`.trim(),
+      email,
+      phone,
+      subject,
+      message: text,
+    });
     
     res.status(201).json({
       success: true,
