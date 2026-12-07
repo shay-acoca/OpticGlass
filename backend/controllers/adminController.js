@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import User from '../models/User.js';
 import Order from '../models/Order.js';
 import Product from '../models/Product.js';
@@ -148,40 +149,52 @@ export const getAllOrders = async (req, res) => {
   }
 };
 
+const ORDER_STATUSES = ['pending', 'validated', 'shipped', 'delivered', 'cancelled'];
+
 export const updateOrderStatus = async (req, res) => {
   try {
     const { status } = req.body;
-
-    if (!status) {
-      return res.status(400).json({
-        success: false,
-        message: 'Status is required',
-      });
+    if (!ORDER_STATUSES.includes(status)) {
+      return res.status(400).json({ success: false, message: `Status must be one of: ${ORDER_STATUSES.join(', ')}` });
     }
 
+    const before = mongoose.isValidObjectId(req.params.id) ? await Order.findById(req.params.id) : null;
+    if (!before) return res.status(404).json({ success: false, message: 'Order not found' });
+
+    // Only the request that actually moves the order to "cancelled" gives
+    // the stock back, so a repeated click cannot restock twice.
+    const order = await Order.findOneAndUpdate(
+      { _id: before._id, status: before.status },
+      { status },
+      { new: true, runValidators: true },
+    ).populate('items.product');
+    if (!order) return res.status(409).json({ success: false, message: 'The order changed meanwhile: reload it.' });
+
+    if (status === 'cancelled' && before.status !== 'cancelled') {
+      await Promise.all(before.items.map((i) => Product.updateOne({ _id: i.product }, { $inc: { stock: i.quantity } })));
+    }
+
+    res.status(200).json({ success: true, message: 'Order status updated', data: order });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+// Admin note on an order, kept with the order (no email is sent).
+export const addOrderMessage = async (req, res) => {
+  try {
+    const text = typeof req.body.message === 'string' ? req.body.message.trim().slice(0, 1000) : '';
+    if (!text) return res.status(400).json({ success: false, message: 'Message is required' });
+    if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ success: false, message: 'Order not found' });
     const order = await Order.findByIdAndUpdate(
       req.params.id,
-      { status },
-      { new: true, runValidators: true }
-    ).populate('items.product');
-
-    if (!order) {
-      return res.status(404).json({
-        success: false,
-        message: 'Order not found',
-      });
-    }
-
-    res.status(200).json({
-      success: true,
-      message: 'Order status updated',
-      data: order,
-    });
+      { $push: { messages: { from: 'admin', text, date: new Date() } } },
+      { new: true },
+    );
+    if (!order) return res.status(404).json({ success: false, message: 'Order not found' });
+    res.status(201).json({ success: true, message: 'Note saved', data: order.messages });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    res.status(500).json({ success: false, message: error.message });
   }
 };
 

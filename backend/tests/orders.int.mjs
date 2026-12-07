@@ -124,3 +124,10 @@ test('a cart line from the bundled catalogue is matched by house and name', asyn
   assert.equal(r.status, 201, JSON.stringify(r.body));
   assert.equal(r.body.data.items[0].price, p.price);
 });
+
+test('contact messages reach the admin inbox', async () => {
+  const r = await post('/contact', { firstName: 'Dana', lastName: 'Levi', email: 'dana@example.test', subject: 'Hello', message: 'A question about the demo.', status: 'replied' });
+  assert.equal(r.status, 201, JSON.stringify(r.body));
+  assert.equal(r.body.data.name, 'Dana Levi');
+  assert.equal(r.body.data.status, 'unread', 'status must not come from the client');
+});

@@ -54,6 +54,13 @@ const orderSchema = new mongoose.Schema(
       enum: ['pending', 'paid', 'failed', 'demo'],
       default: 'pending',
     },
+    messages: [
+      {
+        from: { type: String, enum: ['admin', 'customer'], default: 'admin' },
+        text: { type: String, maxlength: 1000 },
+        date: { type: Date, default: Date.now },
+      },
+    ],
     shippingAddress: {
       firstName: String,
       lastName: String,
