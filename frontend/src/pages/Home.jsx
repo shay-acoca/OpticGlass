@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import brands from '@/shared/data/brands';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Search, Star, ArrowRight, Sparkles, Diamond, Crown, Shield, Truck, Eye } from 'lucide-react';
@@ -9,6 +10,7 @@ import LensRecommender from '@/features/products/ui/LensRecommender';
 import SeasonalCarousel from '@/widgets/home/SeasonalCarousel';
 import PromoBanner from '@/widgets/home/PromoBanner';
 import LensJourney from '@/features/lens/LensJourney';
+import Collection3D from '@/features/collection/Collection3D';
 import api from '@/shared/api/api';
 import { products as localProducts } from '@/shared/data/products_en';
 
@@ -244,6 +246,7 @@ const Home = () => {
 
       {/* Scenes 3-6 — The object, into the frame, through the lens, a different perspective */}
       <LensJourney />
+      <Collection3D />
 
       {/* 1. Categories - Quick Navigation */}
       <section className={`py-16 px-4 ${isDarkMode ? 'bg-[#0a0a0a]' : 'bg-white'}`}>
@@ -481,17 +484,17 @@ const Home = () => {
         <div className={styles.container}>
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <motion.div {...fadeInUp}>
-              <p className="text-[#c9a227] text-sm tracking-[0.3em] uppercase mb-4">The houses</p>
+              <p className="text-[#c9a227] text-sm tracking-[0.3em] uppercase mb-4">The brands</p>
               <h2 className={`text-4xl md:text-5xl font-serif mb-6 leading-tight ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
-                The Greatest<br />
-                <span className="italic text-[#c9a227]">Houses</span>
+                Real Frames,<br />
+                <span className="italic text-[#c9a227]">Real Photos</span>
               </h2>
               <div className="w-16 h-px bg-gradient-to-r from-[#c9a227] to-transparent mb-6" />
               <p className={`text-lg mb-10 leading-relaxed ${isDarkMode ? 'text-white/60' : 'text-gray-600'}`}>
-                Fictional houses, each with its own style, imagined for this demo collection.
+                Real frames from ten brands, photographed by independent photographers. Not affiliated: names only identify the frames.
               </p>
               <div className="flex flex-wrap items-center gap-x-1 gap-y-2 mb-10">
-                {['Solera', 'Zenith', 'Aurelia', 'Vespera', 'Equinox', 'Orion'].map((brand, index) => (
+                {brands.slice(0, 6).map((b) => b.name).map((brand, index) => (
                   <motion.div 
                     key={brand}
                     initial={{ opacity: 0, x: -10 }}
@@ -501,7 +504,7 @@ const Home = () => {
                     className="flex items-center"
                   >
                     <Link 
-                      to="/brands" 
+                      to={`/glasses?house=${encodeURIComponent(brand)}`}
                       className={`group relative px-3 py-1 font-serif text-base tracking-wide transition-all duration-300 ${
                         isDarkMode 
                           ? 'text-white/50 hover:text-[#c9a227]' 
@@ -521,18 +524,23 @@ const Home = () => {
               </Link>
             </motion.div>
             <div className="grid grid-cols-3 gap-3">
-              {['/brands/solera.svg', '/brands/zenith.svg', '/brands/aurelia.svg', '/brands/vespera.svg', '/brands/equinox.svg', '/brands/orion.svg'].map((logo, i) => (
-                <motion.div 
-                  key={logo} 
+              {brands.slice(0, 6).map((brand, i) => (
+                <motion.div
+                  key={brand.slug}
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className={`aspect-square flex items-center justify-center p-6 rounded-lg hover:border-[#c9a227]/30 transition-all duration-500 ${
-                    isDarkMode ? 'bg-white/5 border border-white/10' : 'bg-white border border-gray-200'
-                  }`}
                 >
-                  <img src={logo} alt="Brand" className="max-h-12 w-auto opacity-80 hover:opacity-100 transition-opacity" />
+                  <Link
+                    to={`/glasses?house=${encodeURIComponent(brand.name)}`}
+                    className="group relative block aspect-square overflow-hidden rounded-lg border border-white/10"
+                  >
+                    <img src={brand.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3 font-serif text-sm text-white">
+                      {brand.name}
+                    </span>
+                  </Link>
                 </motion.div>
               ))}
             </div>
@@ -555,7 +563,7 @@ const Home = () => {
             {[
               { icon: <Eye size={32} />, title: 'Through the Lens', desc: 'See a scene through 9 tints in 6 settings before choosing a frame. An aesthetic simulation.' },
               { icon: <Truck size={32} />, title: 'Demo Orders', desc: 'A full cart and checkout, priced by the server. No card, no payment, nothing ships.' },
-              { icon: <Shield size={32} />, title: 'Honest Demo', desc: 'Fictional houses and showrooms, clearly labelled. No invented reviews or partners.' }
+              { icon: <Shield size={32} />, title: 'Honest Demo', desc: 'Real, credited photos; demo prices and showrooms clearly labelled. No invented reviews or partners.' }
             ].map((service, i) => (
               <motion.div  
                 key={service.title} 
@@ -736,7 +744,7 @@ const DesignerTicker = () => (
     </div>
     <p className="sr-only">{DESIGNERS.join(', ')}</p>
     <p className="mx-auto mt-5 max-w-3xl px-4 text-center text-xs text-white/45">
-      Editorial reference only. OpticGlass is a portfolio demonstration: it is not affiliated with these houses, is not an authorised retailer and does not sell their products. The collections in this shop belong to the demo houses above.
+      Editorial reference only. OpticGlass is a portfolio demonstration: it is not affiliated with these houses, is not an authorised retailer and does not sell their products. 
     </p>
   </section>
 );

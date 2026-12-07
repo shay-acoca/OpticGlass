@@ -61,7 +61,7 @@ const Footer = () => {
 
         {/* Honest notice instead of store promises: this is a demo shop. */}
         <div className="mb-16 rounded-2xl border border-white/10 bg-white/[0.02] p-6 text-center text-sm text-white/55" data-testid="demo-notice">
-          Demo store: the houses and models are fictional, prices are illustrative, and no order, payment, delivery or warranty is real.
+          Demo store: Brand names identify the frames in the photos. OpticGlass is a portfolio demo: it is not affiliated with these brands, not an authorised retailer, and sells nothing. Prices are demo prices; no order, payment, delivery or warranty is real.
         </div>
 
         {/* Bottom */}
@@ -72,12 +72,12 @@ const Footer = () => {
                 © 2026 Optic Glass. All rights reserved.
               </p>
               <p className="text-white/20 text-[10px] max-w-md">
-                This is an independent platform. All product names are fictional and visuals are generated without use of registered trademarks or logos. Demo project.
+                Product photos: Wikimedia Commons and Unsplash contributors, under free licences. Trademarks belong to their owners.
               </p>
             </div>
             <div className="flex gap-8 text-xs">
-              <a href="#" className="text-white/30 hover:text-[#c9a227] transition-colors tracking-wide">Terms & Conditions</a>
-              <a href="#" className="text-white/30 hover:text-[#c9a227] transition-colors tracking-wide">Privacy Policy</a>
+              <Link to="/faq" className="text-white/30 hover:text-[#c9a227] transition-colors tracking-wide">About this demo</Link>
+              <Link to="/credits" className="text-white/30 hover:text-[#c9a227] transition-colors tracking-wide">Photo credits</Link>
             </div>
           </div>
         </div>

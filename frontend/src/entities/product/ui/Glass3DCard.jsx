@@ -68,8 +68,10 @@ const Glass3DCard = ({ product, onAddToFavorites, isFavorite: isFavoriteProp }) 
             {/* Image or Fallback */}
             {!imageError && product.images && product.images.length > 0 ? (
                <img 
-                 src={product.images[0]} 
+                 src={product.thumb || product.images[0]} 
                  alt={product.name}
+                 loading="lazy"
+                 decoding="async"
                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                  onError={() => setImageError(true)}
                  onLoad={() => setImageError(false)}
@@ -85,18 +87,7 @@ const Glass3DCard = ({ product, onAddToFavorites, isFavorite: isFavoriteProp }) 
             ) : (
                 <>
                 {/* Gradient background based on brand as fallback */}
-                <div className={`absolute inset-0 ${
-                product.brand === 'Soléra' ? 'bg-gradient-to-br from-amber-100 to-yellow-200' :
-                product.brand === 'Aurélia' ? 'bg-gradient-to-br from-red-100 to-pink-200' :
-                product.brand === 'Vespera' ? 'bg-gradient-to-br from-gray-100 to-slate-200' :
-                product.brand === 'Equinox' ? 'bg-gradient-to-br from-amber-200 to-orange-200' :
-                product.brand === 'Lumina' ? 'bg-gradient-to-br from-pink-100 to-rose-200' :
-                product.brand === 'Zenith' ? 'bg-gradient-to-br from-blue-100 to-cyan-200' :
-                product.brand === 'Orion' ? 'bg-gradient-to-br from-yellow-100 to-amber-200' :
-                product.brand === 'Apex' ? 'bg-gradient-to-br from-red-100 to-orange-200' :
-                product.brand === 'Artis' ? 'bg-gradient-to-br from-orange-100 to-amber-200' :
-                'bg-gradient-to-br from-gray-100 to-gray-200'
-                }`} />
+                <div className="absolute inset-0 bg-gradient-to-br from-gray-100 to-gray-200" />
                 
                 {/* Stylized glasses icon */}
                 <div className="absolute inset-0 flex flex-col items-center justify-center p-6">

@@ -73,7 +73,7 @@ const BrandDetailPage = () => {
         <div className="absolute bottom-0 left-0 right-0 p-8 md:p-16">
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-end gap-8">
             <div className="w-32 h-32 md:w-48 md:h-48 bg-white p-6 rounded-2xl shadow-2xl flex items-center justify-center">
-              <img src={brand.logo} alt={`${brand.name} logo`} className="max-w-full max-h-full" />
+              <span className="text-center font-serif text-2xl font-bold text-gray-900 md:text-3xl">{brand.name}</span>
             </div>
             
             <div className="flex-1 mb-4">
@@ -92,7 +92,7 @@ const BrandDetailPage = () => {
                 </div>
                 <div className="flex items-center gap-2">
                   <Calendar size={18} className="text-[#c9a227]" />
-                  Depuis {brand.founded}
+                  Since {brand.founded}
                 </div>
                 {brand.category && (
                   <div className="px-3 py-1 bg-[#c9a227]/20 border border-[#c9a227]/30 rounded-full text-[#c9a227] text-sm uppercase tracking-wider">
@@ -138,7 +138,7 @@ const BrandDetailPage = () => {
             <div className="flex items-center justify-between mb-8">
               <h2 className="text-2xl font-bold">{brand.name} Collection</h2>
               <Link 
-                to={`/glasses?brand=${brand.name}`}
+                to={`/glasses?house=${encodeURIComponent(brand.name)}`}
                 className="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 rounded-full transition-colors text-sm"
               >
                 <Filter size={16} />

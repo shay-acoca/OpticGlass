@@ -30,11 +30,11 @@ import StoresPage from '@/pages/StoresPage';
 import NotFoundPage from '@/pages/NotFoundPage';
 import ComparePage from '@/pages/ComparePage';
 import FAQPage from '@/pages/FAQPage';
+import PhotoCreditsPage from '@/pages/PhotoCreditsPage';
 import SunglassesPage from '@/pages/SunglassesPage';
 import ThroughTheLensPage from '@/pages/ThroughTheLensPage';
 import ContactPage from '@/pages/ContactPage';
 import AboutPage from '@/pages/AboutPage';
-import TryOnPage from '@/pages/TryOnPage';
 import ReviewsPage from '@/pages/ReviewsPage';
 import MessagesPage from '@/pages/MessagesPage';
 
@@ -60,6 +60,7 @@ const AnimatedRoutes = () => {
       <Route path="/stores" element={<StoresPage />} />
       <Route path="/compare" element={<ComparePage />} />
       <Route path="/faq" element={<FAQPage />} />
+      <Route path="/credits" element={<PhotoCreditsPage />} />
       <Route path="/sunglasses" element={<SunglassesPage />} />
       <Route path="/through-the-lens" element={<ThroughTheLensPage />} />
       <Route path="/contact" element={<ContactPage />} />
@@ -113,14 +114,6 @@ const AnimatedRoutes = () => {
         element={
           <ProtectedRoute>
             <OrdersPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/try-on"
-        element={
-          <ProtectedRoute>
-            <TryOnPage />
           </ProtectedRoute>
         }
       />

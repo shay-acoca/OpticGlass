@@ -1,0 +1,34 @@
+name: Brand photos
+# Downloads the freely licensed photos listed in scripts/brand-photos.json
+# (Wikimedia Commons, Unsplash) and commits them, resized, to the branch.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick jq
+      - name: Download and resize
+        run: |
+          mkdir -p frontend/public/images/products/photos
+          UA="OpticGlassPortfolio/1.0 (https://github.com/shay-acoca/OpticGlass; portfolio demo)"
+          jq -c '.[]' scripts/brand-photos.json | while read -r p; do
+            key=$(echo "$p" | jq -r .key); url=$(echo "$p" | jq -r .url)
+            curl -fsSL -A "$UA" --retry 3 -o /tmp/$key.img "$url" || { echo "FAILED $key"; continue; }
+            convert /tmp/$key.img -auto-orient -strip -resize '1400x1400>' -quality 82 frontend/public/images/products/photos/$key.jpg
+            mkdir -p frontend/public/images/products/photos/sm
+            convert frontend/public/images/products/photos/$key.jpg -resize '640x640>' -strip -quality 78 frontend/public/images/products/photos/sm/$key.jpg
+            echo "$key $(identify -format '%wx%h' frontend/public/images/products/photos/$key.jpg)"
+            sleep 1
+          done
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add frontend/public/images/products/photos
+          git commit -m "chore: download freely licensed brand photos [skip ci]" || echo "nothing to commit"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push

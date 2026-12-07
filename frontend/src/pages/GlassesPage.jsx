@@ -6,7 +6,7 @@ const GlassesPage = () => (
     testId="glasses-page"
     eyebrow="The collection"
     title="Every frame, one place"
-    intro="70 demo frames from fictional houses. Filter by type, shape, material, colour or price: the counts update with each choice."
+    intro="Real frames from Ray-Ban, Persol, Prada, Gucci and more, photographed and credited. Filter by type, shape, material, colour or price: the counts update with each choice."
     image="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?q=80&w=2070&auto=format&fit=crop"
   />
 );

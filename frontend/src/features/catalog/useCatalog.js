@@ -5,7 +5,7 @@ import { products as localProducts } from '@/shared/data/products';
 import { FILTER_KEYS, applyFilters, facets, sortProducts, priceBounds } from './catalog';
 
 /**
- * Loads the whole demo catalogue once (70 frames) and filters it in the
+ * Loads the whole demo catalogue once (a few dozen frames) and filters it in the
  * browser. Filters live in the URL, so a filtered list can be shared and the
  * back button works. `preset` locks a filter (e.g. /sunglasses).
  */

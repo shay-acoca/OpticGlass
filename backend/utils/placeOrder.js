@@ -57,7 +57,15 @@ export async function placeOrder(user, { items, shippingAddress, promoCode }) {
     const amounts = priceOrder(lines.map((l) => ({ price: l.product.price, quantity: l.quantity })), promoCode);
     return await Order.create({
       user: user._id,
-      items: lines.map((l) => ({ product: l.product._id, quantity: l.quantity, price: l.product.price, color: l.color })),
+      items: lines.map((l) => ({
+        product: l.product._id,
+        quantity: l.quantity,
+        price: l.product.price,
+        color: l.color,
+        name: l.product.name,
+        brand: l.product.brand,
+        image: l.product.images?.[0],
+      })),
       subtotal: amounts.subtotal,
       discount: amounts.discount,
       shipping: amounts.shipping,

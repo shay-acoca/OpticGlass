@@ -4,8 +4,8 @@ import { ChevronRight } from 'lucide-react';
 import brands from '@/shared/data/brands';
 
 const BrandSlider = () => {
-  // Filter brands with logo
-  const brandsWithLogo = brands.filter(b => b.logo);
+  // Brand names set in type: brand logos are trademarks and are not used.
+  const brandsWithLogo = brands;
   
   // Split into two rows
   const halfLength = Math.ceil(brandsWithLogo.length / 2);
@@ -33,15 +33,15 @@ const BrandSlider = () => {
           >
             <span className="inline-flex items-center gap-3 text-[#c9a227] text-xs tracking-[0.3em] uppercase mb-6">
               <span className="w-12 h-px bg-[#c9a227]" />
-              The Houses
+              The Brands
               <span className="w-12 h-px bg-[#c9a227]" />
             </span>
             
             <h2 className="text-4xl md:text-5xl font-light text-white tracking-tight mb-4">
-              Our <span className="bg-gradient-to-r from-[#c9a227] to-[#d4af37] bg-clip-text text-transparent">Houses</span>
+              The <span className="bg-gradient-to-r from-[#c9a227] to-[#d4af37] bg-clip-text text-transparent">Brands</span>
             </h2>
             <p className="text-white/40 text-lg font-light">
-              {brands.length} prestigious houses
+              {brands.length} brands photographed for this demo · not affiliated
             </p>
           </motion.div>
         </div>
@@ -60,9 +60,9 @@ const BrandSlider = () => {
                 transition={{ x: { repeat: Infinity, repeatType: 'loop', duration: 50, ease: 'linear' } }}
               >
                 {duplicatedFirstRow.map((brand, index) => (
-                  <Link key={`row1-${brand.slug}-${index}`} to={`/glasses?brand=${brand.name}`} className="flex-shrink-0 group">
+                  <Link key={`row1-${brand.slug}-${index}`} to={`/glasses?house=${encodeURIComponent(brand.name)}`} className="flex-shrink-0 group">
                     <div className="w-48 h-24 flex items-center justify-center opacity-50 hover:opacity-100 transition-all duration-500 group-hover:scale-110">
-                      <img src={brand.logo} alt={brand.name} className="max-w-full max-h-full object-contain filter brightness-0 invert group-hover:brightness-100 group-hover:invert-0 transition-all duration-500" />
+                      <span className="whitespace-nowrap font-serif text-2xl tracking-wide text-white/70 transition-colors duration-500 group-hover:text-[#c9a227]">{brand.name}</span>
                     </div>
                   </Link>
                 ))}
@@ -82,9 +82,9 @@ const BrandSlider = () => {
                 transition={{ x: { repeat: Infinity, repeatType: 'loop', duration: 50, ease: 'linear' } }}
               >
                 {duplicatedSecondRow.map((brand, index) => (
-                  <Link key={`row2-${brand.slug}-${index}`} to={`/glasses?brand=${brand.name}`} className="flex-shrink-0 group">
+                  <Link key={`row2-${brand.slug}-${index}`} to={`/glasses?house=${encodeURIComponent(brand.name)}`} className="flex-shrink-0 group">
                     <div className="w-48 h-24 flex items-center justify-center opacity-50 hover:opacity-100 transition-all duration-500 group-hover:scale-110">
-                      <img src={brand.logo} alt={brand.name} className="max-w-full max-h-full object-contain filter brightness-0 invert group-hover:brightness-100 group-hover:invert-0 transition-all duration-500" />
+                      <span className="whitespace-nowrap font-serif text-2xl tracking-wide text-white/70 transition-colors duration-500 group-hover:text-[#c9a227]">{brand.name}</span>
                     </div>
                   </Link>
                 ))}
@@ -104,7 +104,7 @@ const BrandSlider = () => {
             to="/brands"
             className="inline-flex items-center gap-3 px-10 py-4 border border-[#c9a227] text-[#c9a227] text-xs tracking-[0.15em] uppercase hover:bg-[#c9a227] hover:text-black transition-all duration-500"
           >
-            Discover our Houses
+            See the brands
             <ChevronRight size={16} />
           </Link>
         </motion.div>

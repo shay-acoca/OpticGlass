@@ -21,7 +21,7 @@ export const SORTS = [
   { id: 'name', label: 'Name A–Z' },
 ];
 
-// URL parameter names; "house" rather than "brand": the houses are fictional.
+// URL parameter names ("house" is the brand filter).
 export const FILTER_KEYS = ['type', 'gender', 'shape', 'material', 'color', 'house', 'min', 'max', 'q'];
 
 const title = (s) => s.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join('-');
@@ -92,16 +92,16 @@ export const priceBounds = (products) =>
     ? { min: Math.min(...products.map((p) => p.price)), max: Math.max(...products.map((p) => p.price)) }
     : { min: 0, max: 0 };
 
-// Colour names of the demo catalogue → swatches.
+// Frame colours of the catalogue → swatches.
 export const SWATCH = {
-  'Crystal Clear': 'linear-gradient(135deg,#f8fafc,#cbd5e1)',
-  'Forest Green': '#2f5d3a',
-  'Ocean Blue': '#1e5aa8',
-  'Powder Pink': '#e8b4c0',
-  'Midnight Black': '#111111',
-  'Solar Gold': '#c9a227',
-  'Lunar Silver': '#c0c4cc',
+  Black: '#111111',
+  Gold: 'linear-gradient(135deg,#8a6a12,#e9d27f 50%,#b8901f)',
+  Silver: 'linear-gradient(135deg,#8d9196,#f1f3f5 50%,#a3a7ab)',
+  Gunmetal: '#5b6168',
+  Grey: '#8a8f94',
   Tortoiseshell: 'linear-gradient(135deg,#5b3a1a,#a0652a 45%,#3b2410)',
-  'Earth Brown': '#6b4423',
-  'Slate Grey': '#5f6b76',
+  Clear: 'linear-gradient(135deg,#f8fafc,#cbd5e1)',
+  Brown: '#6b4423',
+  Blue: '#1e4f8f',
+  White: '#ffffff',
 };

@@ -5,7 +5,7 @@ import { copyFileSync, mkdirSync } from 'node:fs';
 const routes = [
   'about', 'auth', 'brands', 'cart', 'categories', 'checkout', 'compare', 'contact',
   'faq', 'favorites', 'gift-card', 'glasses', 'orders', 'profile', 'recommendations',
-  'reviews', 'stores', 'sunglasses', 'through-the-lens', 'try-on', 'user/dashboard',
+  'credits', 'reviews', 'stores', 'sunglasses', 'through-the-lens', 'user/dashboard',
 ];
 
 for (const route of routes) {
