@@ -3,6 +3,10 @@ name: Brand photos
 # (Wikimedia Commons, Unsplash) and commits them, resized, to the branch.
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - scripts/brand-photos.json
+      - .github/workflows/brand-photos.yml
 permissions:
   contents: write
 jobs:
