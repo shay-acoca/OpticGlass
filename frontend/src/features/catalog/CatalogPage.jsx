@@ -86,7 +86,7 @@ export default function CatalogPage({ preset = {}, eyebrow, title, intro, image,
               type="search"
               value={filters.q}
               onChange={(e) => setFilter('q', e.target.value)}
-              placeholder="Search a frame or a house"
+              placeholder="Search a frame or a brand"
               className="min-h-[44px] w-full rounded-full border border-white/15 bg-white/5 pl-9 pr-4 text-sm placeholder-white/40 focus:border-[#c9a227] focus:outline-none"
               data-testid="catalog-search"
             />
@@ -221,14 +221,14 @@ export default function CatalogPage({ preset = {}, eyebrow, title, intro, image,
               ))}
             </div>
           </Group>
-          <Group title="House">
+          <Group title="Brand">
             <select
               value={filters.house}
               onChange={(e) => setFilter('house', e.target.value)}
               className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0a0a0a] px-3 text-sm focus:border-[#c9a227] focus:outline-none"
               data-testid="house-select"
             >
-              <option value="">All houses</option>
+              <option value="">All brands</option>
               {options.house.map((o) => (
                 <option key={o.id} value={o.id} disabled={!o.n}>
                   {o.label} ({o.n})

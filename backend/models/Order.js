@@ -31,6 +31,11 @@ const orderSchema = new mongoose.Schema(
         },
         color: String,
         size: String,
+        // Snapshot at order time: the catalogue can change, the order keeps
+        // what was bought.
+        name: String,
+        brand: String,
+        image: String,
       },
     ],
     orderNumber: { type: String, index: true },

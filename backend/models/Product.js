@@ -47,6 +47,20 @@ const productSchema = new mongoose.Schema(
     material: {
       type: String,
     },
+    lens: {
+      type: String,
+    },
+    // Credit of the freely licensed photo (Wikimedia Commons or Unsplash).
+    photo: {
+      author: String,
+      license: String,
+      licenseUrl: String,
+      source: String,
+      page: String,
+    },
+    thumb: String,
+    sourceTitle: String,
+    brandNote: String,
     description: {
       type: String,
       required: [true, 'Description is required'],

@@ -29,12 +29,12 @@ const FAQPage = () => {
     {
       category: 'demo',
       question: 'Is OpticGlass a real shop?',
-      answer: 'No. OpticGlass is a portfolio project by Shay Acoca. The houses, showrooms and prices are fictional, nothing is sold and nothing ships.',
+      answer: 'No. OpticGlass is a portfolio project by Shay Acoca. The frames are real, but the shop, its showrooms and its prices are not: nothing is sold and nothing ships.',
     },
     {
       category: 'demo',
-      question: 'Are the houses real brands?',
-      answer: 'No. Soléra, Aurélia, Orion and the other houses are invented for the demo. The designer names on the home page are an editorial reference only: OpticGlass is not affiliated with them and is not an authorised retailer.',
+      question: 'Are these the brands\' official products and prices?',
+      answer: 'The frames are real models photographed by independent photographers (credited on each product and on the Photo credits page). The brand name only identifies the frame in the photo. OpticGlass is not affiliated with these brands or authorised by them, and the prices are demo prices chosen for this portfolio, not the brands\' prices.',
     },
     {
       category: 'demo',
@@ -63,8 +63,8 @@ const FAQPage = () => {
     },
     {
       category: 'products',
-      question: 'Are the product pictures photographs?',
-      answer: 'No. They are studio renders drawn by code for this demo (shape, material, colour and tint of each frame). They show no real brand or logo.',
+      question: 'Where do the photos come from?',
+      answer: 'From Wikimedia Commons and Unsplash, under free licences (Creative Commons or the Unsplash License). Each product page names the photographer and the licence, and the Photo credits page lists them all.',
     },
     {
       category: 'products',

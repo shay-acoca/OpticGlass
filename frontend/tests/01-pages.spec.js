@@ -4,7 +4,7 @@ test.describe('Public Pages Tests', () => {
 
   test('Home page loads with correct title', async ({ page }) => {
     await page.goto('/');
-    await expect(page).toHaveTitle(/Optic Glass/);
+    await expect(page).toHaveTitle(/OpticGlass|Optic Glass/);
   });
 
   test('Home page has navigation menu', async ({ page }) => {

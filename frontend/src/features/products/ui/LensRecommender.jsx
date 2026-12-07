@@ -75,10 +75,10 @@ const LensRecommender = () => {
     bold: ['oversized', 'geometric', 'cat-eye'],
   };
   const COLOURS = {
-    black: ['Midnight Black', 'Slate Grey'],
-    brown: ['Tortoiseshell', 'Earth Brown'],
-    gold: ['Solar Gold', 'Lunar Silver'],
-    colorful: ['Ocean Blue', 'Forest Green', 'Powder Pink'],
+    black: ['Black', 'Gunmetal'],
+    brown: ['Tortoiseshell', 'Brown'],
+    gold: ['Gold', 'Silver'],
+    colorful: ['Blue', 'White', 'Clear'],
   };
 
   // Picks real frames of the demo catalogue that fit the answers.

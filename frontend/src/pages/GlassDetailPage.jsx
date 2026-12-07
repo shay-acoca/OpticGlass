@@ -32,7 +32,6 @@ const GlassDetailPage = () => {
   // UI State
   const [selectedImage, setSelectedImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
-  const [selectedColor, setSelectedColor] = useState(null);
 
   // 2. Fetch Data Effect
   useEffect(() => {
@@ -74,11 +73,6 @@ const GlassDetailPage = () => {
       if (data) {
         setProduct(data);
         // Set default color
-        if (data.colors && data.colors.length > 0) {
-           setSelectedColor(data.colors[0]);
-        } else if (data.color) {
-           setSelectedColor(data.color);
-        }
       } else {
         setError('Product not found');
       }
@@ -111,7 +105,7 @@ const GlassDetailPage = () => {
 
   const handleAddToCart = () => {
     const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    const existingIndex = cart.findIndex(item => item.productId === product._id && item.color === selectedColor);
+    const existingIndex = cart.findIndex(item => item.productId === product._id && item.color === (product.colors?.join(' & ') || ''));
     
     if (existingIndex >= 0) {
       cart[existingIndex].quantity += quantity;
@@ -123,7 +117,7 @@ const GlassDetailPage = () => {
         price: product.price,
         image: product.images?.[0] || '',
         quantity: quantity,
-        color: selectedColor || product.colors?.[0] || '',
+        color: product.colors?.join(' & ') || '',
       });
     }
     
@@ -206,16 +200,11 @@ const GlassDetailPage = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3 }}
-                  className="w-full h-full object-contain p-8 drop-shadow-2xl transition-transform duration-200"
+                  className="w-full h-full object-contain transition-transform duration-200"
                   style={zoomAt ? { transform: 'scale(1.9)', transformOrigin: zoomAt } : undefined}
                 />
               </AnimatePresence>
-              <span
-                className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/55 px-3 py-1 text-xs uppercase tracking-[0.2em] text-white/75"
-                data-testid="render-label"
-              >
-                Studio render
-              </span>
+
               
               {/* Image Navigation */}
               {product.images && product.images.length > 1 && (
@@ -275,7 +264,7 @@ const GlassDetailPage = () => {
               <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">{product.name}</h1>
               
               <div className="flex items-center gap-4 mb-6">
-                <span className="text-xs uppercase tracking-[0.2em] text-white/50 border border-white/15 rounded-full px-3 py-1">Demo collection</span>
+                <span className="text-xs uppercase tracking-[0.2em] text-white/50 border border-white/15 rounded-full px-3 py-1">Demo listing</span>
                 <span className={`text-sm font-medium ${stockStatus.color} flex items-center gap-1.5`}>
                   <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>
                   {stockStatus.label}
@@ -284,6 +273,7 @@ const GlassDetailPage = () => {
 
               <div className="flex items-end gap-3 mb-8">
                 <span className="text-3xl font-bold text-white">{discountedPrice} ₪</span>
+                <span className="mb-1.5 text-xs text-white/45">demo price, not {product.brand}&apos;s price</span>
                 {product.discount > 0 && (
                   <span className="text-lg text-white/40 line-through mb-1.5">{product.price} ₪</span>
                 )}
@@ -296,25 +286,11 @@ const GlassDetailPage = () => {
 
             {/* Selectors */}
             <div className="space-y-8 border-t border-white/10 pt-8 mb-8">
-              {/* Colors */}
+              {/* Frame colour: what the photographed frame shows, not variants. */}
               {product.colors && product.colors.length > 0 && (
                 <div>
-                  <span className="block text-sm font-medium text-white mb-3">Available Colors</span>
-                  <div className="flex flex-wrap gap-3">
-                    {product.colors.map((color) => (
-                      <button
-                        key={color}
-                        onClick={() => setSelectedColor(color)}
-                        className={`px-4 py-2 rounded-lg border text-sm transition-all ${
-                          selectedColor === color
-                            ? 'bg-[#c9a227] border-[#c9a227] text-white shadow-lg shadow-[#c9a227]/20'
-                            : 'bg-transparent border-white/20 text-white/70 hover:border-white/50'
-                        }`}
-                      >
-                        {color}
-                      </button>
-                    ))}
-                  </div>
+                  <span className="block text-sm font-medium text-white mb-3">Frame colour</span>
+                  <p className="text-white/70">{product.colors.join(' & ')}</p>
                 </div>
               )}
 
@@ -365,6 +341,7 @@ const GlassDetailPage = () => {
               {[
                 ['Frame', product.material],
                 ['Shape', product.frameShape],
+                ['Lenses', product.lens],
                 ['For', product.gender === 'unisex' ? 'Everyone' : product.gender],
                 ['Type', product.category === 'sunglasses' ? 'Sunglasses' : 'Optical frame'],
               ].filter(([, v]) => v).map(([k, v]) => (
@@ -374,7 +351,25 @@ const GlassDetailPage = () => {
                 </div>
               ))}
             </dl>
-            <p className="mt-4 text-xs text-white/45">Demo shop: no real order, payment or delivery. Dimensions and lens specifications are not provided for these demo models.</p>
+            <p className="mt-4 text-xs leading-relaxed text-white/45" data-testid="brand-note">
+              {product.brand} is named only to identify the frame in the photo
+              {product.brandNote ? ` (${product.brandNote.replace(/\.$/, '')})` : ''}. OpticGlass is a portfolio demo, not
+              affiliated with or authorised by {product.brand}: no real order, payment or delivery, and lens
+              specifications are not provided.
+            </p>
+            {product.photo && (
+              <p className="mt-2 text-xs text-white/45" data-testid="photo-credit">
+                Photo:{' '}
+                <a href={product.photo.page} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#d4af37]">
+                  {product.photo.author}
+                </a>{' '}
+                via {product.photo.source} ·{' '}
+                <a href={product.photo.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#d4af37]">
+                  {product.photo.license}
+                </a>{' '}
+                · resized
+              </p>
+            )}
             {product.category === 'sunglasses' && (
               <Link to="/through-the-lens" className="mt-6 inline-flex min-h-[44px] items-center gap-2 text-sm text-[#d4af37] hover:underline underline-offset-4" data-testid="lens-link">
                 Preview lens tints in different places →

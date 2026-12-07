@@ -1,7 +1,19 @@
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { useState, useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Calendar, Check, ChevronRight, Search, Sparkles, Crown, Star, Filter, Grid3X3, LayoutGrid, Award, Gem, ArrowRight, Eye } from 'lucide-react';
+import {
+  MapPin,
+  Calendar,
+  Check,
+  ChevronRight,
+  Search,
+  Sparkles,
+  Crown,
+  Filter,
+  Gem,
+  ArrowRight,
+  Eye,
+} from 'lucide-react';
 import brands from '@/shared/data/brands';
 import { useTheme } from '@/app/providers/ThemeContext';
 
@@ -10,29 +22,22 @@ const BrandsPage = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [hoveredBrand, setHoveredBrand] = useState(null);
   const [showOnlyWithProducts, setShowOnlyWithProducts] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState('all');
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: containerRef });
 
   // Categories de brands
-  const categories = [
-    { id: 'all', name: 'All', icon: Sparkles },
-    { id: 'premium', name: 'Premium', icon: Crown },
-    { id: 'sport', name: 'Sport', icon: Star },
-    { id: 'fashion', name: 'Fashion', icon: Gem },
-  ];
 
   // Brands premium mises en avant
-  const premiumBrands = ['Soléra', 'Aurélia', 'Lumina', 'Vespera', 'Equinox', 'Orion'];
+  // Featured: the brands with the most frames in the demo.
+  const premiumBrands = [...brands].sort((a, b) => b.productsCount - a.productsCount).slice(0, 3).map((b) => b.name);
 
   const filteredBrands = useMemo(() => {
     return brands.filter((brand) => {
       const matchesSearch = brand.name.toLowerCase().includes(searchTerm.toLowerCase());
       const matchesFilter = showOnlyWithProducts ? brand.hasProducts : true;
-      const matchesCategory = selectedCategory === 'all' || brand.category === selectedCategory;
-      return matchesSearch && matchesFilter && matchesCategory;
+      return matchesSearch && matchesFilter;
     });
-  }, [searchTerm, showOnlyWithProducts, selectedCategory]);
+  }, [searchTerm, showOnlyWithProducts]);
 
   const brandsWithProducts = brands.filter(b => b.hasProducts);
   const featuredBrands = filteredBrands.filter(b => premiumBrands.includes(b.name));
@@ -93,7 +98,7 @@ const BrandsPage = () => {
             transition={{ delay: 0.6 }}
             className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-8"
           >
-            {brands.length} fictional houses imagined for this demo collection
+            {brands.length} brands whose frames appear in this demo. OpticGlass is a portfolio demo: it is not affiliated with these brands, not an authorised retailer, and sells nothing.
           </motion.p>
           
           {/* Golden Line Bottom */}
@@ -109,7 +114,7 @@ const BrandsPage = () => {
             {[
               { value: brands.length + '+', label: 'Brands' },
               { value: brandsWithProducts.length, label: 'In Stock' },
-              { value: 'Fictional', label: 'Demo houses' },
+              { value: 'None', label: 'Affiliation' },
             ].map((stat, i) => (
               <motion.div
                 key={stat.label}
@@ -196,27 +201,6 @@ const BrandsPage = () => {
             </motion.button>
           </div>
 
-          {/* Category Filter */}
-          <div className="flex justify-center gap-3 flex-wrap">
-            {categories.map((cat) => (
-              <motion.button
-                key={cat.id}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`px-5 py-2.5 rounded-lg font-medium transition-all flex items-center gap-2 text-sm ${
-                  selectedCategory === cat.id
-                    ? 'bg-[#c9a227] text-black'
-                    : isDarkMode 
-                      ? 'bg-white/5 text-white/60 hover:bg-white/10 border border-white/10' 
-                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                }`}
-              >
-                <cat.icon size={14} />
-                {cat.name}
-              </motion.button>
-            ))}
-          </div>
         </motion.div>
 
         {/* Brands Grid */}
@@ -247,15 +231,7 @@ const BrandsPage = () => {
                     {/* Logo */}
                     <div className="flex-shrink-0 mr-6 md:mr-10">
                       <div className={`w-24 h-24 md:w-32 md:h-32 ${isDarkMode ? 'bg-white' : 'bg-white'} rounded-lg p-3 shadow-xl flex items-center justify-center overflow-hidden`}>
-                        <img 
-                          src={brand.logo} 
-                          alt={`Logo ${brand.name}`}
-                          className="w-full h-full object-contain"
-                          onError={(e) => {
-                            e.target.onerror = null;
-                            e.target.parentElement.innerHTML = `<span class="text-2xl md:text-3xl font-serif font-bold text-gray-800">${brand.name.charAt(0)}</span>`;
-                          }}
-                        />
+<span className="font-serif text-xl font-bold text-gray-800 md:text-2xl">{brand.name.split(/\s+/).map((w) => w[0]).join('')}</span>
                       </div>
                     </div>
 
@@ -265,7 +241,7 @@ const BrandsPage = () => {
                       <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#c9a227]/20 border border-[#c9a227]/30 rounded-lg mb-3">
                         <Crown size={12} className="text-[#c9a227]" />
                         <span className="text-xs font-medium text-[#c9a227] uppercase tracking-wider">
-                          {brand.category === 'premium' ? 'Premium' : brand.category === 'sport' ? 'Sport' : 'Fashion'}
+                          {brand.productsCount} {brand.productsCount === 1 ? 'frame' : 'frames'} in the demo
                         </span>
                       </div>
 

@@ -13,7 +13,9 @@ Both run on Render's free plan: the first request after a pause can take up to a
 
 ## What is this?
 
-Optic Glass is a demo eyewear shop: optical frames and sunglasses from fictional houses, with a dark theme and gold accents. Nothing is sold. Orders are demo orders (no card, no payment), and the product pictures are studio renders drawn by code (`scripts/render-products.mjs`), not photos of real products.
+Optic Glass is a demo eyewear shop with a dark theme and gold accents. The catalogue shows 29 real frames (Ray-Ban, Persol, Prada, Gucci, Versace, American Optical and more) through freely licensed photos from Wikimedia Commons and Unsplash, each credited (`/credits` page, `frontend/public/images/products/photos/CREDITS.md`). Brand names only identify the frames in the photos: the shop is not affiliated with these brands, its prices are demo prices, and nothing is sold. Orders are demo orders (no card, no payment).
+
+The catalogue is generated: edit `scripts/catalogue.mjs`, then run `node scripts/build-catalogue.mjs`. The API syncs the database with it at start-up (versioned).
 
 ## Tech I used
 
@@ -30,8 +32,9 @@ Optic Glass is a demo eyewear shop: optical frames and sunglasses from fictional
 
 ## Main features
 
-- Catalogue with real filters: optical or sun, shape, gender, material, colour, house, price, search and sort. The counts come from the data and the filters stay in the URL.
+- Catalogue with real filters: optical or sun, shape, gender, material, colour, brand, price, search and sort. The counts come from the data and the filters stay in the URL.
 - Through the Lens: a scroll-driven 3D journey and a studio to compare 9 tints in 6 settings (an aesthetic simulation, not lens specs).
+- The collection in 3D: the photographed frames on a ring that turns as you scroll, then a way into the shop (static grid with reduced motion).
 - Cart and demo checkout: the API prices every order from the database, checks stock atomically and applies the promo codes (`backend/utils/pricing.js`, shared with the front end).
 - Accounts (JWT), favourites, order history with cancellation, data export.
 - Admin dashboard: products, orders, users, contact messages.

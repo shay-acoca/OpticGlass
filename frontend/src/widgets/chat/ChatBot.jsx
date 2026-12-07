@@ -10,11 +10,11 @@ const TOPICS = [
     id: 'frames',
     icon: Glasses,
     label: 'Find a frame',
-    answer: 'The demo collection has 70 frames from fictional houses. Filter them by type, gender, shape, material or price.',
+    answer: 'The collection shows real frames from 10 brands, each with a credited photo. Filter them by type, brand, shape, material, colour or price.',
     links: [
       { to: '/glasses?type=optical', label: 'Optical frames' },
       { to: '/sunglasses', label: 'Sunglasses' },
-      { to: '/brands', label: 'The houses' },
+      { to: '/brands', label: 'The brands' },
     ],
   },
   {
@@ -35,7 +35,7 @@ const TOPICS = [
     id: 'demo',
     icon: HelpCircle,
     label: 'About this demo',
-    answer: 'OpticGlass is a portfolio project by Shay Acoca (React, Node.js, MongoDB). The houses, showrooms and prices are fictional, and the shop is not affiliated with any real brand.',
+    answer: 'OpticGlass is a portfolio project by Shay Acoca (React, Node.js, MongoDB). The frames are real, the shop is not: it is not affiliated with these brands, and its prices are demo prices.',
     links: [{ to: '/faq', label: 'Read the FAQ' }],
   },
   {

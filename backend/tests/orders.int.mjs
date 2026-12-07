@@ -4,6 +4,9 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import mongoose from 'mongoose';
+import { products as DATA } from '../data/products.js';
+
+const N = DATA.length;
 
 const PORT = 3999;
 const API = `http://localhost:${PORT}/api`;
@@ -38,22 +41,23 @@ before(async () => {
   for (let i = 0; i < 60; i++) {
     try {
       const r = await call('/products?limit=100');
-      if (r.body.data?.length === 70) { products = r.body.data; return; }
+      if (r.body.data?.length === N) { products = r.body.data; return; }
     } catch { /* not up yet */ }
     await new Promise((ok) => setTimeout(ok, 500));
   }
-  throw new Error('API did not start with the 70 demo products');
+  throw new Error(`API did not start with the ${N} catalogue products`);
 });
 after(() => server?.kill());
 
-test('catalogue: names unique, no ratings', () => {
-  assert.equal(new Set(products.map((p) => p.name)).size, 70);
-  assert.ok(products.every((p) => !p.rating && !p.reviewsCount));
+test('catalogue: names unique, no ratings, every photo credited', () => {
+  assert.equal(new Set(products.map((p) => p.name)).size, N);
+  assert.ok(products.every((p) => !p.rating && !p.reviewsCount && !p.originalPrice));
+  assert.ok(products.every((p) => p.photo?.author && p.photo?.license && p.photo?.page));
 });
 
 test('a price sent by the browser is ignored', async () => {
   const token = await register('price');
-  const p = products.find((x) => x.stock >= 2 && x.price < 250);
+  const p = products.find((x) => x.stock >= 2);
   const r = await post('/orders', { items: [{ productId: p._id, quantity: 2, price: 1 }], totalAmount: 1 }, token);
   assert.equal(r.status, 201, JSON.stringify(r.body));
   const o = r.body.data;
@@ -105,7 +109,7 @@ test('orders need a signed-in user', async () => {
 test('query operators and regex characters are neutralised', async () => {
   const op = await call('/products?category[$ne]=optical&limit=100');
   assert.equal(op.status, 200);
-  assert.equal(op.body.data.length, 70, 'the $ne operator must be dropped, not applied');
+  assert.equal(op.body.data.length, N, 'the $ne operator must be dropped, not applied');
   const rx = await call('/products?material=(a+)+$&limit=100');
   assert.equal(rx.status, 200);
   assert.equal(rx.body.data.length, 0);
@@ -123,6 +127,7 @@ test('a cart line from the bundled catalogue is matched by house and name', asyn
   const r = await post('/cart/checkout', { items: [{ productId: 'prod_1_local', name: p.name, brand: p.brand, quantity: 1 }] }, token);
   assert.equal(r.status, 201, JSON.stringify(r.body));
   assert.equal(r.body.data.items[0].price, p.price);
+  assert.equal(r.body.data.items[0].name, p.name, 'orders keep a snapshot of the product');
 });
 
 test('contact messages reach the admin inbox', async () => {

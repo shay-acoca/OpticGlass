@@ -15,7 +15,7 @@ const AboutPage = () => {
   // OpticGlass is a portfolio project: this page tells how it was built
   // instead of inventing a company history, a team or customer numbers.
   const timeline = [
-    { year: '01', title: 'Catalogue', description: '70 demo frames from fictional houses, served by a Node.js API and MongoDB.' },
+    { year: '01', title: 'Catalogue', description: 'Real frames from 10 brands, freely licensed photos with credits, served by a Node.js API and MongoDB.' },
     { year: '02', title: 'Accounts', description: 'Sign-up, sign-in with JWT, profile, favourites and a cart kept in sync with the server.' },
     { year: '03', title: 'Demo orders', description: 'Stock and prices checked by the server, promo codes, cancellation. No payment is taken.' },
     { year: '04', title: 'Admin', description: 'Dashboard for products, orders, users and the messages sent from the contact form.' },
@@ -25,13 +25,13 @@ const AboutPage = () => {
   const values = [
     { icon: Eye, title: 'Design', description: 'An editorial, gold-on-black identity, built for mobile first.' },
     { icon: Heart, title: 'Craft', description: 'Animations that respect reduced motion and keep pages fast.' },
-    { icon: Shield, title: 'Honesty', description: 'No invented reviews, partners or guarantees: what is fictional is labelled.' },
+    { icon: Shield, title: 'Honesty', description: 'No invented reviews, partners or guarantees; every photo credited; brand names only identify the frames.' },
     { icon: Truck, title: 'Full stack', description: 'React, Express and MongoDB, tested in the browser and on the API.' },
   ];
 
   const stats = [
-    { value: '70', label: 'Demo frames' },
-    { value: '30', label: 'Fictional houses' },
+    { value: '29', label: 'Real frames' },
+    { value: '10', label: 'Brands' },
     { value: '9', label: 'Lens tints' },
     { value: '0', label: 'Payments taken' },
   ];
@@ -152,7 +152,7 @@ const AboutPage = () => {
                 a catalogue you can filter, product pages and a lens studio to see the world through each tint.
               </p>
               <p className={`text-lg mb-8 ${isDarkMode ? 'text-white/70' : 'text-gray-600'}`}>
-                The houses, showrooms and prices are fictional. Nothing is sold: orders placed here are demo orders, kept in your account so the full flow can be tried.
+                The frames are real and photographed; the shop, its showrooms and its prices are not. OpticGlass is a portfolio demo: it is not affiliated with these brands, not an authorised retailer, and sells nothing. Orders placed here are demo orders, kept in your account so the full flow can be tried.
               </p>
               <Link
                 to="/glasses"

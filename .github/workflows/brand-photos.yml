@@ -3,10 +3,6 @@ name: Brand photos
 # (Wikimedia Commons, Unsplash) and commits them, resized, to the branch.
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - scripts/brand-photos.json
-      - .github/workflows/brand-photos.yml
 permissions:
   contents: write
 jobs:
@@ -23,6 +19,8 @@ jobs:
             key=$(echo "$p" | jq -r .key); url=$(echo "$p" | jq -r .url)
             curl -fsSL -A "$UA" --retry 3 -o /tmp/$key.img "$url" || { echo "FAILED $key"; continue; }
             convert /tmp/$key.img -auto-orient -strip -resize '1400x1400>' -quality 82 frontend/public/images/products/photos/$key.jpg
+            mkdir -p frontend/public/images/products/photos/sm
+            convert frontend/public/images/products/photos/$key.jpg -resize '640x640>' -strip -quality 78 frontend/public/images/products/photos/sm/$key.jpg
             echo "$key $(identify -format '%wx%h' frontend/public/images/products/photos/$key.jpg)"
             sleep 1
           done
