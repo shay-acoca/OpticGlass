@@ -146,6 +146,8 @@ Admin routes need authentication and the admin role.
 - Order prices never come from the browser
 - CORS configured
 
+**Known dependency advisory (December 2026):** `npm audit` on the API reports 0 vulnerabilities. The frontend still reports one high-severity advisory in `react-router` 6.x (pulled in by `react-router-dom` 6). It is fixed only in React Router 7, a major update that changes the routing API, so it is planned as a separate migration and not applied yet.
+
 ## Tests
 
 - Front end: Playwright (`npm test` in `frontend/`)
