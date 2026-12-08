@@ -1,38 +1,71 @@
-<div dir="rtl">
-
 # OpticGlass
 
 [English](README.md) · [Français](README.fr.md) · **עברית**
 
 [![CI](https://github.com/shay-acoca/OpticGlass/actions/workflows/ci.yml/badge.svg)](https://github.com/shay-acoca/OpticGlass/actions/workflows/ci.yml) [![CodeQL](https://github.com/shay-acoca/OpticGlass/actions/workflows/codeql.yml/badge.svg)](https://github.com/shay-acoca/OpticGlass/actions/workflows/codeql.yml)
 
-אתר מסחר אלקטרוני להדגמה של משקפיים יוקרתיים: קטלוג, עגלה, הזמנות, חשבונות ולוח ניהול.
+<div dir="rtl">
 
-**דמו חי:** https://opticglass-web.onrender.com (אתר סטטי, זמין תמיד)
-**API:** https://opticglass.onrender.com/api/products (שרת חינמי: הקריאה הראשונה עשויה לקחת עד דקה)
+חנות אונליין לדוגמה למשקפיים יוקרתיים: קטלוג אמיתי, עגלה, הזמנות, חשבונות ולוח ניהול.
 
-## למה בניתי את זה
+## סקירה
 
-רציתי חנות שבה החלקים הקשים אמיתיים: מסננים שנבנים מהנתונים, מחירים שמחושבים בשרת, מלאי שנבדק בזמן ההזמנה, ומנהל שבאמת יכול לנהל הזמנות.
+הרבה דמואים של חנויות נעצרים ברשת של מוצרים. ב-OpticGlass החלקים הקשים אמיתיים: הסינונים נובעים מהנתונים, השרת מחשב כל מחיר, המלאי נבדק ברגע ההזמנה, ומנהל יכול לנהל הזמנות והודעות. לא נגבה שום תשלום אמיתי.
 
 ## יכולות עיקריות
 
-- **קטלוג** של 29 מסגרות של מותגים אמיתיים, עם תמונות ברישיון חופשי וקרדיט. מסננים: ראייה או שמש, צורה, מגדר, חומר, צבע, מותג, מחיר, חיפוש ומיון. המסננים נשמרים בכתובת.
-- **עגלה ותשלום הדגמה**: ה-API מתמחר כל הזמנה מתוך מסד הנתונים, בודק את המלאי בפעולה אטומית ומחיל קודי הנחה. אין תשלום אמיתי.
-- **חשבונות** (JWT), מועדפים, היסטוריית הזמנות עם ביטול, ייצוא נתונים.
+- **קטלוג** של 29 מסגרות של מותגים אמיתיים, עם תמונות ברישיון חופשי ועם קרדיט.
+- **סינונים**: ראייה או שמש, צורה, מגדר, חומר, צבע, מותג, מחיר, חיפוש ומיון. הם נשמרים ב-URL, כך שאפשר לשתף דף מסונן. בטלפון הם נפתחים בחלונית מלמטה.
+- **עגלה והזמנת דמו**: קודי הנחה, משלוח חינם מעל סכום מסוים, מלאי שנבדק בשרת.
+- **חשבונות** עם JWT: מועדפים, היסטוריית הזמנות, ביטול, ייצוא נתונים.
 - **לוח ניהול**: מוצרים, הזמנות, משתמשים והודעות יצירת קשר.
-- **Through the Lens**: מסע תלת־ממד בגלילה, וסטודיו להשוואת 9 גוונים של עדשות ב-6 סביבות. זו הדמיה אסתטית, לא מפרט עדשות.
-- רספונסיבי עד 320 פיקסלים. בטלפון המסננים נפתחים בחלונית מלמטה.
+- **Through the Lens**: דף שמונע בגלילה וסטודיו שמשווה 9 גוונים של עדשות ב-6 סביבות. זו הדמיה ויזואלית, לא נתונים אופטיים.
 
 ## טכנולוגיות
 
-React 18, ‏Vite, ‏React Router 7, ‏Tailwind CSS, ‏Framer Motion · ‏Node.js, ‏Express, ‏MongoDB ‏(Mongoose), ‏JWT, ‏bcrypt · ‏Playwright, ‏Jest · ‏GitHub Actions · ‏Render (אתר סטטי + שירות ווב).
+</div>
+
+<p><img src="https://skillicons.dev/icons?i=js,react,vite,tailwind,nodejs,express,mongodb,githubactions" alt="JavaScript, React, Vite, Tailwind CSS, Node.js, Express, MongoDB, GitHub Actions" height="40"></p>
+
+<div dir="rtl">
+
+| שכבה | טכנולוגיות |
+| --- | --- |
+| צד לקוח | React 18, Vite, React Router 7, Tailwind CSS, Framer Motion, Axios |
+| API | Node.js, Express, Mongoose, JWT, bcrypt, Joi, Helmet, express-rate-limit |
+| מסד נתונים | MongoDB |
+| בדיקות ואחסון | Node test runner, Playwright, GitHub Actions, Render (אתר סטטי + שירות ווב) |
 
 ## איך זה עובד
 
-- `frontend/`: אפליקציית React של עמוד יחיד. `npm run build` כותב גם עמוד לכל נתיב, כך שקישורים ישירים עובדים באירוח סטטי.
-- `backend/`: ה-API ב-Express. `backend/utils/pricing.js` מחשב את המחירים ומשותף עם צד הלקוח, כך שהסכומים תמיד זהים.
-- `scripts/catalogue.mjs`: הגדרת הקטלוג. `node scripts/build-catalogue.mjs` מייצר אותו מחדש, וה-API מסנכרן את מסד הנתונים בעלייה.
+1. **גלישה.** `useCatalog` טוען את המוצרים מה-API, עם עותק שמובנה באתר כגיבוי. הוא קורא את הסינונים מה-URL ומפעיל אותם עם `applyFilters` (`features/catalog`).
+2. **עגלה.** העגלה מציגה סכום שמחושב על ידי `pricing.js`. אותו קובץ קיים בצד הלקוח ובצד השרת, וה-CI בודק ששני העותקים זהים.
+3. **הזמנה.** `POST /api/orders` מגיע ל-`createOrder`, שקורא ל-`placeOrder` ‏(`backend/utils/placeOrder.js`). ה-API מתעלם ממחירים שנשלחים מהדפדפן. הוא טוען כל מוצר מחדש מ-MongoDB ושומר את המלאי בעדכון שמצליח רק אם נשאר מספיק. אחר כך `priceOrder` מחשב את הסכומים וההזמנה נשמרת. אם משהו נכשל, המלאי השמור מוחזר.
+4. **אחרי ההזמנה.** הלקוח רואה אותה בהיסטוריה ויכול לבטל אותה (`PATCH /api/orders/:id/cancel`), מה שמחזיר את המלאי. המנהל רואה אותה בלוח הניהול.
+
+## ארכיטקטורה
+
+</div>
+
+```
+frontend/src/
+├── app/          router and providers
+├── pages/        one component per route
+├── features/     catalog, collection, lens, products
+├── widgets/      cart, chat, home sections, layout
+└── shared/       API client, data, pricing, UI components
+backend/
+├── routes/       auth, products, brands, cart, orders, favorites, contact, admin
+├── controllers/  request handlers
+├── middlewares/  JWT check, admin check, validation, errors
+├── models/       Mongoose schemas
+└── utils/        pricing, order placement, catalogue sync
+scripts/catalogue.mjs   the catalogue definition
+```
+
+<div dir="rtl">
+
+בהפעלה, ה-API מסנכרן את מסד הנתונים עם הקטלוג שנוצר על ידי `node scripts/build-catalogue.mjs`.
 
 ## הרצה מקומית
 
@@ -55,28 +88,26 @@ npm run dev                 # http://localhost:3006
 </div>
 
 ```bash
-cd backend && npm run test:unit && npm run test:int
-cd frontend && npm test
+cd backend && npm run test:unit    # 4 pricing tests
+cd backend && npm run test:int     # 9 order tests against a real MongoDB
+cd frontend && npm test            # Playwright end-to-end tests
 ```
 
 <div dir="rtl">
 
-בדיקות האינטגרציה צריכות MongoDB; ה-CI מפעיל אחד.
+ה-CI מריץ את 13 בדיקות ה-API בכל push, בונה את האתר, בודק שקבצי הקטלוג ושני קבצי המחירים זהים, ומריץ CodeQL. בדיקות Playwright רצות מקומית; הן עדיין לא חלק מה-CI.
 
-## אבטחה
+## מצב הפרויקט
 
-הסיסמאות מוצפנות ב-bcrypt. ה-API מגביל את קצב הבקשות ומסיר HTML ואופרטורים של MongoDB מהקלט. המחיר של הזמנה אף פעם לא מגיע מהדפדפן. ‏CORS מוגבל לאתר. ‏CodeQL רץ בכל push.
+**חנות דמו עובדת, באוויר.** זה אחד מפרויקטי הפול־סטאק הראשונים שלי. הגרסאות הבאות (קטלוג, אבטחה, בדיקות) נעשו בעזרת עוזרי קוד מבוססי AI; אני עובר על כל שינוי, בודק אותו ומעלה אותו לאוויר.
 
-## מגבלות ידועות
+מגבלות ידועות: התשלומים מדומים, גווני העדשות ויזואליים בלבד, ושרת ה-API החינמי נרדם כשאין תנועה.
 
-- התשלומים הם סימולציה.
-- הגוונים ב-Through the Lens הם ויזואליים, לא נתונים אופטיים.
-- השרת החינמי של ה-API נרדם כשאין בו שימוש.
+## דמו חי
 
-## איך עבדתי
+- חנות: **https://opticglass-web.onrender.com** (אתר סטטי, תמיד זמין)
+- API: https://opticglass.onrender.com/api/products (הקריאה הראשונה יכולה לקחת עד דקה)
 
-OpticGlass היה אחד מפרויקטי הפול־סטאק הראשונים שלי. עוזרי קוד מבוססי AI ‏(Claude) עזרו בגרסאות האחרונות (קטלוג, אבטחה, בדיקות). אני עובר על כל שינוי, בודק אותו ומעלה אותו לאוויר.
-
-© Shay Acoca. הקרדיטים לתמונות מופיעים באפליקציה.
+© Shay Acoca. קרדיטים לתמונות מופיעים באפליקציה.
 
 </div>
