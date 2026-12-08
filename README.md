@@ -4,35 +4,60 @@
 
 [![CI](https://github.com/shay-acoca/OpticGlass/actions/workflows/ci.yml/badge.svg)](https://github.com/shay-acoca/OpticGlass/actions/workflows/ci.yml) [![CodeQL](https://github.com/shay-acoca/OpticGlass/actions/workflows/codeql.yml/badge.svg)](https://github.com/shay-acoca/OpticGlass/actions/workflows/codeql.yml)
 
-A demo e-commerce site for premium eyewear: catalogue, cart, orders, accounts and an admin dashboard.
+A demo online shop for premium eyewear, with a real catalogue, a cart, orders, accounts and an admin dashboard.
 
-**Live demo:** https://opticglass-web.onrender.com (static site, always on)
-**API:** https://opticglass.onrender.com/api/products (free server: the first call can take up to a minute)
+## Overview
 
-## Why I built it
-
-I wanted a store where the hard parts are real: filters driven by the data, prices computed on the server, stock checked at checkout, and an admin who can actually manage orders.
+Many shop demos stop at a product grid. In OpticGlass the hard parts are real: filters come from the data, the server calculates every price, stock is checked when the order is placed, and an admin can manage orders and messages. No real payment is taken.
 
 ## Main features
 
-- **Catalogue** of 29 frames from real brands, shown with freely licensed, credited photos. Filters: optical or sun, shape, gender, material, colour, brand, price, search and sort. Filters stay in the URL.
-- **Cart and demo checkout**: the API prices every order from the database, checks stock atomically and applies the promo codes. No real payment.
-- **Accounts** (JWT), favourites, order history with cancellation, data export.
+- **Catalogue** of 29 frames from real brands, with freely licensed, credited photos.
+- **Filters**: optical or sun, shape, gender, material, colour, brand, price, search and sort. They stay in the URL, so a filtered page can be shared. On phones they open as a bottom sheet.
+- **Cart and demo checkout**: promo codes, free shipping above a threshold, stock checked on the server.
+- **Accounts** with JWT: favourites, order history, cancellation, data export.
 - **Admin dashboard**: products, orders, users and contact messages.
-- **Through the Lens**: a scroll-driven 3D journey, and a studio to compare 9 lens tints in 6 settings. It is an aesthetic simulation, not lens specifications.
-- Responsive down to 320 px. On phones, the filters open as a bottom sheet.
+- **Through the Lens**: a scroll-driven page and a studio that compares 9 lens tints in 6 settings. It is a visual simulation, not optical data.
 
-## Stack
+## Tech stack
 
-React 18, Vite, React Router 7, Tailwind CSS, Framer Motion · Node.js, Express, MongoDB (Mongoose), JWT, bcrypt · Playwright, Jest · GitHub Actions · Render (static site + web service).
+<p><img src="https://skillicons.dev/icons?i=js,react,vite,tailwind,nodejs,express,mongodb,githubactions" alt="JavaScript, React, Vite, Tailwind CSS, Node.js, Express, MongoDB, GitHub Actions" height="40"></p>
+
+| Layer | What is used |
+| --- | --- |
+| Front end | React 18, Vite, React Router 7, Tailwind CSS, Framer Motion, Axios |
+| API | Node.js, Express, Mongoose, JWT, bcrypt, Joi, Helmet, express-rate-limit |
+| Database | MongoDB |
+| Tests and hosting | Node test runner, Playwright, GitHub Actions, Render (static site + web service) |
 
 ## How it works
 
-- `frontend/`: the React single-page app. `npm run build` also writes a page for each route, so deep links work on static hosting.
-- `backend/`: the Express API. `backend/utils/pricing.js` computes prices and is shared with the front end, so the totals always match.
-- `scripts/catalogue.mjs`: the catalogue definition. `node scripts/build-catalogue.mjs` regenerates it, and the API syncs the database at start-up.
+1. **Browsing.** `useCatalog` loads the products from the API, with a copy bundled in the site as a fallback. It reads the filters from the URL and applies them with `applyFilters` (`features/catalog`).
+2. **Cart.** The cart shows a total computed by `pricing.js`. The same file exists in the front end and the back end, and CI checks that the two copies are identical.
+3. **Order.** `POST /api/orders` reaches `createOrder`, which calls `placeOrder` (`backend/utils/placeOrder.js`). The API ignores prices sent by the browser. It reloads each product from MongoDB and reserves the stock with an update that only succeeds if enough is left. Then `priceOrder` calculates the totals and the order is saved. If anything fails, the reserved stock is given back.
+4. **After the order.** The customer sees it in their history and can cancel it (`PATCH /api/orders/:id/cancel`), which puts the stock back. The admin sees it in the dashboard.
 
-## Run it locally
+## Architecture
+
+```
+frontend/src/
+├── app/          router and providers
+├── pages/        one component per route
+├── features/     catalog, collection, lens, products
+├── widgets/      cart, chat, home sections, layout
+└── shared/       API client, data, pricing, UI components
+backend/
+├── routes/       auth, products, brands, cart, orders, favorites, contact, admin
+├── controllers/  request handlers
+├── middlewares/  JWT check, admin check, validation, errors
+├── models/       Mongoose schemas
+└── utils/        pricing, order placement, catalogue sync
+scripts/catalogue.mjs   the catalogue definition
+```
+
+At start-up, the API syncs the database with the catalogue generated by `node scripts/build-catalogue.mjs`.
+
+## Getting started
 
 ```bash
 cd backend && npm ci
@@ -44,25 +69,25 @@ echo "VITE_API_URL=http://localhost:3005/api" > .env
 npm run dev                 # http://localhost:3006
 ```
 
-## Tests
+## Testing
 
 ```bash
-cd backend && npm run test:unit && npm run test:int    # integration tests need MongoDB; CI starts one
-cd frontend && npm test                                # Playwright
+cd backend && npm run test:unit    # 4 pricing tests
+cd backend && npm run test:int     # 9 order tests against a real MongoDB
+cd frontend && npm test            # Playwright end-to-end tests
 ```
 
-## Security
+CI runs the 13 API tests on every push, builds the site, checks that the catalogue files and the two pricing files match, and runs CodeQL. The Playwright tests are run locally; they are not part of CI yet.
 
-Passwords are hashed with bcrypt. The API has rate limiting and strips HTML and MongoDB operators from input. Order prices never come from the browser. CORS is restricted to the site. CodeQL runs on every push.
+## Project status
 
-## Known limitations
+**Working demo shop, deployed.** It started as one of my first full-stack projects. Later versions (catalogue, security, tests) were made with the help of AI coding assistants; I review, test and deploy every change.
 
-- Payments are simulated.
-- The "Through the Lens" tints are visual, not optical data.
-- The free API server sleeps when idle.
+Known limits: payments are simulated, the lens tints are visual only, and the free API server sleeps when idle.
 
-## How I worked
+## Live demo
 
-OpticGlass started as one of my first full-stack projects. AI coding assistants (Claude) helped with later versions (catalogue, security, tests). I review, test and deploy every change.
+- Shop: **https://opticglass-web.onrender.com** (static site, always on)
+- API: https://opticglass.onrender.com/api/products (the first call can take up to a minute)
 
 © Shay Acoca. Photo credits are listed in the app.
