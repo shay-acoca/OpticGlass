@@ -80,7 +80,7 @@ export const updateNews = async (req, res) => {
     const article = await News.findByIdAndUpdate(
       req.params.id,
       req.body,
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
     
     if (!article) {

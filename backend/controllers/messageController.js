@@ -57,7 +57,7 @@ export const markAsRead = async (req, res) => {
     const message = await Message.findByIdAndUpdate(
       req.params.id,
       { status: 'read' },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!message) {
       return res.status(404).json({
@@ -86,7 +86,7 @@ export const replyToMessage = async (req, res) => {
         status: 'replied',
         $push: { replies: { text: replyText, date: new Date() } },
       },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!messageDoc) {
       return res.status(404).json({
