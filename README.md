@@ -6,6 +6,10 @@
 
 A demo online shop for premium eyewear, with a real catalogue, a cart, orders, accounts and an admin dashboard.
 
+<a href="https://opticglass-web.onrender.com"><img src="docs/screenshot.jpg" alt="OpticGlass home page with the spring collection" width="100%"></a>
+
+**[Live demo → opticglass-web.onrender.com](https://opticglass-web.onrender.com)** · static site, always on
+
 ## Overview
 
 Many shop demos stop at a product grid. In OpticGlass the hard parts are real: filters come from the data, the server calculates every price, stock is checked when the order is placed, and an admin can manage orders and messages. No real payment is taken.
