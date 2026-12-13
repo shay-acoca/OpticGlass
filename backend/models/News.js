@@ -54,17 +54,13 @@ const newsSchema = new mongoose.Schema(
   }
 );
 
-newsSchema.pre('save', function (next) {
-  if (!this.isModified('title')) {
-    next();
-    return;
-  }
+newsSchema.pre('save', function () {
+  if (!this.isModified('title')) return;
   this.slug = this.title
     .toLowerCase()
     .split(' ')
     .join('-')
     .replace(/[^\w-]+/g, '');
-  next();
 });
 
 const News = mongoose.model('News', newsSchema);

@@ -166,7 +166,7 @@ export const updateOrderStatus = async (req, res) => {
     const order = await Order.findOneAndUpdate(
       { _id: before._id, status: before.status },
       { status },
-      { new: true, runValidators: true },
+      { returnDocument: 'after', runValidators: true },
     ).populate('items.product');
     if (!order) return res.status(409).json({ success: false, message: 'The order changed meanwhile: reload it.' });
 
@@ -189,7 +189,7 @@ export const addOrderMessage = async (req, res) => {
     const order = await Order.findByIdAndUpdate(
       req.params.id,
       { $push: { messages: { from: 'admin', text, date: new Date() } } },
-      { new: true },
+      { returnDocument: 'after' },
     );
     if (!order) return res.status(404).json({ success: false, message: 'Order not found' });
     res.status(201).json({ success: true, message: 'Note saved', data: order.messages });

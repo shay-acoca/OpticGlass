@@ -85,7 +85,7 @@ export const updateRecommendation = async (req, res) => {
     const recommendation = await Recommendation.findByIdAndUpdate(
       req.params.id,
       req.body,
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     )
       .populate('products', 'name price images brand')
       .populate('createdBy', 'name email');

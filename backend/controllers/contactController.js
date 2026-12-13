@@ -49,7 +49,7 @@ export const updateMessageStatus = async (req, res) => {
     const message = await Contact.findByIdAndUpdate(
       req.params.id,
       { status: req.body.status, read: true },
-      { new: true }
+      { returnDocument: 'after' }
     );
     
     if (!message) {

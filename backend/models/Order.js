@@ -81,11 +81,10 @@ const orderSchema = new mongoose.Schema(
   }
 );
 
-orderSchema.pre('save', async function (next) {
+orderSchema.pre('save', function () {
   if (!this.orderNumber) {
     this.orderNumber = `OG${Date.now()}${Math.floor(Math.random() * 1000)}`;
   }
-  next();
 });
 
 const Order = mongoose.model('Order', orderSchema);

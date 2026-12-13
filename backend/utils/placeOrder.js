@@ -87,7 +87,7 @@ export async function cancelOrder(user, orderId) {
   const order = await Order.findOneAndUpdate(
     { _id: orderId, user: user._id, status: { $in: ['pending', 'validated'] } },
     { $set: { status: 'cancelled' } },
-    { new: true },
+    { returnDocument: 'after' },
   );
   if (!order) {
     const exists = await Order.exists({ _id: orderId, user: user._id });

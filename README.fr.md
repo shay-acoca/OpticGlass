@@ -6,6 +6,10 @@
 
 Une boutique en ligne de démonstration pour des lunettes haut de gamme : vrai catalogue, panier, commandes, comptes et tableau de bord administrateur.
 
+<a href="https://opticglass-web.onrender.com"><img src="docs/screenshot.jpg" alt="Page d'accueil d'OpticGlass avec la collection de printemps" width="100%"></a>
+
+**[Démo en ligne → opticglass-web.onrender.com](https://opticglass-web.onrender.com)** · site statique, toujours en ligne
+
 ## Présentation
 
 Beaucoup de démos de boutique s'arrêtent à une grille de produits. Dans OpticGlass, les parties difficiles sont réelles : les filtres viennent des données, le serveur calcule chaque prix, le stock est vérifié au moment de la commande, et un administrateur gère les commandes et les messages. Aucun paiement réel n'est encaissé.
