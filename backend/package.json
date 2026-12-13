@@ -22,7 +22,7 @@
     "premium",
     "api"
   ],
-  "author": "Optic Glass",
+  "author": "Shay Acoca",
   "license": "MIT",
   "dependencies": {
     "bcryptjs": "^2.4.3",
