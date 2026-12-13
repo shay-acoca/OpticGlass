@@ -138,7 +138,7 @@ export const sanitizeInput = (req, res, next) => {
   // Strips HTML tags and MongoDB operators from every client input.
   const sanitize = (obj) => {
     if (typeof obj === 'string') {
-      return obj.trim().replace(/<[^<>]*>/g, '');
+      return obj.trim().replace(/<[^<>]*>/g, '').replace(/[<>]/g, '');
     }
     if (Array.isArray(obj)) {
       return obj.map(sanitize);
