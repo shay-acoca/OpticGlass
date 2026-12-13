@@ -135,10 +135,11 @@ export const validateBrand = (req, res, next) => {
 };
 
 export const sanitizeInput = (req, res, next) => {
-  // Strips HTML tags and MongoDB operators from every client input.
+  // Removes every '<' and '>' (no tag can be formed, linear time) and MongoDB operators
+  // from every client input. Output is rendered by React as text; see docs/SECURITY_SANITIZER.md.
   const sanitize = (obj) => {
     if (typeof obj === 'string') {
-      return obj.trim().replace(/<[^>]*>/g, '');
+      return obj.trim().replace(/[<>]/g, '');
     }
     if (Array.isArray(obj)) {
       return obj.map(sanitize);

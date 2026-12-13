@@ -326,18 +326,6 @@ export const isValidQuantity = (quantity, min = 1, max = 99) => {
 };
 
 /**
- * Sanitize une chaîne (supprime les caractères dangereux)
- */
-export const sanitizeString = (str) => {
-  if (!str) return '';
-  return str
-    .replace(/[<>]/g, '')
-    .replace(/javascript:/gi, '')
-    .replace(/on\w+=/gi, '')
-    .trim();
-};
-
-/**
  * Valide un fichier image
  */
 export const isValidImageFile = (file) => {
