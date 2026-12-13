@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Backend API pour Optic Glass - E-commerce de lunettes premium",
   "main": "server.js",
+  "engines": {
+    "node": ">=20.19"
+  },
   "type": "module",
   "scripts": {
     "start": "node server.js",
